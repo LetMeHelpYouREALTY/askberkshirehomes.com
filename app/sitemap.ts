@@ -9,13 +9,10 @@ import { getSiteUrl } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
-  const lastModified = new Date();
-
   const staticPages: MetadataRoute.Sitemap = PUBLIC_STATIC_PATHS.map((path) => {
     const url = path === "/" ? baseUrl : `${baseUrl}${path}`;
     return {
       url,
-      lastModified,
       changeFrequency: changeFrequencyForPath(path),
       priority: priorityForPath(path),
     };
@@ -23,7 +20,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const glossaryTermPages: MetadataRoute.Sitemap = GLOSSARY_TERMS.map((term) => ({
     url: `${baseUrl}/glossary/${term.slug}`,
-    lastModified,
     changeFrequency: "monthly" as const,
     priority: priorityForPath(`/glossary/${term.slug}`),
   }));
