@@ -90,6 +90,12 @@ export default function RootLayout({
       <body>
         {children}
         <Analytics />
+        <Script
+          id="realscout-widget-js"
+          src="https://em.realscout.com/widgets/realscout-web-components.umd.js"
+          type="module"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
