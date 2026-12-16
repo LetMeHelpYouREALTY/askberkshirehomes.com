@@ -7,6 +7,9 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-metadata";
 import { agentInfo } from "@/lib/site-config";
+import RealScoutOfficeWidget from "@/components/realscout/RealScoutOfficeWidget";
+import CalendlyTrio from "@/components/calendly/CalendlyTrio";
+import NapStrip from "@/components/sections/NapStrip";
 
 export const metadata: Metadata = pageMetadata({
   path: "/contact",
@@ -92,6 +95,9 @@ export default function ContactPage() {
                       Available 7 days a week, 9am-6pm
                     </p>
                   </div>
+
+          <RealScoutOfficeWidget />
+
                 </div>
 
                 <div className="flex items-start bg-slate-50 rounded-lg p-4">
@@ -318,7 +324,8 @@ export default function ContactPage() {
         {/* Last Updated */}
         <div className="text-center text-sm text-slate-500 mt-8">Last Updated: January 2026</div>
       </main>
-      <RealScoutListings />
+      <CalendlyTrio primary="buyerConsultation" />
+      <NapStrip />
       <Footer />
     </>
   );

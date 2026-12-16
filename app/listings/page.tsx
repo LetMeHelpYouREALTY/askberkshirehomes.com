@@ -18,6 +18,9 @@ import {
   ArrowRight,
 } from "lucide-react";
 import type { Metadata } from "next";
+import RealScoutOfficeWidget from "@/components/realscout/RealScoutOfficeWidget";
+import CalendlyTrio from "@/components/calendly/CalendlyTrio";
+import NapStrip from "@/components/sections/NapStrip";
 
 export const metadata: Metadata = {
   title: "Las Vegas Homes for Sale | MLS Property Search",
@@ -136,6 +139,9 @@ export default function ListingsPage() {
           </div>
 
           {/* RealScout Widget - Live MLS Listings */}
+
+          <RealScoutOfficeWidget />
+
           <section className="mb-16">
             <div className="max-w-7xl mx-auto">
               <div
@@ -495,6 +501,8 @@ export default function ListingsPage() {
         {/* Last Updated */}
         <div className="text-center text-sm text-slate-500 mt-8">Last Updated: January 2026</div>
       </main>
+      <CalendlyTrio primary="buyerConsultation" />
+      <NapStrip />
       <Footer />
     </>
   );

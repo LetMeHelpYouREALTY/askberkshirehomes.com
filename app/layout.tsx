@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { GeistSans } from "geist/font/sans";
+import { Cormorant_Garamond, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import { headers } from "next/headers";
 import { Analytics } from "@vercel/analytics/react";
@@ -7,6 +7,21 @@ import Script from "next/script";
 import { agentInfo, officeInfo, siteConfig } from "@/lib/site-config";
 import { canonicalForPath } from "@/lib/page-metadata";
 import { getSiteUrl } from "@/lib/site-url";
+import { REALSCOUT_SCRIPT_SRC } from "@/lib/realscout";
+
+const display = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const sans = Source_Sans_3({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
+  display: "swap",
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   const headersList = await headers();
@@ -18,14 +33,17 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(siteUrl),
     title: {
       default: siteConfig.pageTitle,
-      template: "%s | Nevada Real Estate Glossary",
+      template: "%s | Ask Berkshire Homes · Dr. Jan Duffy",
     },
     description: siteConfig.description,
     keywords: [
-      "Nevada real estate glossary",
-      "Las Vegas real estate terms",
-      "what is an SID assessment Nevada",
-      "Nevada seller real property disclosure explained",
+      "Dr. Jan Duffy",
+      "Berkshire Hathaway HomeServices Las Vegas",
+      "luxury homes Las Vegas",
+      "find a home Nevada",
+      "California to Las Vegas realtor",
+      "Arizona to Nevada home search",
+      "BHHS Nevada Properties",
     ],
     alternates: {
       canonical,
@@ -50,10 +68,13 @@ export default function RootLayout({
   const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
+    "@id": `${siteUrl}/#agent`,
     name: agentInfo.name,
     url: siteUrl,
     telephone: "+17028421192",
     email: agentInfo.email,
+    image: `${siteUrl}/Image/agent1.jpg`,
+    priceRange: "$$$$",
     address: {
       "@type": "PostalAddress",
       streetAddress: officeInfo.address.street,
@@ -62,14 +83,33 @@ export default function RootLayout({
       postalCode: officeInfo.address.zip,
       addressCountry: "US",
     },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: officeInfo.coordinates.lat,
+      longitude: officeInfo.coordinates.lng,
+    },
+    areaServed: [
+      { "@type": "City", name: "Las Vegas" },
+      { "@type": "State", name: "Nevada" },
+      { "@type": "State", name: "California" },
+      { "@type": "State", name: "Arizona" },
+    ],
     memberOf: {
       "@type": "Organization",
+      "@id": `${siteUrl}/#org`,
       name: agentInfo.brokerage,
     },
+    knowsAbout: [
+      "Luxury home search",
+      "Las Vegas real estate",
+      "California relocation to Nevada",
+      "Arizona to Nevada home buying",
+      "Berkshire Hathaway HomeServices buyer representation",
+    ],
   };
 
   return (
-    <html lang="en" className={GeistSans.className}>
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -86,8 +126,17 @@ export default function RootLayout({
           window.widgetTracker("create","WT-XQHVYQWW");
           window.widgetTracker("send","pageview");
         `}</Script>
+        <Script src={REALSCOUT_SCRIPT_SRC} strategy="afterInteractive" />
+        <link
+          href="https://assets.calendly.com/assets/external/widget.css"
+          rel="stylesheet"
+        />
+        <Script
+          src="https://assets.calendly.com/assets/external/widget.js"
+          strategy="afterInteractive"
+        />
       </head>
-      <body>
+      <body className="font-sans antialiased bg-stone-50 text-slate-900">
         {children}
         <Analytics />
       </body>

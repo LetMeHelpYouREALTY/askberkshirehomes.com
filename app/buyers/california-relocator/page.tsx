@@ -17,6 +17,9 @@ import {
   TrendingUp,
 } from "lucide-react";
 import type { Metadata } from "next";
+import RealScoutOfficeWidget from "@/components/realscout/RealScoutOfficeWidget";
+import CalendlyTrio from "@/components/calendly/CalendlyTrio";
+import NapStrip from "@/components/sections/NapStrip";
 
 export const metadata: Metadata = {
   title: "Relocating from California to Las Vegas",
@@ -144,6 +147,9 @@ export default function CaliforniaRelocatorPage() {
           </div>
 
           {/* Tax Savings Comparison */}
+
+          <RealScoutOfficeWidget />
+
           <section className="mb-16 bg-gradient-to-br from-green-600 to-green-700 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
             <div className="flex items-center justify-center mb-6">
               <Calculator className="h-10 w-10 mr-3" />
@@ -487,7 +493,8 @@ export default function CaliforniaRelocatorPage() {
         </div>
         <div className="text-center text-sm text-slate-500 mt-8">Last Updated: January 2026</div>
       </main>
-      <RealScoutListings />
+      <CalendlyTrio primary="buyerConsultation" />
+      <NapStrip />
       <Footer />
     </>
   );

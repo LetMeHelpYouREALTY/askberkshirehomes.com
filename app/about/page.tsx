@@ -20,6 +20,9 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-metadata";
 import { agentInfo } from "@/lib/site-config";
 import { getSiteUrl } from "@/lib/site-url";
+import RealScoutOfficeWidget from "@/components/realscout/RealScoutOfficeWidget";
+import CalendlyTrio from "@/components/calendly/CalendlyTrio";
+import NapStrip from "@/components/sections/NapStrip";
 
 export const metadata: Metadata = pageMetadata({
   path: "/about",
@@ -134,6 +137,9 @@ export default function AboutPage() {
           </div>
 
           {/* Agent Profile */}
+
+          <RealScoutOfficeWidget />
+
           <section className="mb-16">
             <div className="grid md:grid-cols-2 gap-12 items-start max-w-6xl mx-auto">
               <div>
@@ -443,7 +449,8 @@ export default function AboutPage() {
           Last Updated: January 2026
         </div>
       </main>
-      <RealScoutListings />
+      <CalendlyTrio primary="buyerConsultation" />
+      <NapStrip />
       <Footer />
     </>
   );

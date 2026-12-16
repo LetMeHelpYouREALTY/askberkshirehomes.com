@@ -15,6 +15,9 @@ import {
 import type { Metadata } from "next";
 import SchemaScript from "@/components/SchemaScript";
 import {
+import RealScoutOfficeWidget from "@/components/realscout/RealScoutOfficeWidget";
+import CalendlyTrio from "@/components/calendly/CalendlyTrio";
+import NapStrip from "@/components/sections/NapStrip";
   generateBreadcrumbSchema,
   generateSeniorCommunitySchema,
   generateFAQSchema,
@@ -131,6 +134,9 @@ export default function SunCityAnthemPage() {
           </div>
 
           {/* Quick Stats */}
+
+          <RealScoutOfficeWidget />
+
           <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
             <h2 className="text-2xl font-bold mb-8 text-center">
               Sun City Anthem at a Glance
@@ -339,7 +345,8 @@ export default function SunCityAnthemPage() {
         </div>
         <div className="text-center text-sm text-slate-500 mt-8">Last Updated: January 2026</div>
       </main>
-      <RealScoutListings />
+      <CalendlyTrio primary="buyerConsultation" />
+      <NapStrip />
       <Footer />
     </>
   );

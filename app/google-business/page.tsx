@@ -19,6 +19,9 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import {
+import RealScoutOfficeWidget from "@/components/realscout/RealScoutOfficeWidget";
+import CalendlyTrio from "@/components/calendly/CalendlyTrio";
+import NapStrip from "@/components/sections/NapStrip";
   businessInfo,
   gbpDescription,
   gbpFAQs,
@@ -125,6 +128,9 @@ export default function GoogleBusinessPage() {
           </section>
 
           {/* Business Hours */}
+
+          <RealScoutOfficeWidget />
+
           <section className="max-w-5xl mx-auto mb-16">
             <div className="bg-slate-50 rounded-xl p-6">
               <div className="flex items-center gap-2 mb-4">
@@ -310,6 +316,8 @@ export default function GoogleBusinessPage() {
         </div>
         <div className="text-center text-sm text-slate-500 mt-8">Last Updated: January 2026</div>
       </main>
+      <CalendlyTrio primary="buyerConsultation" />
+      <NapStrip />
       <Footer />
     </>
   );

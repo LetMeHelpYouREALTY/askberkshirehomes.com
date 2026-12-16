@@ -1,36 +1,46 @@
 "use client";
 
-import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { REALSCOUT_AGENT_ID, REALSCOUT_SEARCH_URL } from "@/lib/realscout";
 
-export default function RealScoutListings() {
+type RealScoutListingsProps = {
+  title?: string;
+  subtitle?: string;
+  priceMin?: string;
+  priceMax?: string;
+};
+
+/** Featured office listings block (use RealScoutOfficeWidget directly under heroes). */
+export default function RealScoutListings({
+  title = "Featured Properties",
+  subtitle = "Exceptional homes in Las Vegas and Henderson — searched with Dr. Jan Duffy",
+  priceMin = "500000",
+  priceMax = "3000000",
+}: RealScoutListingsProps) {
   return (
-    <section className="py-16 md:py-24 bg-slate-50">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row justify-between items-center mb-12">
+    <section className="py-16 md:py-24 bg-stone-50">
+      <div className="container mx-auto px-4 max-w-6xl">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-4">
           <div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
-              Featured Properties
-            </h2>
-            <p className="text-slate-600 text-lg">
-              Discover exceptional homes in Las Vegas and Henderson
-            </p>
+            <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-3">{title}</h2>
+            <p className="text-slate-600 text-lg">{subtitle}</p>
           </div>
-          <Button asChild variant="outline" className="mt-4 md:mt-0">
-            <a href="http://drjanduffy.realscout.com/" target="_blank" rel="noopener noreferrer">View All Properties</a>
+          <Button asChild variant="outline">
+            <a href={REALSCOUT_SEARCH_URL} target="_blank" rel="noopener noreferrer">
+              View all properties
+            </a>
           </Button>
         </div>
 
-        {/* RealScout Widget - using dangerouslySetInnerHTML per rules */}
         <div
           dangerouslySetInnerHTML={{
             __html: `<realscout-office-listings 
-              agent-encoded-id="QWdlbnQtMjI1MDUw" 
+              agent-encoded-id="${REALSCOUT_AGENT_ID}" 
               sort-order="NEWEST" 
               listing-status="For Sale" 
-              property-types=",SFR,MF,TC" 
-              price-min="500000" 
-              price-max="800000"
+              property-types=",SFR,MF,TC,CND" 
+              price-min="${priceMin}" 
+              price-max="${priceMax}"
             ></realscout-office-listings>`,
           }}
         />

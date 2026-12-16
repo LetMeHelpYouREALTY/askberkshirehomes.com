@@ -1,0 +1,98 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Phone } from "lucide-react";
+import { agentInfo } from "@/lib/site-config";
+import { PAGE_IMAGES, type PageImageKey } from "@/lib/page-images";
+import { CALENDLY_EVENTS } from "@/lib/calendly";
+import CalendlyButton from "@/components/calendly/CalendlyButton";
+
+type LuxuryPageHeroProps = {
+  brand?: string;
+  h1: string;
+  subhead: string;
+  imageKey?: PageImageKey;
+  imageSrc?: string;
+  imageAlt?: string;
+  primaryCta?: { label: string; href?: string; calendly?: keyof typeof CALENDLY_EVENTS };
+  secondaryCta?: { label: string; href: string };
+};
+
+/**
+ * Full-bleed luxury hero: brand, one H1, one supporting sentence, CTA group, dominant image.
+ */
+export default function LuxuryPageHero({
+  brand = "Dr. Jan Duffy · Berkshire Hathaway HomeServices",
+  h1,
+  subhead,
+  imageKey = "luxuryExterior",
+  imageSrc,
+  imageAlt,
+  primaryCta = { label: "Book Buyer Consultation", calendly: "buyerConsultation" },
+  secondaryCta,
+}: LuxuryPageHeroProps) {
+  const image = imageSrc
+    ? { src: imageSrc, alt: imageAlt ?? h1 }
+    : PAGE_IMAGES[imageKey];
+
+  return (
+    <section className="relative min-h-[78vh] w-full overflow-hidden bg-slate-950 text-white">
+      <Image
+        src={image.src}
+        alt={image.alt}
+        fill
+        priority
+        className="object-cover"
+        sizes="100vw"
+      />
+      <div
+        className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/55 to-slate-950/25"
+        aria-hidden
+      />
+      <div className="relative z-10 flex min-h-[78vh] items-end">
+        <div className="container mx-auto px-4 pb-16 pt-32 md:pb-20 md:pt-36 max-w-6xl">
+          <p className="mb-4 text-xs md:text-sm uppercase tracking-[0.28em] text-amber-100/90">
+            {brand}
+          </p>
+          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl max-w-4xl leading-[1.08] mb-5">
+            {h1}
+          </h1>
+          <p className="max-w-2xl text-base md:text-lg text-stone-200 leading-relaxed mb-8">
+            {subhead}
+          </p>
+          <div className="flex flex-wrap gap-3">
+            {primaryCta.calendly ? (
+              <CalendlyButton
+                url={CALENDLY_EVENTS[primaryCta.calendly].url}
+                text={primaryCta.label}
+                className="inline-flex items-center justify-center bg-amber-100 text-slate-900 px-6 py-3 text-sm font-semibold hover:bg-white transition-colors no-underline"
+              />
+            ) : primaryCta.href ? (
+              <Link
+                href={primaryCta.href}
+                className="inline-flex items-center justify-center bg-amber-100 text-slate-900 px-6 py-3 text-sm font-semibold hover:bg-white transition-colors no-underline"
+              >
+                {primaryCta.label}
+              </Link>
+            ) : null}
+            {secondaryCta ? (
+              <Link
+                href={secondaryCta.href}
+                className="inline-flex items-center justify-center border border-white/40 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 transition-colors no-underline"
+              >
+                {secondaryCta.label}
+              </Link>
+            ) : (
+              <a
+                href={agentInfo.phoneTel}
+                className="inline-flex items-center gap-2 border border-white/40 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 transition-colors no-underline"
+              >
+                <Phone className="h-4 w-4" aria-hidden />
+                Call {agentInfo.phone}
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

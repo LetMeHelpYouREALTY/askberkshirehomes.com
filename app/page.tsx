@@ -1,11 +1,25 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
-import { GLOSSARY_TERMS } from "@/lib/glossary-terms";
-import { agentInfo, officeInfo, siteConfig } from "@/lib/site-config";
+import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
+import RealScoutOfficeWidget from "@/components/realscout/RealScoutOfficeWidget";
+import HomeFindingQuestions from "@/components/sections/HomeFindingQuestions";
+import CalendlyTrio from "@/components/calendly/CalendlyTrio";
+import NapStrip from "@/components/sections/NapStrip";
+import {
+  agentInfo,
+  coreHomeFindingFaqs,
+  officeInfo,
+  siteConfig,
+  uniquenessPoints,
+  serviceMarkets,
+  agentStats,
+} from "@/lib/site-config";
+import { PAGE_IMAGES } from "@/lib/page-images";
 import { getSiteUrl } from "@/lib/site-url";
-import { Phone, BookOpen, ExternalLink } from "lucide-react";
+import { generateFAQSchema } from "@/lib/schema";
 
 const siteUrl = getSiteUrl();
 
@@ -20,107 +34,203 @@ export const metadata: Metadata = {
   },
 };
 
+const homepageFaqs = [
+  ...coreHomeFindingFaqs,
+  {
+    question: "Which markets does Dr. Jan Duffy cover for home searches?",
+    answer:
+      "Primary focus is Las Vegas and Southern Nevada, with Berkshire Hathaway HomeServices coordination for California and Arizona clients who are relocating or comparing markets across state lines.",
+  },
+  {
+    question: "How quickly can I tour a home after we talk?",
+    answer:
+      "After a buyer consultation, you can book a home showing for a specific address or an in-person office appointment to refine the shortlist. Same-week tours are common when financing readiness and criteria are clear.",
+  },
+];
+
 export default function Home() {
-  const definedTermSchema = {
+  const webPageSchema = {
     "@context": "https://schema.org",
-    "@type": "DefinedTermSet",
+    "@type": "WebPage",
+    "@id": `${siteUrl}/#webpage`,
     name: siteConfig.h1,
     url: siteUrl,
-    hasDefinedTerm: GLOSSARY_TERMS.map((term) => ({
-      "@type": "DefinedTerm",
-      name: term.term,
-      description: term.shortDefinition,
-      url: `${siteUrl}/glossary/${term.slug}`,
-    })),
+    description: siteConfig.description,
+    isPartOf: { "@id": `${siteUrl}/#website` },
+    about: { "@id": `${siteUrl}/#agent` },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "h2", "h3"],
+    },
   };
+
+  const faqSchema = generateFAQSchema(homepageFaqs);
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(definedTermSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([webPageSchema, faqSchema]),
+        }}
       />
       <Navbar />
       <main>
-        <section className="bg-slate-900 text-white py-16 md:py-24 pt-28 md:pt-32">
-          <div className="container mx-auto px-4 max-w-4xl text-center">
-            <p className="text-blue-300 text-sm font-semibold tracking-wide uppercase mb-4">
-              Nevada real estate glossary
-            </p>
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">{siteConfig.h1}</h1>
-            <p className="text-lg md:text-xl text-slate-300 mb-8">
-              Plain-language definitions for buyers, sellers, and investors in Las Vegas and
-              statewide—written by {agentInfo.name}, {agentInfo.title}.
-            </p>
-            <a
-              href={agentInfo.phoneTel}
-              className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-md font-semibold transition-colors"
-            >
-              <Phone className="h-5 w-5" aria-hidden />
-              Call {agentInfo.phone}
-            </a>
-          </div>
-        </section>
+        <LuxuryPageHero
+          brand="Ask Berkshire Homes · Dr. Jan Duffy"
+          h1={siteConfig.h1}
+          subhead="Hyper-focused answers for buyers searching Las Vegas, Nevada, California, and Arizona — with Berkshire Hathaway HomeServices representation that stays personal."
+          imageKey="luxuryExterior"
+          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
+          secondaryCta={{ label: "Browse luxury homes", href: "/luxury-homes" }}
+        />
 
-        <section className="py-16 bg-white">
-          <div className="container mx-auto px-4 max-w-4xl">
-            <div className="flex items-center gap-2 mb-8">
-              <BookOpen className="h-6 w-6 text-blue-600" aria-hidden />
-              <h2 className="text-2xl font-bold text-slate-900">Browse terms</h2>
+        <RealScoutOfficeWidget
+          title="Live office listings — start the search now"
+          subtitle="MLS homes for sale through Dr. Jan Duffy’s Berkshire Hathaway HomeServices office. Filter, shortlist, then schedule a showing."
+          priceMin="500000"
+          priceMax="8000000"
+        />
+
+        <section className="py-16 md:py-20 bg-white">
+          <div className="container mx-auto max-w-6xl px-4 grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
+                Why home buyers hire Dr. Jan Duffy
+              </h2>
+              <p className="text-slate-600 mb-8 leading-relaxed">
+                Finding a home is a series of sharp questions: price, timing, HOA rules, commute, and
+                which Berkshire Hathaway HomeServices agent will actually walk the deal with you.
+                Dr. Jan Duffy is that agent for Las Vegas — and the bridge for California and Arizona
+                relocations.
+              </p>
+              <ul className="space-y-6">
+                {uniquenessPoints.map((point) => (
+                  <li key={point.title}>
+                    <h3 className="text-lg font-semibold text-slate-900 mb-1">{point.title}</h3>
+                    <p className="text-slate-600 text-sm leading-relaxed">{point.body}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="space-y-6">
-              {GLOSSARY_TERMS.map((term) => (
-                <li
-                  key={term.slug}
-                  className="border border-slate-200 rounded-lg p-6 hover:border-blue-300 transition-colors"
-                >
-                  <Link href={`/glossary/${term.slug}`} className="group block">
-                    <h3 className="text-xl font-semibold text-slate-900 group-hover:text-blue-700 mb-2">
-                      {term.term}
-                    </h3>
-                    <p className="text-slate-600">{term.shortDefinition}</p>
-                    <span className="inline-block mt-3 text-blue-600 text-sm font-medium">
-                      Read full definition →
-                    </span>
-                  </Link>
-                </li>
+            <div className="relative aspect-[4/5] overflow-hidden bg-stone-200">
+              <Image
+                src={PAGE_IMAGES.agentPortrait.src}
+                alt={PAGE_IMAGES.agentPortrait.alt}
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 40vw"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section className="py-16 md:py-20 bg-stone-100">
+          <div className="container mx-auto max-w-6xl px-4">
+            <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-3">
+              Markets we answer questions for
+            </h2>
+            <p className="text-slate-600 mb-10 max-w-2xl">
+              One agent, four geographies of intent — local Las Vegas execution plus Berkshire
+              Hathaway HomeServices reach when your search crosses state lines.
+            </p>
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {serviceMarkets.map((market) => (
+                <article key={market.slug} className="bg-white border border-stone-200 p-6">
+                  <h3 className="font-display text-xl text-slate-900 mb-2">{market.name}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">{market.focus}</p>
+                </article>
               ))}
-            </ul>
+            </div>
           </div>
         </section>
 
-        <section className="py-14 bg-slate-50 border-t border-slate-200">
-          <div className="container mx-auto px-4 max-w-4xl text-center">
-            <h2 className="text-2xl font-bold text-slate-900 mb-3">Have a specific question?</h2>
-            <p className="text-slate-600 mb-6">
-              Transaction questions with your address and timeline get clearer answers than generic
-              web search.
-            </p>
-            <a
-              href={siteConfig.sisterSite.href}
-              className="inline-flex items-center gap-2 text-blue-700 font-semibold hover:underline"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              {siteConfig.sisterSite.label}
-              <ExternalLink className="h-4 w-4" aria-hidden />
-            </a>
-          </div>
-        </section>
-
-        <section className="py-12 bg-white">
-          <div className="container mx-auto px-4 max-w-3xl text-center text-sm text-slate-600">
-            <p>
-              {agentInfo.name}, {agentInfo.title} · Licensed since 2008 · 35 years in Las Vegas
-            </p>
-            <p className="mt-2">{officeInfo.address.full}</p>
-            <p className="mt-2">
-              <a href={agentInfo.phoneTel} className="text-blue-700 font-medium">
+        <section className="relative py-20 md:py-24 text-white overflow-hidden">
+          <Image
+            src={PAGE_IMAGES.desertEstate.src}
+            alt={PAGE_IMAGES.desertEstate.alt}
+            fill
+            className="object-cover"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-slate-950/75" aria-hidden />
+          <div className="relative z-10 container mx-auto max-w-4xl px-4 text-center">
+            <h2 className="font-display text-3xl md:text-5xl mb-4">
+              Berkshire Hathaway HomeServices. Local judgment from Dr. Jan.
+            </h2>
+            <p className="text-stone-200 mb-8 leading-relaxed">
+              Licensed since {agentStats.servingSince} · {agentStats.yearsInLasVegas} years in Las
+              Vegas · {agentStats.volumeClosed} career sales volume. Call{" "}
+              <a href={agentInfo.phoneTel} className="text-amber-100 underline-offset-2 hover:underline">
                 {agentInfo.phone}
-              </a>
+              </a>{" "}
+              or book below.
             </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link
+                href="/why-berkshire-hathaway"
+                className="inline-flex bg-amber-100 text-slate-900 px-6 py-3 text-sm font-semibold no-underline hover:bg-white"
+              >
+                Why BHHS matters
+              </Link>
+              <Link
+                href="/buyers"
+                className="inline-flex border border-white/40 px-6 py-3 text-sm font-semibold no-underline hover:bg-white/10"
+              >
+                Buyer path
+              </Link>
+            </div>
           </div>
         </section>
+
+        <HomeFindingQuestions items={homepageFaqs} />
+
+        <section className="py-16 bg-white border-t border-stone-200">
+          <div className="container mx-auto max-w-6xl px-4 grid md:grid-cols-2 gap-10 items-center">
+            <div className="relative aspect-[16/11] overflow-hidden bg-stone-200">
+              <Image
+                src={PAGE_IMAGES.modernInterior.src}
+                alt={PAGE_IMAGES.modernInterior.alt}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+            </div>
+            <div>
+              <h2 className="font-display text-3xl text-slate-900 mb-4">
+                What happens after you ask the first question
+              </h2>
+              <ol className="space-y-4 text-slate-700">
+                <li>
+                  <h3 className="font-semibold text-slate-900">1. Buyer consultation</h3>
+                  <p className="text-sm mt-1">
+                    Align budget, neighborhoods, and timeline — including CA or AZ move logistics.
+                  </p>
+                </li>
+                <li>
+                  <h3 className="font-semibold text-slate-900">2. MLS shortlist via RealScout</h3>
+                  <p className="text-sm mt-1">
+                    Use the office listings above, then refine with Dr. Jan’s market read.
+                  </p>
+                </li>
+                <li>
+                  <h3 className="font-semibold text-slate-900">3. Showing or office appointment</h3>
+                  <p className="text-sm mt-1">
+                    Tour homes or sit down at {officeInfo.address.city} to lock offer strategy.
+                  </p>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <CalendlyTrio
+          heading="Use all three ways to work with Dr. Jan"
+          subheading="Buyer consultation for strategy, home showing for tours, in-person appointment for deep planning — each Calendly path is live."
+          primary="buyerConsultation"
+        />
+
+        <NapStrip />
       </main>
       <Footer />
     </>

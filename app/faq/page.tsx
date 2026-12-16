@@ -13,6 +13,9 @@ import {
 } from "@/lib/schema";
 
 import { pageMetadata } from "@/lib/page-metadata";
+import RealScoutOfficeWidget from "@/components/realscout/RealScoutOfficeWidget";
+import CalendlyTrio from "@/components/calendly/CalendlyTrio";
+import NapStrip from "@/components/sections/NapStrip";
 
 export const metadata: Metadata = pageMetadata({
   path: "/faq",
@@ -199,6 +202,9 @@ export default function FAQPage() {
           {/* FAQ Categories */}
           <div className="max-w-4xl mx-auto space-y-12">
             {faqCategories.map((category) => (
+
+          <RealScoutOfficeWidget />
+
               <section key={category.title}>
                 <h2 className="text-2xl font-bold text-slate-900 mb-6 pb-2 border-b border-slate-200">
                   {category.title}
@@ -237,7 +243,8 @@ export default function FAQPage() {
         {/* Last Updated */}
         <div className="text-center text-sm text-slate-500 mt-8">Last Updated: January 2026</div>
       </main>
-      <RealScoutListings />
+      <CalendlyTrio primary="buyerConsultation" />
+      <NapStrip />
       <Footer />
     </>
   );

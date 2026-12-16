@@ -7,6 +7,9 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-metadata";
 import { agentInfo, siteConfig } from "@/lib/site-config";
 import { getSiteUrl } from "@/lib/site-url";
+import RealScoutOfficeWidget from "@/components/realscout/RealScoutOfficeWidget";
+import CalendlyTrio from "@/components/calendly/CalendlyTrio";
+import NapStrip from "@/components/sections/NapStrip";
 
 export const metadata: Metadata = pageMetadata({
   path: "/why-berkshire-hathaway",
@@ -61,6 +64,9 @@ export default function WhyBrokerageSupportPage() {
           </div>
 
           {/* Warren Buffett Section */}
+
+          <RealScoutOfficeWidget />
+
           <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
             <div className="grid md:grid-cols-2 gap-8 items-center">
               <div>
@@ -231,7 +237,8 @@ export default function WhyBrokerageSupportPage() {
             </div>
           </section>
         </div>
-        <RealScoutListings />
+        <CalendlyTrio primary="buyerConsultation" />
+      <NapStrip />
       </main>
       <Footer />
     </>
