@@ -1,10 +1,16 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
-import RealScoutListings from "@/components/realscout/RealScoutListings";
-import Link from "next/link";
-import { Phone } from "lucide-react";
-import type { Metadata } from "next";
+import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
+import RealScoutOfficeWidget from "@/components/realscout/RealScoutOfficeWidget";
+import CalendlyTrio from "@/components/calendly/CalendlyTrio";
+import NapStrip from "@/components/sections/NapStrip";
 import SchemaScript from "@/components/SchemaScript";
+import { pageMetadata } from "@/lib/page-metadata";
+import { agentInfo, coreHomeFindingFaqs, officeInfo } from "@/lib/site-config";
+import { PAGE_IMAGES } from "@/lib/page-images";
 import {
   generateBreadcrumbSchema,
   generateFAQSchema,
@@ -12,25 +18,19 @@ import {
   combineSchemas,
 } from "@/lib/schema";
 
-import { pageMetadata } from "@/lib/page-metadata";
-import RealScoutOfficeWidget from "@/components/realscout/RealScoutOfficeWidget";
-import CalendlyTrio from "@/components/calendly/CalendlyTrio";
-import NapStrip from "@/components/sections/NapStrip";
-
 export const metadata: Metadata = pageMetadata({
   path: "/faq",
-  title: "Las Vegas Real Estate FAQ",
+  title: "Home Finding FAQ | Dr. Jan Duffy · Berkshire Hathaway HomeServices",
   description:
-    "Frequently asked questions about Las Vegas real estate, buying, selling, and working with Dr. Jan Duffy, REALTOR®.",
+    "FAQ on finding a home with Dr. Jan Duffy — Las Vegas, Nevada, California, and Arizona buyers, Berkshire Hathaway HomeServices representation, buying, selling, and scheduling. Call (702) 842-1192.",
   keywords: [
-    "FAQ",
-    "Las Vegas real estate questions",
+    "Las Vegas real estate FAQ",
+    "Berkshire Hathaway HomeServices questions",
+    "Dr. Jan Duffy FAQ",
     "buying a home Las Vegas",
-    "selling a home Henderson",
   ],
 });
 
-// Breadcrumb items
 const breadcrumbs = [
   { name: "Home", url: "/" },
   { name: "FAQ", url: "/faq" },
@@ -38,126 +38,85 @@ const breadcrumbs = [
 
 const faqCategories = [
   {
-    title: "Brokerage & agent support",
+    title: "Hiring Dr. Jan Duffy & Berkshire Hathaway HomeServices",
     faqs: [
+      ...coreHomeFindingFaqs.map((item) => ({ q: item.question, a: item.answer })),
       {
-        q: "Why should I choose Dr. Jan Duffy?",
-        a: "Dr. Jan Duffy is a Las Vegas REALTOR®, licensed since 2008 · 35 years in Las Vegas, with strong ethical standards and a nationwide referral network. When you're making the biggest purchase of your life, that trust matters.",
-      },
-      {
-        q: "What areas does Dr. Jan Duffy serve?",
-        a: "Dr. Jan Duffy serves all of Las Vegas, Henderson, North Las Vegas, and surrounding areas, with specialized expertise in Summerlin, The Ridges, Skye Canyon, Southern Highlands, Green Valley, Inspirada, and all Henderson communities.",
-      },
-      {
-        q: "Does using a local REALTOR® cost more?",
-        a: "No. Commission rates are negotiable and comparable to other brokerages. The value you receive—global marketing exposure, trusted brand recognition, and experienced agents—often helps homes sell faster and for more money.",
+        q: "Does using a Berkshire Hathaway HomeServices agent cost more?",
+        a: "Commission rates are negotiable and comparable across brokerages. The value is marketing reach, referral coordination, and an agent — Dr. Jan Duffy — who stays on your strategy, not a handoff after the first call.",
       },
     ],
   },
   {
-    title: "Buying a Home in Las Vegas",
+    title: "Buying a home in Las Vegas & Nevada",
     faqs: [
       {
         q: "How long does the home buying process take?",
-        a: "Typically 30-45 days from offer acceptance to closing. Cash purchases can close in as little as 7-14 days. The timeline depends on financing, inspections, and contingencies.",
+        a: "Typically 30–45 days from offer acceptance to closing. Cash purchases can close in as little as 7–14 days. Timeline depends on financing, inspections, and contingencies.",
       },
       {
         q: "Do I need a pre-approval before looking at homes?",
-        a: "Yes, a pre-approval letter is essential. It shows sellers you're serious and gives you a clear budget. Dr. Jan can connect you with trusted local lenders who offer competitive rates.",
+        a: "A pre-approval letter clarifies budget and strengthens offers. Dr. Jan Duffy can connect you with local lenders during or after your buyer consultation.",
       },
       {
         q: "How much do I need for a down payment?",
-        a: "Down payment requirements vary: FHA loans require 3.5%, conventional loans typically 3-20%, and VA/USDA loans may require 0% down. Dr. Jan can connect you with lenders who specialize in various loan programs.",
+        a: "Requirements vary by loan type: FHA often 3.5%, conventional commonly 3–20%, and some VA programs may allow 0% down. Confirm current program rules with your lender.",
       },
       {
-        q: "Is now a good time to buy in Las Vegas?",
-        a: "Yes. With more inventory, returning negotiating power, and stable interest rates, buyers have more options than they've had in years. Well-priced homes still move quickly, but you won't face the bidding wars of 2021-2022.",
-      },
-      {
-        q: "Does Dr. Jan help with new construction homes?",
-        a: "Yes! Dr. Jan provides free buyer representation for new construction purchases from builders like Toll Brothers, Lennar, and Century Communities—the builder pays the commission, not you. Having representation protects your interests.",
+        q: "Does Dr. Jan help with new construction?",
+        a: "Yes. She provides buyer representation on new construction from major builders when the builder pays the cooperating commission — so you keep advocacy on upgrades, contracts, and closing timeline.",
       },
     ],
   },
   {
-    title: "Selling Your Home",
+    title: "Selling & home value questions",
     faqs: [
       {
-        q: "What is my home worth in today's market?",
-        a: "Home values depend on location, condition, size, and recent comparable sales. Dr. Jan provides free, comprehensive home valuations using current MLS data and her expertise as a REALTOR® licensed since 2008 · 35 years in Las Vegas.",
+        q: "What is my home worth in today’s market?",
+        a: "Value depends on location, condition, square footage, lot attributes, and recent comparable sales. Dr. Jan Duffy provides a free CMA using current MLS data — more precise than automated estimates.",
       },
       {
         q: "How long will it take to sell my home?",
-        a: "Currently, well-priced homes in Las Vegas are selling in an average of 28 days. Luxury homes may take longer (45+ days). Pricing strategy is crucial—overpriced homes can sit for months.",
+        a: "Well-priced Las Vegas homes have recently averaged near 28 days on market; luxury segments often take longer. Pricing strategy is the largest controllable factor.",
       },
       {
-        q: "What do I need to do to prepare my home for sale?",
-        a: "Dr. Jan provides a personalized preparation checklist for every listing. Generally, decluttering, minor repairs, fresh paint, and professional photography are the highest-ROI improvements.",
-      },
-      {
-        q: "How does Dr. Jan market my home?",
-        a: "Dr. Jan Duffy provides world-class marketing including professional photography, virtual tours, MLS syndication to 100+ websites, social media promotion, nationwide referral network exposure, and targeted digital advertising.",
-      },
-      {
-        q: "Should I wait for prices to go higher?",
-        a: "Current appreciation of 4.2% YoY suggests prices are stable with gradual increases. Timing the market is difficult—most sellers do better by listing when ready rather than waiting. Dr. Jan can provide a personalized market analysis.",
+        q: "How does Dr. Jan market a listing?",
+        a: "Professional photography, MLS syndication, Berkshire Hathaway HomeServices brand exposure, targeted digital outreach, and nationwide referral visibility for relocation buyers.",
       },
     ],
   },
   {
-    title: "Investment Properties",
+    title: "California & Arizona relocation",
     faqs: [
       {
-        q: "Is Las Vegas good for real estate investing?",
-        a: "Yes. Las Vegas offers strong rental yields, appreciation potential, no state income tax, and a growing population. However, not all areas perform equally—Dr. Jan can identify neighborhoods with the best investment potential.",
+        q: "Can Dr. Jan Duffy help if I am relocating from California or Arizona?",
+        a: "Yes. She regularly guides CA and AZ buyers through Nevada taxes, HOA documents, and neighborhood fit, and uses Berkshire Hathaway HomeServices referrals when you still need listing support in your current state.",
       },
       {
-        q: "What kind of returns can I expect?",
-        a: "Returns vary by property type and location. Typical Las Vegas rental properties generate 5-8% cash-on-cash returns. Dr. Jan can analyze specific opportunities and provide realistic projections.",
+        q: "Which Las Vegas areas do relocators compare most often?",
+        a: "Summerlin, Henderson (including Green Valley and Inspirada), Centennial Hills, and Southern Highlands come up often for commute patterns, amenities, and home styles. Dr. Jan matches streets to your budget and daily logistics — not generic labels.",
       },
       {
-        q: "Does Dr. Jan help with rental properties?",
-        a: "Yes. Dr. Jan specializes in investment properties and can help identify opportunities, analyze returns, and connect you with property management resources.",
+        q: "How does Nevada cost of living compare for California movers?",
+        a: "Many relocators cite no state income tax and lower housing costs versus coastal California metros. Run your own tax and HOA numbers — Dr. Jan helps with housing math, not tax advice.",
       },
     ],
   },
   {
-    title: "Relocating to Las Vegas",
+    title: "Scheduling & working together",
     faqs: [
-      {
-        q: "Can Dr. Jan help with relocations?",
-        a: "Absolutely! A nationwide referral network makes relocations seamless. Dr. Jan can coordinate with agents in your current city while providing expert guidance on Las Vegas neighborhoods, schools, and communities.",
-      },
-      {
-        q: "What are the best neighborhoods for families?",
-        a: "Summerlin, Henderson (Green Valley, Inspirada), and Centennial Hills are top choices for families, offering nearby public schools, parks, and community amenities. Dr. Jan can match you with the right neighborhood based on your priorities.",
-      },
-      {
-        q: "How is the cost of living in Las Vegas?",
-        a: "Las Vegas offers lower costs than most major metros, especially California. No state income tax, affordable housing compared to coastal cities, and reasonable utility costs make it attractive for relocators.",
-      },
-    ],
-  },
-  {
-    title: "Working with Dr. Jan Duffy",
-    faqs: [
-      {
-        q: "What is Dr. Jan Duffy's experience?",
-        a: "Dr. Jan has been licensed since 2008 · 35 years in Las Vegas, backed by $127M+ in Dr. Duffy Group career sales and 500+ satisfied clients. She specializes in residential, luxury, investment, and relocation services throughout Southern Nevada.",
-      },
       {
         q: "How do I contact Dr. Jan Duffy?",
-        a: "Call or text (702) 842-1192 or email homes@heyberkshire.com. Office located at 9406 W Lake Mead Blvd, Suite 100, Las Vegas, NV 89134.",
+        a: `Call or text ${agentInfo.phone}, email ${agentInfo.email}, or book Calendly for a buyer consultation, home showing, or in-person appointment. Office: ${officeInfo.address.full}.`,
       },
       {
         q: "What areas does Dr. Jan cover?",
-        a: "Dr. Jan serves all of Las Vegas, Henderson, Summerlin, Green Valley, North Las Vegas, Southern Highlands, Skye Canyon, Centennial Hills, The Ridges, and surrounding communities.",
+        a: "Primary coverage is Las Vegas, Henderson, Summerlin, Green Valley, North Las Vegas, Southern Highlands, Skye Canyon, Centennial Hills, The Ridges, and surrounding Southern Nevada communities, with BHHS coordination for California and Arizona.",
       },
     ],
   },
 ];
 
-// Flatten all FAQs for schema generation
 const allFaqs = faqCategories.flatMap((category) =>
   category.faqs.map((faq) => ({
     question: faq.q,
@@ -165,15 +124,14 @@ const allFaqs = faqCategories.flatMap((category) =>
   }))
 );
 
-// Combined page schemas including all FAQs
 const pageSchemas = combineSchemas(
   generateBreadcrumbSchema(breadcrumbs),
   generateWebPageSchema({
-    name: "Frequently Asked Questions",
+    name: "Home Finding FAQ — Dr. Jan Duffy",
     description:
-      "Comprehensive FAQ about Las Vegas real estate, buying, selling, investing, and working with Dr. Jan Duffy, REALTOR®.",
+      "FAQ about finding a home with Dr. Jan Duffy and Berkshire Hathaway HomeServices across Las Vegas, Nevada, California, and Arizona.",
     url: "/faq",
-    dateModified: "2026-01-25",
+    dateModified: "2026-03-16",
   }),
   generateFAQSchema(allFaqs)
 );
@@ -181,70 +139,107 @@ const pageSchemas = combineSchemas(
 export default function FAQPage() {
   return (
     <>
-      {/* Combined JSON-LD Schema: Breadcrumb + WebPage + FAQPage (all categories) */}
       <SchemaScript schema={pageSchemas} id="faq-page-schema" />
       <Navbar />
-      <main className="pt-24 pb-16">
-        <div className="container mx-auto px-4">
-          {/* Hero */}
-          <div className="max-w-4xl mx-auto text-center mb-16">
-            <div className="inline-block bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold mb-6">
-              Las Vegas REALTOR®
+      <main>
+        <LuxuryPageHero
+          brand="Dr. Jan Duffy · Berkshire Hathaway HomeServices"
+          h1="What do buyers ask before they hire a home-finding agent?"
+          subhead="Direct FAQ answers for Las Vegas, Nevada, California, and Arizona home searches with Dr. Jan Duffy — no fluff, Fair Housing compliant."
+          imageKey="modernInterior"
+          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
+          secondaryCta={{ label: "Contact", href: "/contact" }}
+        />
+
+        <RealScoutOfficeWidget
+          title="Turn FAQ answers into a live shortlist"
+          subtitle="Browse Berkshire Hathaway HomeServices office listings, then book a showing when a home fits."
+          priceMin="400000"
+          priceMax="8000000"
+        />
+
+        <section className="py-16 md:py-20 bg-white">
+          <div className="container mx-auto max-w-6xl px-4 grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
+                Why these FAQs are written as questions first
+              </h2>
+              <p className="text-slate-600 leading-relaxed">
+                Home finding is a Q&A sport: price, timing, HOA rules, relocation logistics, and
+                which Berkshire Hathaway HomeServices agent will walk the deal. Use the categories
+                below, then book time with Dr. Jan Duffy at {agentInfo.phone}.
+              </p>
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-6">
-              Frequently Asked Questions
-            </h1>
-            <p className="text-xl text-slate-600">
-              Everything you need to know about working with{" "} Dr. Jan Duffy in Las Vegas
-            </p>
+            <div className="relative aspect-[16/11] overflow-hidden bg-stone-200">
+              <Image
+                src={PAGE_IMAGES.services.src}
+                alt={PAGE_IMAGES.services.alt}
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+              />
+            </div>
           </div>
+        </section>
 
-          {/* FAQ Categories */}
-          <div className="max-w-4xl mx-auto space-y-12">
+        <div className="pb-8 bg-stone-50">
+          <div className="container mx-auto max-w-4xl px-4 space-y-14 py-16">
             {faqCategories.map((category) => (
-
-          <RealScoutOfficeWidget />
-
               <section key={category.title}>
-                <h2 className="text-2xl font-bold text-slate-900 mb-6 pb-2 border-b border-slate-200">
+                <h2 className="font-display text-2xl md:text-3xl text-slate-900 mb-6 pb-2 border-b border-stone-200">
                   {category.title}
                 </h2>
-                <div className="space-y-4">
-                  {category.faqs.map((faq, index) => (
-                    <div key={index} className="bg-slate-50 rounded-lg p-6">
-                      <h3 className="font-bold text-slate-900 mb-2">{faq.q}</h3>
-                      <p className="text-slate-600">{faq.a}</p>
-                    </div>
+                <div className="space-y-8">
+                  {category.faqs.map((faq) => (
+                    <article key={faq.q} className="border-t border-stone-200 pt-6 first:border-t-0 first:pt-0">
+                      <h3 className="text-xl font-semibold text-slate-900 mb-3">{faq.q}</h3>
+                      <p className="text-slate-700 leading-relaxed">{faq.a}</p>
+                    </article>
                   ))}
                 </div>
               </section>
             ))}
           </div>
-
-          {/* CTA */}
-          <section className="mt-16 text-center bg-blue-600 text-white rounded-2xl p-8 md:p-12 max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Still Have Questions?</h2>
-            <p className="text-xl text-blue-100 mb-8">
-              Dr. Jan Duffy is happy to answer any questions about Las Vegas real estate or working with her.
-            </p>
-            <a
-              href="tel:+17028421192"
-              className="inline-flex items-center bg-white text-blue-600 px-8 py-4 rounded-md font-bold text-lg hover:bg-blue-50 transition-colors"
-            >
-              <Phone className="h-5 w-5 mr-2" />
-              Call (702) 842-1192
-            </a>
-            <p className="mt-4 text-blue-200 text-sm">
-              Dr. Jan Duffy, REALTOR®
-            </p>
-          </section>
         </div>
 
-        {/* Last Updated */}
-        <div className="text-center text-sm text-slate-500 mt-8">Last Updated: January 2026</div>
+        <section className="relative py-20 text-white overflow-hidden">
+          <Image
+            src={PAGE_IMAGES.desertEstate.src}
+            alt={PAGE_IMAGES.desertEstate.alt}
+            fill
+            className="object-cover"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-slate-950/75" aria-hidden />
+          <div className="relative z-10 container mx-auto max-w-4xl px-4 text-center">
+            <h2 className="font-display text-3xl md:text-5xl mb-4">Still have a question?</h2>
+            <p className="text-stone-200 mb-8">
+              Call{" "}
+              <a
+                href={agentInfo.phoneTel}
+                className="text-amber-100 underline-offset-2 hover:underline"
+              >
+                {agentInfo.phone}
+              </a>{" "}
+              or book a consultation below.
+            </p>
+            <Link
+              href="/contact"
+              className="inline-flex bg-amber-100 text-slate-900 px-6 py-3 text-sm font-semibold no-underline hover:bg-white"
+            >
+              Go to contact
+            </Link>
+          </div>
+        </section>
+
+        <CalendlyTrio
+          heading="Book time instead of guessing"
+          subheading="Buyer consultation, home showing, or in-person appointment — pick the meeting that matches your question."
+          primary="buyerConsultation"
+        />
+
+        <NapStrip />
       </main>
-      <CalendlyTrio primary="buyerConsultation" />
-      <NapStrip />
       <Footer />
     </>
   );

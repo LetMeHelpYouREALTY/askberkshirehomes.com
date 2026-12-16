@@ -1,67 +1,63 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
-import RealScoutListings from "@/components/realscout/RealScoutListings";
-import CalendlyWidget from "@/components/calendly/CalendlyWidget";
-import Link from "next/link";
-import { Phone, CheckCircle, Home, TrendingUp, MapPin, Calculator, Clock, DollarSign } from "lucide-react";
-import type { Metadata } from "next";
+import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
 import RealScoutOfficeWidget from "@/components/realscout/RealScoutOfficeWidget";
+import HomeFindingQuestions from "@/components/sections/HomeFindingQuestions";
 import CalendlyTrio from "@/components/calendly/CalendlyTrio";
 import NapStrip from "@/components/sections/NapStrip";
+import CalendlyButton from "@/components/calendly/CalendlyButton";
+import { pageMetadata } from "@/lib/page-metadata";
+import { agentInfo, agentStats } from "@/lib/site-config";
+import { PAGE_IMAGES } from "@/lib/page-images";
+import { CALENDLY_EVENTS } from "@/lib/calendly";
+import { generateFAQSchema } from "@/lib/schema";
 
-export const metadata: Metadata = {
-  title: "Free Home Valuation Las Vegas | What's Your Home Worth?",
+export const metadata: Metadata = pageMetadata({
+  path: "/home-valuation",
+  title: "Free Home Valuation Las Vegas | Dr. Jan Duffy CMA",
   description:
-    "Get a free, accurate home valuation in Las Vegas from Dr. Jan Duffy. Expert CMA analysis for Summerlin, Henderson, Green Valley & all Las Vegas neighborhoods. Call (702) 842-1192.",
+    "Get a free Las Vegas home valuation from Dr. Jan Duffy — comps-based CMA for Summerlin, Henderson, and Southern Nevada. Book a listing consultation. Call (702) 842-1192.",
   keywords: [
     "home valuation Las Vegas",
     "what is my home worth Las Vegas",
-    "free home value estimate",
-    "CMA Las Vegas",
+    "free CMA Las Vegas",
     "Summerlin home value",
     "Henderson home value",
   ],
-};
+});
 
-// FAQ Schema for SEO
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "How accurate are online home value estimates like Zillow's Zestimate?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Online estimates like Zillow's Zestimate can be off by 5-15% or more, especially in markets like Las Vegas where home features vary significantly. They cannot account for upgrades, condition, views, or lot characteristics. A professional CMA from a local expert provides far more accurate pricing.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What factors affect my Las Vegas home's value?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Key factors include location (neighborhood, school zone, proximity to amenities), square footage, lot size, number of bedrooms and bathrooms, age of the home, upgrades (kitchen, bathrooms, flooring), pool, views, HOA fees, and current market conditions. In Las Vegas, features like solar panels, energy efficiency, and covered patios also significantly impact value.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How long does a home valuation take?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Dr. Jan Duffy typically provides a comprehensive market analysis within 24-48 hours of receiving your property information. The analysis includes recent comparable sales, current competition, and a recommended price range.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Is a home valuation the same as an appraisal?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "No. A home valuation or CMA (Comparative Market Analysis) is a real estate agent's estimate based on market data. An appraisal is a formal valuation by a licensed appraiser, typically required by lenders. CMAs are free and useful for listing decisions; appraisals cost $400-600 and are required for financing.",
-      },
-    },
-  ],
-};
+const valuationFaqs = [
+  {
+    question: "How accurate are online home value estimates like Zillow’s Zestimate?",
+    answer:
+      "Automated estimates can miss upgrades, condition, views, and lot characteristics — often by 5–15% or more in varied Las Vegas product. A professional CMA from Dr. Jan Duffy uses current MLS comps.",
+  },
+  {
+    question: "What factors affect my Las Vegas home’s value?",
+    answer:
+      "Location, square footage, lot size, bed/bath count, age, kitchen and bath updates, pool, views, HOA fees, solar or efficiency features, and current competing inventory. Condition and presentation still move offers.",
+  },
+  {
+    question: "How long does a home valuation take?",
+    answer:
+      "Dr. Jan Duffy typically delivers a comprehensive market analysis within 24–48 hours of receiving your property details — including recent sales, active competition, and a recommended price range.",
+  },
+  {
+    question: "Is a home valuation the same as an appraisal?",
+    answer:
+      "No. A CMA is an agent’s market opinion for listing strategy. An appraisal is a formal lender-required opinion by a licensed appraiser and usually costs several hundred dollars.",
+  },
+  {
+    question: "What should I do after I get my valuation?",
+    answer:
+      "Book a listing consultation to decide prep, timing, and price. If you are also buying, use a buyer consultation so sell-and-buy dates stay aligned.",
+  },
+];
+
+const faqSchema = generateFAQSchema(valuationFaqs);
 
 export default function HomeValuationPage() {
   return (
@@ -71,426 +67,161 @@ export default function HomeValuationPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <Navbar />
-      <main className="pt-24 pb-16">
-        <div className="container mx-auto px-4">
-          {/* Breadcrumb */}
-          <div className="max-w-6xl mx-auto mb-6">
-            <nav className="text-sm text-slate-500">
-              <Link href="/" className="hover:text-blue-600">Home</Link>
-              {" / "}
-              <Link href="/sellers" className="hover:text-blue-600">Sellers</Link>
-              {" / "}
-              <span className="text-slate-900">Home Valuation</span>
-            </nav>
-          </div>
+      <main>
+        <LuxuryPageHero
+          brand="Dr. Jan Duffy · Berkshire Hathaway HomeServices"
+          h1="What is your Las Vegas home actually worth right now?"
+          subhead="Free comps-based valuation from Dr. Jan Duffy — then a listing consultation if you are ready to price, prep, and launch with Berkshire Hathaway HomeServices."
+          imageKey="classicHome"
+          primaryCta={{ label: "Book Listing Consultation", calendly: "appointment" }}
+          secondaryCta={{ label: "Call (702) 842-1192", href: agentInfo.phoneTel }}
+        />
 
-          {/* Hero */}
-          <div className="max-w-4xl mx-auto text-center mb-16">
-            <div className="inline-block bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold mb-6">
-              Las Vegas REALTOR®
-            </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-6">
-              What's Your Las Vegas Home Worth?
-            </h1>
-            <p className="text-xl text-slate-600">
-              Get a free, no-obligation home valuation from Dr. Jan Duffy. Accurate pricing backed by Las Vegas market 35 years of Las Vegas expertise and $127M+ in closed transactions.
-            </p>
-          </div>
+        <RealScoutOfficeWidget
+          title="Compare your home against live listings"
+          subtitle="See active Berkshire Hathaway HomeServices office inventory in your price band while you wait for your CMA."
+          priceMin="350000"
+          priceMax="5000000"
+        />
 
-          <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto mb-16">
-            {/* Calendly Widget */}
-            <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-              <div className="bg-blue-600 text-white p-4 text-center">
-                <h2 className="text-2xl font-bold">Schedule Your Free Valuation</h2>
-                <p className="text-blue-100 text-sm mt-1">
-                  Book a consultation with Dr. Jan Duffy
-                </p>
-              </div>
-
-          <RealScoutOfficeWidget />
-
-              <CalendlyWidget url="https://calendly.com/drjanduffy/showing" height="650px" />
-              <p className="text-xs text-slate-500 text-center p-4 border-t border-slate-200">
-                No obligation. No pressure. Just accurate information from Dr. Jan Duffy.
+        <section className="py-16 md:py-20 bg-white">
+          <div className="container mx-auto max-w-6xl px-4 grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
+                Why ask Dr. Jan Duffy instead of a portal estimate?
+              </h2>
+              <p className="text-slate-600 mb-6 leading-relaxed">
+                Portals average algorithms. Dr. Jan Duffy reads the street: recent closed sales,
+                active competition, and the upgrades buyers pay for in your micro-market. Licensed
+                since {agentStats.servingSince} · {agentStats.yearsInLasVegas} years in Las Vegas ·{" "}
+                {agentStats.volumeClosed} career volume.
               </p>
+              <h3 className="text-lg font-semibold text-slate-900 mb-2">What you receive</h3>
+              <ul className="space-y-2 text-sm text-slate-600 mb-8">
+                <li>Recommended list-price range with supporting comps</li>
+                <li>Notes on prep that change offers in your band</li>
+                <li>Timing guidance if you are also buying the next home</li>
+              </ul>
+              <div className="flex flex-wrap gap-3">
+                <CalendlyButton
+                  url={CALENDLY_EVENTS.appointment.url}
+                  text="Schedule listing consultation"
+                  className="inline-flex bg-slate-900 text-white px-5 py-3 text-sm font-semibold no-underline hover:bg-slate-800"
+                />
+                <CalendlyButton
+                  url={CALENDLY_EVENTS.buyerConsultation.url}
+                  text="Sell-and-buy strategy call"
+                  className="inline-flex border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-900 no-underline hover:bg-stone-50"
+                />
+              </div>
             </div>
+            <div className="relative aspect-[4/5] overflow-hidden bg-stone-200">
+              <Image
+                src={PAGE_IMAGES.mission.src}
+                alt={PAGE_IMAGES.mission.alt}
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 40vw"
+              />
+            </div>
+          </div>
+        </section>
 
-            {/* Value Prop */}
-            <div className="space-y-8">
-              <div className="bg-slate-900 text-white rounded-lg p-8">
-                <h2 className="text-2xl font-bold mb-4">Why Request a Professional Valuation?</h2>
-                <p className="text-slate-300 mb-6">
-                  Online estimators like Zillow's "Zestimate" can be off by 10% or more—that's
-                  $45,000+ on a typical Las Vegas home. Dr. Jan Duffy provides a comprehensive
-                  market analysis using current MLS data, recent comparable sales, and her expertise as a REALTOR® licensed since 2008 · 35 years in Las Vegas. The result? Accurate pricing that helps you sell
-                  faster and for more money.
+        <section className="py-16 md:py-20 bg-stone-100">
+          <div className="container mx-auto max-w-6xl px-4">
+            <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-3">
+              How do you request a valuation?
+            </h2>
+            <p className="text-slate-600 mb-10 max-w-2xl">
+              Three paths — pick what matches your urgency. Call {agentInfo.phone} if you need a
+              same-day conversation.
+            </p>
+            <div className="grid md:grid-cols-3 gap-6">
+              <article className="bg-white border border-stone-200 p-6">
+                <h3 className="font-display text-xl text-slate-900 mb-2">1. Call or text</h3>
+                <p className="text-sm text-slate-600 leading-relaxed mb-4">
+                  Share your address and a few upgrade notes. Dr. Jan will confirm what she needs
+                  for the CMA.
                 </p>
-                <div className="space-y-3">
-                  {[
-                    "Accurate pricing based on actual market data",
-                    "Consideration of your home's unique features",
-                    "Current buyer demand analysis",
-                    "Neighborhood-specific insights",
-                    "No obligation or pressure to sell",
-                  ].map((item) => (
-                    <div key={item} className="flex items-center">
-                      <CheckCircle className="h-5 w-5 text-green-400 mr-3 flex-shrink-0" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Market Stats */}
-              <div className="bg-blue-50 rounded-lg p-8">
-                <h3 className="font-bold text-slate-900 mb-4">Las Vegas Market | January 2026</h3>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-blue-600">$450K</div>
-                    <div className="text-sm text-slate-600">Median Home Price</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-green-600">+4.2%</div>
-                    <div className="text-sm text-slate-600">YoY Appreciation</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-blue-600">28 Days</div>
-                    <div className="text-sm text-slate-600">Avg. Days on Market</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-blue-600">2.1 Mo</div>
-                    <div className="text-sm text-slate-600">Inventory</div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Expert Quote */}
-              <div className="bg-slate-50 rounded-lg p-6">
-                <blockquote className="text-slate-700 italic mb-3">
-                  "Pricing your home correctly from day one is the single most important factor in
-                  getting top dollar. That's why I use comprehensive market analysis—not just
-                  algorithms—to determine your home's true value."
-                </blockquote>
-                <cite className="text-slate-900 font-semibold text-sm">
-                  — Dr. Jan Duffy, REALTOR®
-                </cite>
-              </div>
-
-              {/* Call Option */}
-              <div className="text-center">
-                <p className="text-slate-600 mb-4">Prefer to talk? Call Dr. Jan directly:</p>
                 <a
-                  href="tel:+17028421192"
-                  className="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-md font-bold transition-colors"
+                  href={agentInfo.phoneTel}
+                  className="text-sm font-semibold text-slate-900 no-underline hover:underline"
                 >
-                  <Phone className="h-5 w-5 mr-2" />
-                  (702) 842-1192
+                  {agentInfo.phone}
                 </a>
-              </div>
+              </article>
+              <article className="bg-white border border-stone-200 p-6">
+                <h3 className="font-display text-xl text-slate-900 mb-2">2. Listing consultation</h3>
+                <p className="text-sm text-slate-600 leading-relaxed mb-4">
+                  Sit down for a 60-minute appointment to walk price, prep, and launch timing.
+                </p>
+                <CalendlyButton
+                  url={CALENDLY_EVENTS.appointment.url}
+                  text="Book appointment"
+                  className="text-sm font-semibold text-slate-900 no-underline hover:underline bg-transparent p-0"
+                />
+              </article>
+              <article className="bg-white border border-stone-200 p-6">
+                <h3 className="font-display text-xl text-slate-900 mb-2">3. Sell-and-buy plan</h3>
+                <p className="text-sm text-slate-600 leading-relaxed mb-4">
+                  If you need the next home too, start with a buyer consultation so both sides share
+                  one timeline.
+                </p>
+                <Link
+                  href="/sellers"
+                  className="text-sm font-semibold text-slate-900 no-underline hover:underline"
+                >
+                  Seller services overview →
+                </Link>
+              </article>
             </div>
           </div>
+        </section>
 
-          {/* Why Online Estimates Fall Short */}
-          <section className="max-w-5xl mx-auto mb-16">
-            <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
-              Why Online Home Value Estimates Often Miss the Mark
-            </h2>
-            <div className="prose prose-lg max-w-none text-slate-700">
-              <p>
-                If you've checked Zillow, Redfin, or other online home value tools, you've likely
-                noticed the estimates can vary wildly—sometimes by $50,000 or more. That's because
-                these automated valuation models (AVMs) rely on algorithms that can't see inside
-                your home or understand the nuances of the Las Vegas market.
+        <section className="py-16 bg-white border-t border-stone-200">
+          <div className="container mx-auto max-w-6xl px-4 grid md:grid-cols-2 gap-10 items-center">
+            <div className="relative aspect-[16/11] overflow-hidden bg-stone-200">
+              <Image
+                src={PAGE_IMAGES.services.src}
+                alt={PAGE_IMAGES.services.alt}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+            </div>
+            <div>
+              <h2 className="font-display text-3xl text-slate-900 mb-4">
+                Neighborhoods covered in valuation work
+              </h2>
+              <p className="text-slate-600 leading-relaxed mb-4">
+                Summerlin, Henderson, Green Valley, Southern Highlands, Centennial Hills, The
+                Ridges, Skye Canyon, North Las Vegas, and surrounding Southern Nevada communities —
+                with Berkshire Hathaway HomeServices context when California or Arizona buyers are
+                part of your demand set.
               </p>
-              <p>
-                Agents like Dr. Jan Duffy provide
-                something these algorithms cannot: local expertise combined with a detailed
-                understanding of what makes your specific home valuable. A professional Comparative
-                Market Analysis (CMA) considers factors that online tools miss entirely.
+              <h3 className="font-semibold text-slate-900 mb-2">Fair pricing talk only</h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Valuations focus on property attributes, comps, and market conditions — never
+                protected-class proxies.
               </p>
             </div>
+          </div>
+        </section>
 
-            <div className="grid md:grid-cols-2 gap-6 mt-8">
-              <div className="bg-red-50 border border-red-200 rounded-lg p-6">
-                <h3 className="font-bold text-red-800 mb-4">What Online Estimates Miss</h3>
-                <ul className="space-y-2 text-red-700">
-                  <li className="flex items-start">
-                    <span className="text-red-500 mr-2">✗</span>
-                    Kitchen and bathroom upgrades
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-red-500 mr-2">✗</span>
-                    Pool, spa, or outdoor living features
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-red-500 mr-2">✗</span>
-                    Views (Strip, mountain, golf course)
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-red-500 mr-2">✗</span>
-                    Lot size and position (corner, cul-de-sac)
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-red-500 mr-2">✗</span>
-                    Solar panels and energy efficiency
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-red-500 mr-2">✗</span>
-                    Current condition and maintenance
-                  </li>
-                </ul>
-              </div>
-              <div className="bg-green-50 border border-green-200 rounded-lg p-6">
-                <h3 className="font-bold text-green-800 mb-4">What a Professional CMA Includes</h3>
-                <ul className="space-y-2 text-green-700">
-                  <li className="flex items-start">
-                    <span className="text-green-500 mr-2">✓</span>
-                    Recent comparable sales analysis
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-green-500 mr-2">✓</span>
-                    Active competition review
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-green-500 mr-2">✓</span>
-                    Feature-by-feature adjustments
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-green-500 mr-2">✓</span>
-                    Neighborhood trend analysis
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-green-500 mr-2">✓</span>
-                    Buyer demand assessment
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-green-500 mr-2">✓</span>
-                    Strategic pricing recommendations
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </section>
+        <HomeFindingQuestions
+          heading="Home valuation questions sellers ask first"
+          intro="Clear answers before you book a listing consultation with Dr. Jan Duffy."
+          items={valuationFaqs}
+        />
 
-          {/* Factors Affecting Value */}
-          <section className="max-w-5xl mx-auto mb-16 bg-slate-50 rounded-2xl p-8 md:p-12">
-            <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
-              Key Factors That Affect Your Las Vegas Home's Value
-            </h2>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <div className="bg-white rounded-lg p-6 shadow-sm">
-                <MapPin className="h-8 w-8 text-blue-600 mb-4" />
-                <h3 className="font-bold text-slate-900 mb-2">Location & Neighborhood</h3>
-                <p className="text-slate-600 text-sm">
-                  Summerlin commands 20-40% premiums over comparable homes in other areas. School
-                  zones, HOA quality, and proximity to amenities significantly impact value.
-                </p>
-              </div>
-              <div className="bg-white rounded-lg p-6 shadow-sm">
-                <Home className="h-8 w-8 text-blue-600 mb-4" />
-                <h3 className="font-bold text-slate-900 mb-2">Size & Layout</h3>
-                <p className="text-slate-600 text-sm">
-                  Square footage, bedroom/bathroom count, and functional floor plans matter. Open
-                  concepts and first-floor master suites command premiums in today's market.
-                </p>
-              </div>
-              <div className="bg-white rounded-lg p-6 shadow-sm">
-                <TrendingUp className="h-8 w-8 text-blue-600 mb-4" />
-                <h3 className="font-bold text-slate-900 mb-2">Upgrades & Condition</h3>
-                <p className="text-slate-600 text-sm">
-                  Updated kitchens and bathrooms return 60-80% of investment. Flooring, paint,
-                  fixtures, and overall maintenance affect buyer perception and offers.
-                </p>
-              </div>
-              <div className="bg-white rounded-lg p-6 shadow-sm">
-                <DollarSign className="h-8 w-8 text-blue-600 mb-4" />
-                <h3 className="font-bold text-slate-900 mb-2">Market Conditions</h3>
-                <p className="text-slate-600 text-sm">
-                  Interest rates, inventory levels, and seasonal demand fluctuate. January 2026
-                  shows 2.1 months inventory—still a seller's market but more balanced than 2021-2022.
-                </p>
-              </div>
-              <div className="bg-white rounded-lg p-6 shadow-sm">
-                <Calculator className="h-8 w-8 text-blue-600 mb-4" />
-                <h3 className="font-bold text-slate-900 mb-2">Lot Characteristics</h3>
-                <p className="text-slate-600 text-sm">
-                  Lot size, views, privacy, and outdoor features like pools add 5-15% to value.
-                  Corner lots, cul-de-sacs, and premium positions command higher prices.
-                </p>
-              </div>
-              <div className="bg-white rounded-lg p-6 shadow-sm">
-                <Clock className="h-8 w-8 text-blue-600 mb-4" />
-                <h3 className="font-bold text-slate-900 mb-2">Age & Systems</h3>
-                <p className="text-slate-600 text-sm">
-                  Newer homes (built 2015+) often sell for more per square foot. However, older
-                  homes with updated HVAC, roof, and electrical can compete effectively.
-                </p>
-              </div>
-            </div>
-          </section>
+        <CalendlyTrio
+          heading="Turn your valuation into a listing plan"
+          subheading="Use an in-person appointment for listing strategy, a buyer consultation if you are also purchasing, or a showing when you want to tour competing homes."
+          primary="appointment"
+        />
 
-          {/* Neighborhood Values */}
-          <section className="max-w-5xl mx-auto mb-16">
-            <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
-              Las Vegas Neighborhood Home Values | January 2026
-            </h2>
-            <div className="overflow-x-auto">
-              <table className="w-full bg-white border border-slate-200 rounded-lg">
-                <thead className="bg-slate-50">
-                  <tr>
-                    <th className="px-6 py-3 text-left text-sm font-semibold text-slate-900">Neighborhood</th>
-                    <th className="px-6 py-3 text-left text-sm font-semibold text-slate-900">Median Price</th>
-                    <th className="px-6 py-3 text-left text-sm font-semibold text-slate-900">YoY Change</th>
-                    <th className="px-6 py-3 text-left text-sm font-semibold text-slate-900">Avg $/SqFt</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {[
-                    { area: "Summerlin", price: "$625,000", change: "+6.8%", sqft: "$285" },
-                    { area: "Henderson", price: "$485,000", change: "+5.1%", sqft: "$245" },
-                    { area: "Green Valley", price: "$520,000", change: "+4.5%", sqft: "$255" },
-                    { area: "Southern Highlands", price: "$750,000", change: "+5.5%", sqft: "$295" },
-                    { area: "North Las Vegas", price: "$385,000", change: "+3.2%", sqft: "$210" },
-                    { area: "Centennial Hills", price: "$495,000", change: "+4.8%", sqft: "$240" },
-                  ].map((row, index) => (
-                    <tr key={row.area} className={index % 2 === 0 ? "bg-white" : "bg-slate-50"}>
-                      <td className="px-6 py-4 font-medium text-slate-900">{row.area}</td>
-                      <td className="px-6 py-4 text-slate-700">{row.price}</td>
-                      <td className="px-6 py-4 text-green-600 font-medium">{row.change}</td>
-                      <td className="px-6 py-4 text-slate-700">{row.sqft}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="text-center text-slate-500 text-sm mt-4">
-              Values represent single-family homes. Your specific home may vary based on features and condition.
-            </p>
-          </section>
-
-          {/* The Valuation Process */}
-          <section className="max-w-5xl mx-auto mb-16">
-            <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
-              The Home Valuation Process
-            </h2>
-            <div className="space-y-6">
-              <div className="flex items-start">
-                <div className="bg-blue-600 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">1</div>
-                <div className="bg-white border border-slate-200 rounded-xl p-6 flex-grow">
-                  <h3 className="font-bold text-slate-900 mb-2">Share Your Property Details</h3>
-                  <p className="text-slate-600">
-                    Schedule a consultation through the calendar above or call Dr. Jan directly.
-                    Provide your address, basic property information, and any recent upgrades or
-                    improvements you've made. Photos are helpful but not required initially.
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start">
-                <div className="bg-blue-600 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">2</div>
-                <div className="bg-white border border-slate-200 rounded-xl p-6 flex-grow">
-                  <h3 className="font-bold text-slate-900 mb-2">Comprehensive Market Analysis</h3>
-                  <p className="text-slate-600">
-                    Dr. Jan researches recent comparable sales, current active listings, and expired
-                    listings in your area. She analyzes price trends, days on market, and buyer
-                    demand specific to your neighborhood and property type.
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start">
-                <div className="bg-blue-600 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">3</div>
-                <div className="bg-white border border-slate-200 rounded-xl p-6 flex-grow">
-                  <h3 className="font-bold text-slate-900 mb-2">Feature Adjustments</h3>
-                  <p className="text-slate-600">
-                    Your home's unique features are factored in: upgrades, lot characteristics,
-                    views, pool, solar, and condition. These adjustments ensure the valuation
-                    reflects what buyers will actually pay for your specific property.
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start">
-                <div className="bg-blue-600 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0">4</div>
-                <div className="bg-white border border-slate-200 rounded-xl p-6 flex-grow">
-                  <h3 className="font-bold text-slate-900 mb-2">Pricing Strategy Consultation</h3>
-                  <p className="text-slate-600">
-                    Within 24-48 hours, you'll receive a detailed CMA report with a recommended
-                    price range. Dr. Jan will walk you through the data, explain the methodology,
-                    and answer any questions—with absolutely no pressure to list.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* FAQ Section */}
-          <section className="max-w-4xl mx-auto mb-16">
-            <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
-              Frequently Asked Questions About Home Valuations
-            </h2>
-            <div className="space-y-4">
-              {[
-                {
-                  q: "How accurate are online home value estimates like Zillow's Zestimate?",
-                  a: "Online estimates like Zillow's Zestimate can be off by 5-15% or more, especially in markets like Las Vegas where home features vary significantly. They cannot account for upgrades, condition, views, or lot characteristics. A professional CMA from a local expert provides far more accurate pricing.",
-                },
-                {
-                  q: "What factors affect my Las Vegas home's value?",
-                  a: "Key factors include location (neighborhood, school zone, proximity to amenities), square footage, lot size, number of bedrooms and bathrooms, age of the home, upgrades (kitchen, bathrooms, flooring), pool, views, HOA fees, and current market conditions. In Las Vegas, features like solar panels, energy efficiency, and covered patios also significantly impact value.",
-                },
-                {
-                  q: "How long does a home valuation take?",
-                  a: "Dr. Jan Duffy typically provides a comprehensive market analysis within 24-48 hours of receiving your property information. The analysis includes recent comparable sales, current competition, and a recommended price range.",
-                },
-                {
-                  q: "Is a home valuation the same as an appraisal?",
-                  a: "No. A home valuation or CMA (Comparative Market Analysis) is a real estate agent's estimate based on market data. An appraisal is a formal valuation by a licensed appraiser, typically required by lenders. CMAs are free and useful for listing decisions; appraisals cost $400-600 and are required for financing.",
-                },
-                {
-                  q: "Do I need to have my home ready to show for a valuation?",
-                  a: "Not necessarily. Dr. Jan can provide an initial valuation based on property records, MLS data, and information you provide. However, a brief walk-through helps identify features and upgrades that add value. There's no need to stage or prepare extensively.",
-                },
-              ].map((faq, index) => (
-                <div key={index} className="bg-white border border-slate-200 rounded-lg p-6">
-                  <h3 className="font-bold text-slate-900 mb-2">{faq.q}</h3>
-                  <p className="text-slate-600">{faq.a}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* CTA */}
-          <section className="text-center bg-blue-600 text-white rounded-2xl p-8 md:p-12 max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Ready to Know What Your Home Is Worth?
-            </h2>
-            <p className="text-xl text-blue-100 mb-8">
-              Get a free, no-obligation home valuation from Dr. Jan Duffy. Accurate pricing. Expert guidance. Zero pressure.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="tel:+17028421192"
-                className="inline-flex items-center justify-center bg-white text-blue-600 px-8 py-4 rounded-md font-bold text-lg hover:bg-blue-50 transition-colors"
-              >
-                <Phone className="h-5 w-5 mr-2" />
-                Call (702) 842-1192
-              </a>
-              <Link
-                href="/sellers"
-                className="inline-flex items-center justify-center bg-blue-500 text-white px-8 py-4 rounded-md font-bold text-lg hover:bg-blue-400 transition-colors"
-              >
-                Learn About Selling
-              </Link>
-            </div>
-            <p className="mt-4 text-blue-200 text-sm">
-              Dr. Jan Duffy, REALTOR®
-            </p>
-          </section>
-        </div>
-
-        {/* Last Updated */}
-        <div className="text-center text-sm text-slate-500 mt-8">Last Updated: January 2026</div>
+        <NapStrip />
       </main>
-      <CalendlyTrio primary="buyerConsultation" />
-      <NapStrip />
       <Footer />
     </>
   );

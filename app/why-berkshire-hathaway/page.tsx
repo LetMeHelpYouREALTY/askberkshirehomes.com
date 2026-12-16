@@ -1,36 +1,38 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
-import RealScoutListings from "@/components/realscout/RealScoutListings";
-import Link from "next/link";
-import { Shield, Users, Globe, Award, TrendingUp, CheckCircle, Phone } from "lucide-react";
-import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/page-metadata";
-import { agentInfo, siteConfig } from "@/lib/site-config";
-import { getSiteUrl } from "@/lib/site-url";
+import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
 import RealScoutOfficeWidget from "@/components/realscout/RealScoutOfficeWidget";
+import HomeFindingQuestions from "@/components/sections/HomeFindingQuestions";
 import CalendlyTrio from "@/components/calendly/CalendlyTrio";
 import NapStrip from "@/components/sections/NapStrip";
+import { pageMetadata } from "@/lib/page-metadata";
+import { agentInfo, officeInfo } from "@/lib/site-config";
+import { PAGE_IMAGES } from "@/lib/page-images";
+import { getSiteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = pageMetadata({
   path: "/why-berkshire-hathaway",
-  title: "Why Brokerage Support Matters | Nevada Real Estate Questions",
+  title: "Why Berkshire Hathaway HomeServices | Dr. Jan Duffy Home Finding",
   description:
-    "Answers about how brokerage resources, ethics standards, and agent support help Nevada buyers and sellers—without the jargon. Dr. Jan Duffy, REALTOR®.",
+    "Why Berkshire Hathaway HomeServices matters when you hire Dr. Jan Duffy to find a home in Las Vegas, Nevada, California, or Arizona. Call (702) 842-1192.",
   keywords: [
-    "Nevada real estate questions",
-    "real estate brokerage support",
-    "Las Vegas buyer agent",
-    "why use a REALTOR",
+    "Berkshire Hathaway HomeServices",
+    "why Berkshire Hathaway realtor",
+    "Las Vegas BHHS agent",
+    "Dr. Jan Duffy brokerage",
   ],
 });
 
-const brokerageSchema = {
+const pageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: "Why brokerage support matters",
+  name: "Why Berkshire Hathaway HomeServices matters for home buyers",
   url: `${getSiteUrl()}/why-berkshire-hathaway`,
   description:
-    "Plain answers on how brokerage backing helps Las Vegas and Nevada real estate clients.",
+    "How Berkshire Hathaway HomeServices resources, ethics standards, and referrals support Dr. Jan Duffy’s clients across Las Vegas, Nevada, California, and Arizona.",
   about: {
     "@type": "RealEstateAgent",
     name: agentInfo.name,
@@ -38,207 +40,182 @@ const brokerageSchema = {
   },
 };
 
-export default function WhyBrokerageSupportPage() {
+const bhhsFaqs = [
+  {
+    question: "Why choose a Berkshire Hathaway HomeServices agent to find a home?",
+    answer:
+      "You get local MLS execution plus a national referral network. With Dr. Jan Duffy, that means Las Vegas negotiation experience and coordination when your search or sale still touches California or Arizona.",
+  },
+  {
+    question: "Does the brokerage brand replace the agent?",
+    answer:
+      "No. Brand resources amplify marketing and referrals; Dr. Jan Duffy still runs your strategy calls, showings, and offer review. You hire the agent — Berkshire Hathaway HomeServices backs the infrastructure.",
+  },
+  {
+    question: "How do BHHS ethics standards show up in a transaction?",
+    answer:
+      "Clear disclosure habits, documented communication, and compliance support when contracts get complex. That structure protects buyers and sellers when timelines, inspections, or appraisal gaps appear.",
+  },
+  {
+    question: "Can Berkshire Hathaway HomeServices help if I am selling in California and buying in Nevada?",
+    answer:
+      "Yes. Dr. Jan Duffy executes the Nevada purchase while BHHS referrals can support your California listing side so both ends of the move stay coordinated.",
+  },
+];
+
+const supportPillars = [
+  {
+    title: "National reach, local judgment",
+    body: "Listings and buyers move across state lines. BHHS referrals keep introductions warm while Dr. Jan Duffy owns the Las Vegas street-level comps.",
+  },
+  {
+    title: "Marketing that matches luxury inventory",
+    body: "Professional presentation, MLS syndication, and brand recognition help qualified buyers find the right address faster — without skipping due diligence.",
+  },
+  {
+    title: "Stability when deals get heavy",
+    body: "Transaction coordination, compliance resources, and experienced peers matter when contingencies stack. You are not relying on a one-person shop alone.",
+  },
+];
+
+export default function WhyBerkshireHathawayPage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(brokerageSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}
       />
       <Navbar />
-      <main className="pt-24 pb-16">
-        <div className="container mx-auto px-4">
-          {/* Hero Section */}
-          <div className="max-w-4xl mx-auto text-center mb-16">
-            <div className="inline-block bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold mb-6">
-              Nevada real estate questions
+      <main>
+        <LuxuryPageHero
+          brand="Berkshire Hathaway HomeServices · Dr. Jan Duffy"
+          h1="Why does Berkshire Hathaway HomeServices matter when you are finding a home?"
+          subhead="Brand reach and ethics infrastructure behind Dr. Jan Duffy — so Las Vegas, Nevada, California, and Arizona buyers get local execution plus network support."
+          imageKey="story"
+          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
+          secondaryCta={{ label: "About Dr. Jan", href: "/about" }}
+        />
+
+        <RealScoutOfficeWidget
+          title="See BHHS office inventory live"
+          subtitle="MLS homes marketed through Berkshire Hathaway HomeServices Nevada Properties — start shortlisting before your consultation."
+          priceMin="500000"
+          priceMax="8000000"
+        />
+
+        <section className="py-16 md:py-20 bg-white">
+          <div className="container mx-auto max-w-6xl px-4 grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
+                What does brokerage support actually change for a buyer?
+              </h2>
+              <p className="text-slate-600 mb-8 leading-relaxed">
+                A sign in the yard is not a strategy. Berkshire Hathaway HomeServices gives Dr. Jan
+                Duffy marketing reach, referral paths, and compliance depth — while you still get
+                one agent answering your questions about price, timing, and fit.
+              </p>
+              <ul className="space-y-6">
+                {supportPillars.map((pillar) => (
+                  <li key={pillar.title}>
+                    <h3 className="text-lg font-semibold text-slate-900 mb-1">{pillar.title}</h3>
+                    <p className="text-slate-600 text-sm leading-relaxed">{pillar.body}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-6">
-              Why Brokerage Support Matters: Your Questions Answered
-            </h1>
-            <p className="text-xl text-slate-600 leading-relaxed">
-              When contract terms, timelines, or negotiations get heavy, you want an agent backed by
-              stable resources and clear ethical standards—not just a sign in the yard. Here is what
-              that support means in plain language.
-            </p>
+            <div className="relative aspect-[4/5] overflow-hidden bg-stone-200">
+              <Image
+                src={PAGE_IMAGES.desertEstate.src}
+                alt={PAGE_IMAGES.desertEstate.alt}
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 40vw"
+              />
+            </div>
           </div>
+        </section>
 
-          {/* Warren Buffett Section */}
-
-          <RealScoutOfficeWidget />
-
-          <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
-            <div className="grid md:grid-cols-2 gap-8 items-center">
-              <div>
-                <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                  Financial strength behind your transaction
-                </h2>
-                <p className="text-slate-300 mb-6">
-                  Dr. Jan Duffy works with a brokerage that is part of a network known for
-                  long-term stability and strict professional standards. That backing matters when
-                  you need marketing reach, compliance support, or a referral in another state.
-                </p>
-                <p className="text-slate-300">
-                  You still work directly with Dr. Jan on your deal—the brokerage layer is the
-                  infrastructure that keeps service consistent when stakes are high.
-                </p>
-              </div>
-              <div className="bg-slate-800 rounded-lg p-8 text-center">
-                <TrendingUp className="h-16 w-16 text-blue-400 mx-auto mb-4" />
-                <p className="text-4xl font-bold text-blue-400 mb-2">Nationwide</p>
-                <p className="text-slate-300">Referral network for relocations</p>
-              </div>
-            </div>
-          </section>
-
-          {/* Advantages Grid */}
-          <section className="mb-16 max-w-6xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-slate-900">
-              What brokerage support gives you
+        <section className="py-16 md:py-20 bg-stone-100">
+          <div className="container mx-auto max-w-6xl px-4">
+            <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-3">
+              How does BHHS uniqueness show up across markets?
             </h2>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {[
-                {
-                  icon: Shield,
-                  title: "Ethical standards",
-                  desc: "Written policies and training that go beyond minimum licensing requirements.",
-                },
-                {
-                  icon: Globe,
-                  title: "Referral network",
-                  desc: "Coordinated help when you buy or sell across state lines.",
-                },
-                {
-                  icon: Award,
-                  title: "Marketing resources",
-                  desc: "Professional photography, syndication, and campaign tools for listings.",
-                },
-                {
-                  icon: Users,
-                  title: "Local expertise",
-                  desc: "Dr. Jan's Las Vegas market knowledge paired with firm-wide research.",
-                },
-                {
-                  icon: CheckCircle,
-                  title: "Transaction support",
-                  desc: "Compliance and document workflows built for Nevada contracts.",
-                },
-                {
-                  icon: TrendingUp,
-                  title: "Negotiation backup",
-                  desc: "Experience from thousands of firm-wide transactions to inform strategy.",
-                },
-              ].map(({ icon: Icon, title, desc }) => (
-                <div
-                  key={title}
-                  className="bg-white border border-slate-200 rounded-xl p-6 hover:shadow-lg transition-shadow"
-                >
-                  <Icon className="h-10 w-10 text-blue-600 mb-4" />
-                  <h3 className="font-bold text-xl mb-2 text-slate-900">{title}</h3>
-                  <p className="text-slate-600">{desc}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Dr. Jan Section */}
-          <section className="mb-16 bg-blue-50 rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
-            <div className="grid md:grid-cols-2 gap-8 items-center">
-              <div>
-                <h2 className="text-3xl font-bold text-slate-900 mb-4">
-                  Your local expert in Las Vegas
-                </h2>
-                <p className="text-slate-700 mb-4">
-                  {agentInfo.name} combines brokerage resources with hands-on guidance in Summerlin,
-                  Henderson, and valley-wide transactions. Ask about any term on our{" "}
-                  <Link href="/glossary" className="text-blue-700 font-medium hover:underline">
-                    Nevada glossary
-                  </Link>{" "}
-                  or{" "}
-                  <Link
-                    href={siteConfig.sisterSite.href}
-                    className="text-blue-700 font-medium hover:underline"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    ask a specific question
-                  </Link>
-                  .
-                </p>
-                <p className="text-slate-600 italic">
-                  &ldquo;Clients hire me for straight answers and calm execution—not buzzwords.&rdquo;
-                  <br />— {agentInfo.name}, {agentInfo.title}
-                </p>
-              </div>
-              <div className="text-center">
-                <p className="text-5xl font-bold text-blue-600 mb-2">$127M+</p>
-                <p className="text-slate-600 mb-4">Career closed volume</p>
-                <p className="text-3xl font-bold text-blue-600 mb-2">500+</p>
-                <p className="text-slate-600">Families served</p>
-              </div>
-            </div>
-          </section>
-
-          {/* FAQ */}
-          <section className="mb-16 max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-center mb-8 text-slate-900">
-              Common brokerage questions
-            </h2>
-            <div className="space-y-6">
-              {[
-                {
-                  q: "Does brokerage support change who represents me?",
-                  a: "No. Dr. Jan Duffy is your agent. The brokerage provides tools, compliance, and network reach—you still get one point of contact.",
-                },
-                {
-                  q: "Does using a brokerage agent cost more?",
-                  a: "Commissions are negotiable and disclosed up front. Marketing and negotiation support is included in the representation agreement, not billed as surprise fees.",
-                },
-                {
-                  q: "Can you help with relocations?",
-                  a: "Yes. Referral coordination through the firm network can connect you with vetted agents in other cities while Dr. Jan handles your Nevada side.",
-                },
-                {
-                  q: "Where do I learn transaction vocabulary?",
-                  a: "Start with the glossary on this site for SID/LID, SRPD, earnest money, and HOA packages—or call for a walkthrough tied to your contract.",
-                },
-              ].map(({ q, a }) => (
-                <div key={q} className="border border-slate-200 rounded-lg p-6">
-                  <h3 className="font-bold text-lg text-slate-900 mb-2">{q}</h3>
-                  <p className="text-slate-600">{a}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* CTA */}
-          <section className="text-center max-w-3xl mx-auto">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">
-              Ready for a direct answer?
-            </h2>
-            <p className="text-slate-600 mb-8">
-              Call {agentInfo.name} at {agentInfo.phone} for Nevada-specific guidance on your next
-              step.
+            <p className="text-slate-600 mb-10 max-w-2xl">
+              Dr. Jan Duffy executes in Las Vegas and Southern Nevada. The Berkshire Hathaway
+              HomeServices network extends the conversation when California or Arizona logistics
+              are still in play.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href={agentInfo.phoneTel}
-                className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-md font-bold transition-colors"
-              >
-                <Phone className="h-5 w-5" />
-                Call {agentInfo.phone}
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-block bg-slate-100 hover:bg-slate-200 text-slate-900 px-8 py-4 rounded-md font-bold transition-colors"
-              >
-                Contact form
-              </Link>
+            <div className="grid md:grid-cols-3 gap-6">
+              <article className="bg-white border border-stone-200 p-6">
+                <h3 className="font-display text-xl text-slate-900 mb-2">Las Vegas / Nevada</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Local comps, HOA document review, and showing calendars managed by Dr. Jan Duffy
+                  at {officeInfo.address.city}.
+                </p>
+              </article>
+              <article className="bg-white border border-stone-200 p-6">
+                <h3 className="font-display text-xl text-slate-900 mb-2">California relocators</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Tax and timeline questions answered early, with BHHS referrals available if you
+                  still need listing support in California.
+                </p>
+              </article>
+              <article className="bg-white border border-stone-200 p-6">
+                <h3 className="font-display text-xl text-slate-900 mb-2">Arizona cross-border</h3>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Compare markets without losing a single point of contact — Dr. Jan coordinates
+                  Nevada purchases and BHHS peer introductions as needed.
+                </p>
+              </article>
             </div>
-          </section>
-        </div>
-        <CalendlyTrio primary="buyerConsultation" />
-      <NapStrip />
+          </div>
+        </section>
+
+        <section className="relative py-20 md:py-24 text-white overflow-hidden">
+          <Image
+            src={PAGE_IMAGES.luxuryExterior.src}
+            alt={PAGE_IMAGES.luxuryExterior.alt}
+            fill
+            className="object-cover"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-slate-950/75" aria-hidden />
+          <div className="relative z-10 container mx-auto max-w-4xl px-4 text-center">
+            <h2 className="font-display text-3xl md:text-5xl mb-4">
+              Brand behind you. Dr. Jan Duffy in the room.
+            </h2>
+            <p className="text-stone-200 mb-8 leading-relaxed">
+              Questions about how Berkshire Hathaway HomeServices supports your search? Call{" "}
+              <a
+                href={agentInfo.phoneTel}
+                className="text-amber-100 underline-offset-2 hover:underline"
+              >
+                {agentInfo.phone}
+              </a>{" "}
+              or book below.
+            </p>
+            <Link
+              href="/contact"
+              className="inline-flex bg-amber-100 text-slate-900 px-6 py-3 text-sm font-semibold no-underline hover:bg-white"
+            >
+              Talk with Dr. Jan
+            </Link>
+          </div>
+        </section>
+
+        <HomeFindingQuestions
+          heading="Brokerage questions buyers ask before they hire"
+          intro="Straight answers on Berkshire Hathaway HomeServices value — without jargon."
+          items={bhhsFaqs}
+        />
+
+        <CalendlyTrio
+          heading="Put BHHS representation on the calendar"
+          subheading="Start with a buyer consultation, book a showing, or meet in person at the Nevada Properties office."
+          primary="buyerConsultation"
+        />
+
+        <NapStrip />
       </main>
       <Footer />
     </>
