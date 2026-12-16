@@ -9,6 +9,10 @@ import { canonicalForPath } from "@/lib/page-metadata";
 import { getSiteUrl } from "@/lib/site-url";
 import { REALSCOUT_SCRIPT_SRC } from "@/lib/realscout";
 import { generateWebSiteSchema } from "@/lib/schema";
+import {
+  openGraphFields,
+  twitterCardFields,
+} from "@/lib/share-metadata";
 
 const display = Cormorant_Garamond({
   subsets: ["latin"],
@@ -49,14 +53,16 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: {
       canonical,
     },
-    openGraph: {
+    openGraph: openGraphFields({
       title: siteConfig.pageTitle,
       description: siteConfig.description,
       url: canonical,
-      siteName: siteConfig.name,
-      type: "website",
-      locale: "en_US",
-    },
+      siteName: `${siteConfig.name} · Dr. Jan Duffy`,
+    }),
+    twitter: twitterCardFields(
+      siteConfig.pageTitle,
+      siteConfig.description,
+    ),
   };
 }
 

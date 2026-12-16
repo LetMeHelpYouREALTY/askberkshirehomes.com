@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import { getSiteUrl } from "@/lib/site-url";
+import { siteConfig } from "@/lib/site-config";
+import {
+  openGraphFields,
+  twitterCardFields,
+} from "@/lib/share-metadata";
 
 /** Self-referencing canonical + og:url for a path on askberkshirehomes.com */
 export function pageMetadata({
@@ -27,18 +32,13 @@ export function pageMetadata({
       follow: true,
       googleBot: { index: true, follow: true },
     },
-    openGraph: {
+    openGraph: openGraphFields({
       title,
       description,
       url: canonical,
-      type: "website",
-      locale: "en_US",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-    },
+      siteName: `${siteConfig.name} · Dr. Jan Duffy`,
+    }),
+    twitter: twitterCardFields(title, description),
   };
 }
 

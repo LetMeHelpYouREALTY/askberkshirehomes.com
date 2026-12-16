@@ -23,6 +23,6 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|favicon|images|videos|robots|sitemap).*)",
+    "/((?!api|_next/static|_next/image|opengraph-image|twitter-image|favicon|images|videos|robots|sitemap).*)",
   ],
 };

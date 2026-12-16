@@ -20,6 +20,10 @@ import {
 import { PAGE_IMAGES } from "@/lib/page-images";
 import { getSiteUrl } from "@/lib/site-url";
 import { generateFAQSchema } from "@/lib/schema";
+import {
+  openGraphFields,
+  twitterCardFields,
+} from "@/lib/share-metadata";
 
 const siteUrl = getSiteUrl();
 
@@ -27,11 +31,16 @@ export const metadata: Metadata = {
   title: siteConfig.pageTitle,
   description: siteConfig.description,
   alternates: { canonical: siteUrl },
-  openGraph: {
+  openGraph: openGraphFields({
     title: siteConfig.pageTitle,
     description: siteConfig.description,
     url: siteUrl,
-  },
+    siteName: `${siteConfig.name} · Dr. Jan Duffy`,
+  }),
+  twitter: twitterCardFields(
+    siteConfig.pageTitle,
+    siteConfig.description,
+  ),
 };
 
 const homepageFaqs = [
