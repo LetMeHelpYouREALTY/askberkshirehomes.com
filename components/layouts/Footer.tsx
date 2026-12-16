@@ -110,7 +110,7 @@ export default function Footer() {
                 </Link>
               </li>
             </ul>
-            <p className="mt-4 text-xs text-stone-500">
+            <p className="mt-4 text-xs text-stone-300">
               License {agentInfo.license}
             </p>
           </div>
@@ -118,11 +118,11 @@ export default function Footer() {
 
         <div className="border-t border-white/10 mt-10 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-stone-400 text-sm text-center md:text-left">
+            <p className="text-stone-300 text-sm text-center md:text-left">
               © {currentYear} {siteConfig.name}. All Rights Reserved. Equal
               Housing Opportunity.
             </p>
-            <p className="text-stone-500 text-xs text-center md:text-right max-w-xl">
+            <p className="text-stone-300 text-xs text-center md:text-right max-w-xl">
               {agentInfo.name} is a REALTOR® with {agentInfo.brokerage}.
               Berkshire Hathaway HomeServices is a registered trademark.
             </p>

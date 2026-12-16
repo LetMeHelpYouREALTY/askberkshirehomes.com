@@ -57,7 +57,7 @@ export default function LuxuryPageHero({
       />
       <div className="relative z-10 flex min-h-[78vh] items-end">
         <div className="container mx-auto px-4 pb-16 pt-32 md:pb-20 md:pt-36 max-w-6xl">
-          <p className="mb-4 text-xs md:text-sm uppercase tracking-[0.28em] text-amber-100/90">
+          <p className="mb-4 text-xs md:text-sm uppercase tracking-[0.28em] text-amber-50">
             {brand}
           </p>
           <h1 className="font-display text-4xl md:text-5xl lg:text-6xl max-w-4xl leading-[1.08] mb-5">

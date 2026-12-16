@@ -39,6 +39,8 @@ export default function RealScoutOfficeWidget({
         </div>
         <div
           className="realscout-office-embed w-full"
+          role="region"
+          aria-label="MLS home listings search widget"
           dangerouslySetInnerHTML={{
             __html: `<realscout-office-listings
               agent-encoded-id="${REALSCOUT_AGENT_ID}"

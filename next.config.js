@@ -19,7 +19,7 @@ const nextConfig = {
 
   // Performance optimizations
 
-  // Redirect non-www to www
+  // Redirect non-www to www + legacy paths (GSC 404 reclaim for backlink equity)
   async redirects() {
     return [
       {
@@ -31,6 +31,37 @@ const nextConfig = {
           },
         ],
         destination: "https://www.heyberkshire.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "askberkshirehomes.com" }],
+        destination: "https://www.askberkshirehomes.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/communities/trilogy-summerlin",
+        destination: "/55-plus-communities/trilogy-summerlin",
+        permanent: true,
+      },
+      {
+        source: "/communities/heritage-stonebridge",
+        destination: "/55-plus-communities/heritage-stonebridge",
+        permanent: true,
+      },
+      {
+        source: "/communities/the-ridges",
+        destination: "/neighborhoods/the-ridges",
+        permanent: true,
+      },
+      {
+        source: "/communities/the-summit",
+        destination: "/neighborhoods/summerlin",
+        permanent: true,
+      },
+      {
+        source: "/divorce-real-estate",
+        destination: "/sellers/divorce-probate",
         permanent: true,
       },
     ];
@@ -63,7 +94,7 @@ const nextConfig = {
               "script-src https://widgetbe.com https://*.widgetbe.com 'self' 'unsafe-inline' 'unsafe-eval' https://em.realscout.com https://www.realscout.com https://assets.calendly.com https://www.googletagmanager.com https://www.google-analytics.com",
               "style-src 'self' 'unsafe-inline' https://em.realscout.com https://www.realscout.com https://assets.calendly.com",
               "img-src 'self' data: blob: https: http:",
-              "font-src 'self' data: https://assets.calendly.com",
+              "font-src 'self' data: https://assets.calendly.com https://widgetbe.com https://*.widgetbe.com",
               "connect-src https://widgetbe.com https://*.widgetbe.com 'self' https://em.realscout.com https://www.realscout.com https://openrouter.ai https://api.openai.com https://calendly.com https://www.google-analytics.com https://analytics.google.com https://*.ingest.sentry.io",
               "frame-src https://widgetbe.com https://*.widgetbe.com 'self' https://em.realscout.com https://www.realscout.com https://calendly.com https://assets.calendly.com https://www.google.com https://maps.google.com https://*.google.com",
               "worker-src 'self' blob:",

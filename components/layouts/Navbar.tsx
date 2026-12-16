@@ -86,8 +86,12 @@ export default function Navbar() {
               size="sm"
               className="bg-slate-900 hover:bg-slate-800 text-white"
             >
-              <Link href={agentInfo.phoneTel} className="no-underline">
-                <Phone className="h-4 w-4" />
+              <Link
+                href={agentInfo.phoneTel}
+                className="no-underline"
+                aria-label={`Call ${agentInfo.phone}`}
+              >
+                <Phone className="h-4 w-4" aria-hidden />
               </Link>
             </Button>
             <button
