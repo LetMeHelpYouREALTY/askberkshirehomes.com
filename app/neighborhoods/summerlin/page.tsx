@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
+import LuxuryContentSection from "@/components/sections/LuxuryContentSection";
 import RealScoutOfficeWidget from "@/components/realscout/RealScoutOfficeWidget";
 import HomeFindingQuestions from "@/components/sections/HomeFindingQuestions";
 import CalendlyTrio from "@/components/calendly/CalendlyTrio";
@@ -97,54 +98,16 @@ export default function Page() {
           priceMax="5000000"
         />
 
-        <section className="py-16 md:py-20 bg-white">
-          <div className="container mx-auto max-w-6xl px-4 space-y-12">
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
-                What buyers ask about Summerlin villages
-              </h2>
-              <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Summerlin spans distinct villages near Red Rock Canyon and
-                Downtown Summerlin. Dr. Jan Duffy maps your commute, square
-                footage needs, and HOA dues to the right village before the
-                calendar fills with mismatched tours.
-              </p>
-            </div>
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
-                Why hire Dr. Jan for a Summerlin search
-              </h2>
-              <p className="text-slate-600 leading-relaxed max-w-3xl">
-                You get one Berkshire Hathaway HomeServices agent — not a call
-                center — who reads comps by street, flags private-sale
-                opportunities, and coordinates California or Arizona move
-                timelines when your search crosses state lines.
-              </p>
-            </div>
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
-                How Summerlin inventory actually moves
-              </h2>
-              <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Well-priced homes often move in about three weeks. Live MLS
-                filters above start at $500K so you see competitive Summerlin
-                inventory, then book a showing when a listing matches your
-                shortlist.
-              </p>
-            </div>
-            <p className="text-sm text-slate-500">
-              Questions? Call{" "}
-              <a
-                href={agentInfo.phoneTel}
-                className="font-medium text-slate-900 underline-offset-2 hover:underline"
-              >
-                {agentInfo.phone}
-              </a>
-              .
-            </p>
-          </div>
-        </section>
-
+        <LuxuryContentSection h2="What buyers ask about Summerlin villages" imageKey="desertEstate">
+          <p>Summerlin spans distinct villages near Red Rock Canyon and Downtown Summerlin. Dr. Jan Duffy maps your commute, square footage needs, and HOA dues to the right village before the calendar fills with mismatched tours.</p>
+        </LuxuryContentSection>
+        <LuxuryContentSection h2="Why hire Dr. Jan for a Summerlin search" imageKey="agentPortrait" reverse className="bg-stone-50">
+          <p>You get one Berkshire Hathaway HomeServices agent — not a call center — who reads comps by street, flags private-sale opportunities, and coordinates California or Arizona move timelines when your search crosses state lines.</p>
+        </LuxuryContentSection>
+        <LuxuryContentSection h2="How Summerlin inventory actually moves" imageKey="modernInterior">
+          <p>Well-priced homes often move in about three weeks. Live MLS filters above start at $500K so you see competitive Summerlin inventory, then book a showing when a listing matches your shortlist.</p>
+          <p className="text-sm text-slate-500">Questions? Call <a href={agentInfo.phoneTel} className="font-medium text-slate-900">{agentInfo.phone}</a>.</p>
+        </LuxuryContentSection>
         <HomeFindingQuestions
           heading="Buyer questions about finding a home in Summerlin"
           intro="Direct answers for people searching Summerlin — and deciding whether Dr. Jan Duffy is the right Berkshire Hathaway HomeServices agent."

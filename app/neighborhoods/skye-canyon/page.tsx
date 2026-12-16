@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
+import LuxuryContentSection from "@/components/sections/LuxuryContentSection";
 import RealScoutOfficeWidget from "@/components/realscout/RealScoutOfficeWidget";
 import HomeFindingQuestions from "@/components/sections/HomeFindingQuestions";
 import CalendlyTrio from "@/components/calendly/CalendlyTrio";
@@ -97,50 +98,16 @@ export default function Page() {
           priceMax="2000000"
         />
 
-        <section className="py-16 md:py-20 bg-white">
-          <div className="container mx-auto max-w-6xl px-4 space-y-12">
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
-                What Skye Canyon buyers ask
-              </h2>
-              <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Lot premiums, builder vs resale, and commute to the 215 beltway
-                dominate early calls. Dr. Jan answers those before touring every
-                model home on the map.
-              </p>
-            </div>
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
-                Modern inventory, disciplined offers
-              </h2>
-              <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Newer communities still need appraisal and inspection strategy.
-                Berkshire Hathaway HomeServices representation keeps the process
-                sharp.
-              </p>
-            </div>
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
-                Relocating from CA or AZ
-              </h2>
-              <p className="text-slate-600 leading-relaxed max-w-3xl">
-                If you are trading coastal prices for Nevada square footage, she
-                models payment and HOA impact in the first consultation.
-              </p>
-            </div>
-            <p className="text-sm text-slate-500">
-              Questions? Call{" "}
-              <a
-                href={agentInfo.phoneTel}
-                className="font-medium text-slate-900 underline-offset-2 hover:underline"
-              >
-                {agentInfo.phone}
-              </a>
-              .
-            </p>
-          </div>
-        </section>
-
+        <LuxuryContentSection h2="What Skye Canyon buyers ask" imageKey="desertEstate">
+          <p>Lot premiums, builder vs resale, and commute to the 215 beltway dominate early calls. Dr. Jan answers those before touring every model home on the map.</p>
+        </LuxuryContentSection>
+        <LuxuryContentSection h2="Modern inventory, disciplined offers" imageKey="agentPortrait" reverse className="bg-stone-50">
+          <p>Newer communities still need appraisal and inspection strategy. Berkshire Hathaway HomeServices representation keeps the process sharp.</p>
+        </LuxuryContentSection>
+        <LuxuryContentSection h2="Relocating from CA or AZ" imageKey="modernInterior">
+          <p>If you are trading coastal prices for Nevada square footage, she models payment and HOA impact in the first consultation.</p>
+          <p className="text-sm text-slate-500">Questions? Call <a href={agentInfo.phoneTel} className="font-medium text-slate-900">{agentInfo.phone}</a>.</p>
+        </LuxuryContentSection>
         <HomeFindingQuestions
           heading="Buyer questions about finding a home in Skye Canyon"
           intro="Direct answers for people searching Skye Canyon — and deciding whether Dr. Jan Duffy is the right Berkshire Hathaway HomeServices agent."

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
+import LuxuryContentSection from "@/components/sections/LuxuryContentSection";
 import RealScoutOfficeWidget from "@/components/realscout/RealScoutOfficeWidget";
 import HomeFindingQuestions from "@/components/sections/HomeFindingQuestions";
 import CalendlyTrio from "@/components/calendly/CalendlyTrio";
@@ -97,52 +98,16 @@ export default function Page() {
           priceMax="2000000"
         />
 
-        <section className="py-16 md:py-20 bg-white">
-          <div className="container mx-auto max-w-6xl px-4 space-y-12">
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
-                Green Valley fit questions
-              </h2>
-              <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Buyers usually ask about lot size, remodel vintage, golf
-                proximity, and drive time to Harry Reid International Airport.
-                Those answers come before the showing calendar — that is the Dr.
-                Jan Duffy process.
-              </p>
-            </div>
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
-                Resale vs newer product
-              </h2>
-              <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Green Valley includes 1980s–2000s resale stock next to refreshed
-                homes. Berkshire Hathaway HomeServices comps keep you from
-                overpaying for cosmetic updates that do not move appraisal.
-              </p>
-            </div>
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
-                Local agent, BHHS reach
-              </h2>
-              <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Hire Dr. Jan when you want one agent for strategy and tours,
-                plus network support if your California or Arizona sale must
-                sync with a Henderson purchase.
-              </p>
-            </div>
-            <p className="text-sm text-slate-500">
-              Questions? Call{" "}
-              <a
-                href={agentInfo.phoneTel}
-                className="font-medium text-slate-900 underline-offset-2 hover:underline"
-              >
-                {agentInfo.phone}
-              </a>
-              .
-            </p>
-          </div>
-        </section>
-
+        <LuxuryContentSection h2="Green Valley fit questions" imageKey="desertEstate">
+          <p>Buyers usually ask about lot size, remodel vintage, golf proximity, and drive time to Harry Reid International Airport. Those answers come before the showing calendar — that is the Dr. Jan Duffy process.</p>
+        </LuxuryContentSection>
+        <LuxuryContentSection h2="Resale vs newer product" imageKey="agentPortrait" reverse className="bg-stone-50">
+          <p>Green Valley includes 1980s–2000s resale stock next to refreshed homes. Berkshire Hathaway HomeServices comps keep you from overpaying for cosmetic updates that do not move appraisal.</p>
+        </LuxuryContentSection>
+        <LuxuryContentSection h2="Local agent, BHHS reach" imageKey="modernInterior">
+          <p>Hire Dr. Jan when you want one agent for strategy and tours, plus network support if your California or Arizona sale must sync with a Henderson purchase.</p>
+          <p className="text-sm text-slate-500">Questions? Call <a href={agentInfo.phoneTel} className="font-medium text-slate-900">{agentInfo.phone}</a>.</p>
+        </LuxuryContentSection>
         <HomeFindingQuestions
           heading="Buyer questions about finding a home in Green Valley"
           intro="Direct answers for people searching Green Valley — and deciding whether Dr. Jan Duffy is the right Berkshire Hathaway HomeServices agent."

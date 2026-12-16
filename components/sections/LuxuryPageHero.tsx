@@ -21,9 +21,7 @@ type LuxuryPageHeroProps = {
   secondaryCta?: { label: string; href: string };
 };
 
-/**
- * Full-bleed luxury hero: brand, one H1, one supporting sentence, CTA group, dominant image.
- */
+/** Full-bleed hero with photography always visible under a readable gradient. */
 export default function LuxuryPageHero({
   brand = "Dr. Jan Duffy · Berkshire Hathaway HomeServices",
   h1,
@@ -42,17 +40,24 @@ export default function LuxuryPageHero({
     : PAGE_IMAGES[imageKey];
 
   return (
-    <section className="relative min-h-[78vh] w-full overflow-hidden bg-slate-950 text-white">
+    <section
+      className="relative min-h-[78vh] w-full overflow-hidden bg-slate-900 text-white"
+      style={{
+        backgroundImage: `url(${image.src})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }}
+    >
       <Image
         src={image.src}
         alt={image.alt}
         fill
         priority
-        className="object-cover"
+        className="object-cover object-center z-0"
         sizes="100vw"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/55 to-slate-950/25"
+        className="absolute inset-0 z-[1] bg-gradient-to-r from-slate-950/75 via-slate-950/50 to-slate-950/25"
         aria-hidden
       />
       <div className="relative z-10 flex min-h-[78vh] items-end">
@@ -63,7 +68,7 @@ export default function LuxuryPageHero({
           <h1 className="font-display text-4xl md:text-5xl lg:text-6xl max-w-4xl leading-[1.08] mb-5">
             {h1}
           </h1>
-          <p className="max-w-2xl text-base md:text-lg text-stone-200 leading-relaxed mb-8">
+          <p className="max-w-2xl text-base md:text-lg text-stone-100 leading-relaxed mb-8">
             {subhead}
           </p>
           <div className="flex flex-wrap gap-3">

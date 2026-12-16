@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
+import LuxuryContentSection from "@/components/sections/LuxuryContentSection";
 import RealScoutOfficeWidget from "@/components/realscout/RealScoutOfficeWidget";
 import HomeFindingQuestions from "@/components/sections/HomeFindingQuestions";
 import CalendlyTrio from "@/components/calendly/CalendlyTrio";
@@ -97,49 +98,16 @@ export default function Page() {
           priceMax="4000000"
         />
 
-        <section className="py-16 md:py-20 bg-white">
-          <div className="container mx-auto max-w-6xl px-4 space-y-12">
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
-                Southern Highlands buyer checklist
-              </h2>
-              <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Ask about golf memberships, gate structure, HOA caps, and drive
-                time to I-15. Dr. Jan Duffy turns that checklist into a filtered
-                MLS shortlist.
-              </p>
-            </div>
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
-                Luxury without guessing comps
-              </h2>
-              <p className="text-slate-600 leading-relaxed max-w-3xl">
-                View lots and golf-course frontage price differently than
-                interior streets. BHHS comps keep offers grounded.
-              </p>
-            </div>
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
-                Personal representation
-              </h2>
-              <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Strategy stays with Dr. Jan — ideal when you are relocating from
-                California or Arizona and need one accountable agent.
-              </p>
-            </div>
-            <p className="text-sm text-slate-500">
-              Questions? Call{" "}
-              <a
-                href={agentInfo.phoneTel}
-                className="font-medium text-slate-900 underline-offset-2 hover:underline"
-              >
-                {agentInfo.phone}
-              </a>
-              .
-            </p>
-          </div>
-        </section>
-
+        <LuxuryContentSection h2="Southern Highlands buyer checklist" imageKey="desertEstate">
+          <p>Ask about golf memberships, gate structure, HOA caps, and drive time to I-15. Dr. Jan Duffy turns that checklist into a filtered MLS shortlist.</p>
+        </LuxuryContentSection>
+        <LuxuryContentSection h2="Luxury without guessing comps" imageKey="agentPortrait" reverse className="bg-stone-50">
+          <p>View lots and golf-course frontage price differently than interior streets. BHHS comps keep offers grounded.</p>
+        </LuxuryContentSection>
+        <LuxuryContentSection h2="Personal representation" imageKey="modernInterior">
+          <p>Strategy stays with Dr. Jan — ideal when you are relocating from California or Arizona and need one accountable agent.</p>
+          <p className="text-sm text-slate-500">Questions? Call <a href={agentInfo.phoneTel} className="font-medium text-slate-900">{agentInfo.phone}</a>.</p>
+        </LuxuryContentSection>
         <HomeFindingQuestions
           heading="Buyer questions about finding a home in Southern Highlands"
           intro="Direct answers for people searching Southern Highlands — and deciding whether Dr. Jan Duffy is the right Berkshire Hathaway HomeServices agent."

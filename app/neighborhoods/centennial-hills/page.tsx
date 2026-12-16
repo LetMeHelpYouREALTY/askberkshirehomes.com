@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
+import LuxuryContentSection from "@/components/sections/LuxuryContentSection";
 import RealScoutOfficeWidget from "@/components/realscout/RealScoutOfficeWidget";
 import HomeFindingQuestions from "@/components/sections/HomeFindingQuestions";
 import CalendlyTrio from "@/components/calendly/CalendlyTrio";
@@ -97,49 +98,16 @@ export default function Page() {
           priceMax="1500000"
         />
 
-        <section className="py-16 md:py-20 bg-white">
-          <div className="container mx-auto max-w-6xl px-4 space-y-12">
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
-                Commute and daily logistics
-              </h2>
-              <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Centennial Hills buyers care about the 215, Centennial Hills
-                Hospital area, and trail access. Those facts drive the shortlist
-                more than brochure language.
-              </p>
-            </div>
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
-                Solid mid-market inventory
-              </h2>
-              <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Median near $495K with a mix of 2000s resale and newer builds.
-                BHHS comps protect you on bidding strategy.
-              </p>
-            </div>
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
-                One agent through closing
-              </h2>
-              <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Dr. Jan Duffy stays on your search from consultation through
-                offer — including CA/AZ relocation coordination.
-              </p>
-            </div>
-            <p className="text-sm text-slate-500">
-              Questions? Call{" "}
-              <a
-                href={agentInfo.phoneTel}
-                className="font-medium text-slate-900 underline-offset-2 hover:underline"
-              >
-                {agentInfo.phone}
-              </a>
-              .
-            </p>
-          </div>
-        </section>
-
+        <LuxuryContentSection h2="Commute and daily logistics" imageKey="desertEstate">
+          <p>Centennial Hills buyers care about the 215, Centennial Hills Hospital area, and trail access. Those facts drive the shortlist more than brochure language.</p>
+        </LuxuryContentSection>
+        <LuxuryContentSection h2="Solid mid-market inventory" imageKey="agentPortrait" reverse className="bg-stone-50">
+          <p>Median near $495K with a mix of 2000s resale and newer builds. BHHS comps protect you on bidding strategy.</p>
+        </LuxuryContentSection>
+        <LuxuryContentSection h2="One agent through closing" imageKey="modernInterior">
+          <p>Dr. Jan Duffy stays on your search from consultation through offer — including CA/AZ relocation coordination.</p>
+          <p className="text-sm text-slate-500">Questions? Call <a href={agentInfo.phoneTel} className="font-medium text-slate-900">{agentInfo.phone}</a>.</p>
+        </LuxuryContentSection>
         <HomeFindingQuestions
           heading="Buyer questions about finding a home in Centennial Hills"
           intro="Direct answers for people searching Centennial Hills — and deciding whether Dr. Jan Duffy is the right Berkshire Hathaway HomeServices agent."

@@ -3,6 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
+import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
+import LuxuryContentSection from "@/components/sections/LuxuryContentSection";
+import RealScoutOfficeWidget from "@/components/realscout/RealScoutOfficeWidget";
+import CalendlyTrio from "@/components/calendly/CalendlyTrio";
+import NapStrip from "@/components/sections/NapStrip";
 import {
   GLOSSARY_TERMS,
   getGlossaryTerm,
@@ -107,49 +112,62 @@ export default async function GlossaryTermPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(definedTermSchema) }}
       />
       <Navbar />
-      <main id="main-content" className="py-12 md:py-16 pt-28">
-        <article className="container mx-auto px-4 max-w-3xl">
-          <Link
-            href="/"
-            className="text-blue-700 text-sm font-medium hover:underline mb-6 inline-block"
-          >
-            ← All glossary terms
-          </Link>
-          <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-            {term.term}
-          </h1>
-          <p className="text-xl text-slate-600 mb-8">{term.shortDefinition}</p>
-          <div className="prose prose-slate max-w-none space-y-4 text-slate-700">
+      <main id="main-content">
+        <LuxuryPageHero
+          brand="Dr. Jan Duffy · Berkshire Hathaway HomeServices"
+          h1={term.term}
+          subhead={term.shortDefinition}
+          imageKey="classicHome"
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
+          secondaryCta={{ label: "All glossary terms", href: "/glossary" }}
+        />
+
+        <RealScoutOfficeWidget
+          title="Search Las Vegas homes for sale"
+          subtitle="MLS listings with Dr. Jan Duffy’s Berkshire Hathaway HomeServices office while you review contract terms."
+          priceMin="350000"
+          priceMax="2500000"
+        />
+
+        <LuxuryContentSection
+          h2={`What ${term.term} means for your Nevada purchase`}
+          imageKey="mission"
+        >
+          <div className="space-y-4">
             {term.body.map((paragraph) => (
               <p key={paragraph.slice(0, 40)}>{paragraph}</p>
             ))}
           </div>
-          <RelatedTerms term={term} />
-          <div className="mt-12 p-6 bg-slate-50 rounded-lg border border-slate-200">
-            <p className="font-semibold text-slate-900 mb-2">
-              Need this explained for your deal?
-            </p>
-            <p className="text-slate-600 text-sm mb-4">
-              Call {agentInfo.name} at{" "}
-              <a
-                href={agentInfo.phoneTel}
-                className="text-blue-700 font-medium"
-              >
+        </LuxuryContentSection>
+
+        <section className="py-12 bg-stone-50">
+          <article className="container mx-auto px-4 max-w-3xl">
+            <Link
+              href="/glossary"
+              className="text-slate-800 text-sm font-medium hover:underline mb-6 inline-block"
+            >
+              ← All glossary terms
+            </Link>
+            <RelatedTerms term={term} />
+            <h3 className="font-display text-xl text-slate-900 mt-10 mb-3">
+              Ask Dr. Jan how this applies to your search
+            </h3>
+            <p className="text-slate-600 text-sm">
+              Call{" "}
+              <a href={agentInfo.phoneTel} className="font-medium text-slate-900">
                 {agentInfo.phone}
               </a>{" "}
-              or visit{" "}
-              <a
-                href={siteConfig.sisterSite.href}
-                className="text-blue-700 font-medium"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                askdrjanduffy.com
-              </a>{" "}
-              for Q&amp;A.
+              — Berkshire Hathaway HomeServices buyer representation for Las
+              Vegas, California, and Arizona relocators.
             </p>
-          </div>
-        </article>
+          </article>
+        </section>
+
+        <CalendlyTrio primary="buyerConsultation" />
+        <NapStrip />
       </main>
       <Footer />
     </>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
+import LuxuryContentSection from "@/components/sections/LuxuryContentSection";
 import RealScoutOfficeWidget from "@/components/realscout/RealScoutOfficeWidget";
 import HomeFindingQuestions from "@/components/sections/HomeFindingQuestions";
 import CalendlyTrio from "@/components/calendly/CalendlyTrio";
@@ -96,48 +97,16 @@ export default function Page() {
           priceMax="1500000"
         />
 
-        <section className="py-16 md:py-20 bg-white">
-          <div className="container mx-auto max-w-6xl px-4 space-y-12">
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
-                Views vs interior lots
-              </h2>
-              <p className="text-slate-600 leading-relaxed max-w-3xl">
-                View premiums are real. Dr. Jan Duffy shows street-level comps
-                so you know what the mountain vista actually costs.
-              </p>
-            </div>
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
-                Southwest Las Vegas logistics
-              </h2>
-              <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Drive times to the Strip, I-15, and employment centers shape the
-                search. She builds the tour route around your work week.
-              </p>
-            </div>
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
-                BHHS buyer representation
-              </h2>
-              <p className="text-slate-600 leading-relaxed max-w-3xl">
-                One agent, clear answers, RealScout inventory — including
-                support if you are selling in California or Arizona.
-              </p>
-            </div>
-            <p className="text-sm text-slate-500">
-              Questions? Call{" "}
-              <a
-                href={agentInfo.phoneTel}
-                className="font-medium text-slate-900 underline-offset-2 hover:underline"
-              >
-                {agentInfo.phone}
-              </a>
-              .
-            </p>
-          </div>
-        </section>
-
+        <LuxuryContentSection h2="Views vs interior lots" imageKey="desertEstate">
+          <p>View premiums are real. Dr. Jan Duffy shows street-level comps so you know what the mountain vista actually costs.</p>
+        </LuxuryContentSection>
+        <LuxuryContentSection h2="Southwest Las Vegas logistics" imageKey="agentPortrait" reverse className="bg-stone-50">
+          <p>Drive times to the Strip, I-15, and employment centers shape the search. She builds the tour route around your work week.</p>
+        </LuxuryContentSection>
+        <LuxuryContentSection h2="BHHS buyer representation" imageKey="modernInterior">
+          <p>One agent, clear answers, RealScout inventory — including support if you are selling in California or Arizona.</p>
+          <p className="text-sm text-slate-500">Questions? Call <a href={agentInfo.phoneTel} className="font-medium text-slate-900">{agentInfo.phone}</a>.</p>
+        </LuxuryContentSection>
         <HomeFindingQuestions
           heading="Buyer questions about finding a home in Mountains Edge"
           intro="Direct answers for people searching Mountains Edge — and deciding whether Dr. Jan Duffy is the right Berkshire Hathaway HomeServices agent."

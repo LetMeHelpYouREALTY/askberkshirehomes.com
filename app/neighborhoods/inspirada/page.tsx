@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
+import LuxuryContentSection from "@/components/sections/LuxuryContentSection";
 import RealScoutOfficeWidget from "@/components/realscout/RealScoutOfficeWidget";
 import HomeFindingQuestions from "@/components/sections/HomeFindingQuestions";
 import CalendlyTrio from "@/components/calendly/CalendlyTrio";
@@ -96,50 +97,16 @@ export default function Page() {
           priceMax="2000000"
         />
 
-        <section className="py-16 md:py-20 bg-white">
-          <div className="container mx-auto max-w-6xl px-4 space-y-12">
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
-                Inspirada questions that matter
-              </h2>
-              <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Pool access rules, solar leases, and lot premiums show up in
-                almost every first call. Dr. Jan Duffy gets those answered up
-                front.
-              </p>
-            </div>
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
-                Newer construction nuance
-              </h2>
-              <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Builder inventory and resales compete. She compares incentives
-                versus move-in-ready resale under Berkshire Hathaway
-                HomeServices representation.
-              </p>
-            </div>
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
-                From CA/AZ to Henderson
-              </h2>
-              <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Relocators often want square footage and amenity access. She
-                models payment and timeline in consultation one.
-              </p>
-            </div>
-            <p className="text-sm text-slate-500">
-              Questions? Call{" "}
-              <a
-                href={agentInfo.phoneTel}
-                className="font-medium text-slate-900 underline-offset-2 hover:underline"
-              >
-                {agentInfo.phone}
-              </a>
-              .
-            </p>
-          </div>
-        </section>
-
+        <LuxuryContentSection h2="Inspirada questions that matter" imageKey="desertEstate">
+          <p>Pool access rules, solar leases, and lot premiums show up in almost every first call. Dr. Jan Duffy gets those answered up front.</p>
+        </LuxuryContentSection>
+        <LuxuryContentSection h2="Newer construction nuance" imageKey="agentPortrait" reverse className="bg-stone-50">
+          <p>Builder inventory and resales compete. She compares incentives versus move-in-ready resale under Berkshire Hathaway HomeServices representation.</p>
+        </LuxuryContentSection>
+        <LuxuryContentSection h2="From CA/AZ to Henderson" imageKey="modernInterior">
+          <p>Relocators often want square footage and amenity access. She models payment and timeline in consultation one.</p>
+          <p className="text-sm text-slate-500">Questions? Call <a href={agentInfo.phoneTel} className="font-medium text-slate-900">{agentInfo.phone}</a>.</p>
+        </LuxuryContentSection>
         <HomeFindingQuestions
           heading="Buyer questions about finding a home in Inspirada"
           intro="Direct answers for people searching Inspirada — and deciding whether Dr. Jan Duffy is the right Berkshire Hathaway HomeServices agent."

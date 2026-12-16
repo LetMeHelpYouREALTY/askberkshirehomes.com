@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
+import LuxuryContentSection from "@/components/sections/LuxuryContentSection";
 import RealScoutOfficeWidget from "@/components/realscout/RealScoutOfficeWidget";
 import HomeFindingQuestions from "@/components/sections/HomeFindingQuestions";
 import CalendlyTrio from "@/components/calendly/CalendlyTrio";
@@ -97,51 +98,16 @@ export default function Page() {
           priceMax="1200000"
         />
 
-        <section className="py-16 md:py-20 bg-white">
-          <div className="container mx-auto max-w-6xl px-4 space-y-12">
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
-                New construction vs resale
-              </h2>
-              <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Builder incentives change monthly. Dr. Jan Duffy compares
-                turnkey resale against incentives so you do not leave money on
-                the table — buyer representation is typically free of charge
-                from the builder side.
-              </p>
-            </div>
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
-                Entry price with a plan
-              </h2>
-              <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Median near $385K attracts first-time and move-up buyers. She
-                still runs comps and inspection strategy with Berkshire Hathaway
-                HomeServices discipline.
-              </p>
-            </div>
-            <div>
-              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
-                Investors welcome clarity
-              </h2>
-              <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Rent comps and HOA rental caps get answered before you chase the
-                wrong subdivision.
-              </p>
-            </div>
-            <p className="text-sm text-slate-500">
-              Questions? Call{" "}
-              <a
-                href={agentInfo.phoneTel}
-                className="font-medium text-slate-900 underline-offset-2 hover:underline"
-              >
-                {agentInfo.phone}
-              </a>
-              .
-            </p>
-          </div>
-        </section>
-
+        <LuxuryContentSection h2="New construction vs resale" imageKey="desertEstate">
+          <p>Builder incentives change monthly. Dr. Jan Duffy compares turnkey resale against incentives so you do not leave money on the table — buyer representation is typically free of charge from the builder side.</p>
+        </LuxuryContentSection>
+        <LuxuryContentSection h2="Entry price with a plan" imageKey="agentPortrait" reverse className="bg-stone-50">
+          <p>Median near $385K attracts first-time and move-up buyers. She still runs comps and inspection strategy with Berkshire Hathaway HomeServices discipline.</p>
+        </LuxuryContentSection>
+        <LuxuryContentSection h2="Investors welcome clarity" imageKey="modernInterior">
+          <p>Rent comps and HOA rental caps get answered before you chase the wrong subdivision.</p>
+          <p className="text-sm text-slate-500">Questions? Call <a href={agentInfo.phoneTel} className="font-medium text-slate-900">{agentInfo.phone}</a>.</p>
+        </LuxuryContentSection>
         <HomeFindingQuestions
           heading="Buyer questions about finding a home in North Las Vegas"
           intro="Direct answers for people searching North Las Vegas — and deciding whether Dr. Jan Duffy is the right Berkshire Hathaway HomeServices agent."

@@ -35,9 +35,30 @@ export const PAGE_IMAGES = {
     src: "/Image/story.png",
     alt: "Dr. Jan Duffy guiding buyers through Berkshire Hathaway HomeServices representation",
   },
+  golfCommunity: {
+    src: "/Image/hero_bg_3.jpg",
+    alt: "Las Vegas area golf-course community and desert landscaping",
+  },
+  communityLifestyle: {
+    src: "/Image/person_2-min.jpg",
+    alt: "Active-adult community amenities in Southern Nevada",
+  },
 } as const;
 
 export type PageImageKey = keyof typeof PAGE_IMAGES;
+
+const SECTION_ROTATION: PageImageKey[] = [
+  "luxuryExterior",
+  "modernInterior",
+  "desertEstate",
+  "classicHome",
+  "agentPortrait",
+  "services",
+];
+
+export function sectionImageKeyForIndex(index: number): PageImageKey {
+  return SECTION_ROTATION[index % SECTION_ROTATION.length]!;
+}
 
 /** Default hero image rotation by route theme */
 export function heroImageForPath(
