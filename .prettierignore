@@ -1,0 +1,22 @@
+# Agent worktrees (local only; must not affect CI formatting)
+.worktrees/
+
+# Duplicated skill installs across agent hosts
+.agent/
+.agents/
+.claude/skills/
+.cursor/skills/
+.windsurf/skills/
+
+# Build / deps / generated
+.next/
+node_modules/
+out/
+coverage/
+.vercel/
+.wrangler/
+dist/
+
+# Lockfiles and binary-ish JSON
+package-lock.json
+pnpm-lock.yaml
