@@ -1,457 +1,260 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
-import RealScoutListings from "@/components/realscout/RealScoutListings";
-import Link from "next/link";
-import { 
-  Phone, 
-  Plane, 
-  MapPin, 
-  Users, 
-  CheckCircle, 
-  Sun, 
-  DollarSign, 
-  Building,
-  Home,
-  School,
-  ArrowRight,
-  Car,
-  Shield,
-  Globe,
-} from "lucide-react";
-import type { Metadata } from "next";
+import LuxuryPageHero from "@/components/sections/LuxuryPageHero";
 import RealScoutOfficeWidget from "@/components/realscout/RealScoutOfficeWidget";
+import HomeFindingQuestions from "@/components/sections/HomeFindingQuestions";
 import CalendlyTrio from "@/components/calendly/CalendlyTrio";
 import NapStrip from "@/components/sections/NapStrip";
+import {
+  agentInfo,
+  agentStats,
+  serviceMarkets,
+  uniquenessPoints,
+} from "@/lib/site-config";
+import { PAGE_IMAGES } from "@/lib/page-images";
+import { getSiteUrl } from "@/lib/site-url";
+import { generateFAQSchema } from "@/lib/schema";
+
+const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: "Relocating to Las Vegas",
+  title: "Relocating to Las Vegas | Dr. Jan Duffy · Berkshire Hathaway HomeServices",
   description:
-    "Moving to Las Vegas? Dr. Jan Duffy, REALTOR® provides comprehensive relocation services. Schools, neighborhoods, cost of living. Call (702) 842-1192.",
-  keywords: [
-    "relocating to Las Vegas",
-    "moving to Las Vegas",
-    "Las Vegas relocation services",
-    "moving to Henderson Nevada",
-    "California to Las Vegas",
-    "Las Vegas relocation agent",
-    "moving from California to Nevada",
-    "Las Vegas real estate relocation",
-  ],
-};
-
-const relocationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  name: "Las Vegas Relocation Services",
-  provider: {
-    "@type": "RealEstateAgent",
-    name: "Dr. Jan Duffy - Nevada Properties",
-    telephone: "+17028421192",
+    "How do you relocate to Las Vegas from California, Arizona, or elsewhere? Home-finding Q&A with Dr. Jan Duffy, Berkshire Hathaway HomeServices. Call (702) 842-1192.",
+  alternates: { canonical: `${siteUrl}/relocation` },
+  openGraph: {
+    title: "Las Vegas Relocation Home Search | Dr. Jan Duffy · BHHS",
+    description:
+      "Question-led relocation guidance for buyers moving into Las Vegas, Nevada — with BHHS coordination for California and Arizona.",
+    url: `${siteUrl}/relocation`,
   },
-  areaServed: "Las Vegas, Henderson, Summerlin, Clark County NV",
-  serviceType: "Relocation Services",
 };
 
-const popularRelocationAreas = [
+const faqs = [
+  {
+    question: "How do I relocate to Las Vegas with Dr. Jan Duffy?",
+    answer:
+      "Book a buyer consultation (often remote), share commute, budget, and timeline, then shortlist live MLS homes. Schedule a concentrated showing trip or office appointment, and she coordinates offer through closing under Berkshire Hathaway HomeServices.",
+  },
+  {
+    question: "Can Dr. Jan Duffy help if I am moving from California or Arizona?",
+    answer:
+      "Yes. She regularly guides California and Arizona buyers into Southern Nevada and uses BHHS referrals when you still need listing support in your current state.",
+  },
+  {
+    question: "Why hire a Berkshire Hathaway HomeServices agent for relocation?",
+    answer:
+      "Relocation needs two sides of the story: selling where you are and buying where you are going. BHHS networking plus Dr. Jan’s Las Vegas execution keeps both calendars from colliding.",
+  },
+  {
+    question: "What makes Dr. Jan Duffy different for relocating buyers?",
+    answer:
+      "She answers logistics questions before the tour day — HOA docs, insurance, commute times, and resale liquidity — so your first trip is productive. Licensed since 2008 with 35 years in Las Vegas.",
+  },
+  {
+    question: "How soon can I tour after we talk?",
+    answer:
+      "Once financing readiness and criteria are clear, same-week or next-trip showings are common. Use RealScout office listings to pre-filter so tour days stay focused.",
+  },
+];
+
+const areas = [
   {
     name: "Summerlin",
-    best: "Families, professionals",
-    highlights: "Nearby public schools, 150+ parks, Red Rock Canyon proximity, master-planned living",
-    from: "$500K",
+    body: "Master-planned living near Red Rock — ask about village HOAs, commute to the employment corridor, and recent closed prices.",
   },
   {
     name: "Henderson",
-    best: "Families, retirees",
-    highlights: "Public crime maps online, nearby public schools, community feel, diverse neighborhoods",
-    from: "$450K",
+    body: "Green Valley, Inspirada, and hillside options — compare square footage, HOA dues, and access to the airport and I-215.",
   },
   {
-    name: "Green Valley",
-    best: "Established families",
-    highlights: "Mature landscaping, championship golf, shopping and dining, Henderson location",
-    from: "$480K",
-  },
-  {
-    name: "Skye Canyon",
-    best: "Buyers who want more bedrooms",
-    highlights: "Newest construction, mountain trail access, modern amenities, growing area",
-    from: "$500K",
-  },
-  {
-    name: "Southern Highlands",
-    best: "Luxury buyers, golfers",
-    highlights: "Guard-gated sections, championship golf, mountain views, resort living",
-    from: "$700K",
-  },
-  {
-    name: "Inspirada",
-    best: "Families, active adults",
-    highlights: "Resort-style pools, extensive trails, new homes, Henderson convenience",
-    from: "$450K",
+    name: "Southern Highlands & Skye Canyon",
+    body: "Golf-oriented and newer construction pockets — match floor plans and village rules to how you actually live day to day.",
   },
 ];
 
-const relocationServices = [
-  "Personalized neighborhood matching based on your priorities",
-  "School district research and tour coordination",
-  "Virtual home tours before you arrive",
-  "Coordination with your current local REALTOR®",
-  "Cost of living and budget comparison",
-  "Commute time analysis to your workplace",
-  "Community and lifestyle matching",
-  "Moving company referrals and coordination",
-  "Utility setup assistance and provider recommendations",
-  "Local service provider recommendations",
-  "HOA and community fee analysis",
-  "Property tax comparison by area",
+const moveSteps = [
+  {
+    title: "How do I align sell and buy dates?",
+    body: "Dr. Jan maps bridge vs. contingent strategies and BHHS listing referrals so you are not double-paying longer than planned.",
+  },
+  {
+    title: "How do I pick the right area remotely?",
+    body: "Commute times, HOA rules, and square footage first — then virtual shortlists and a tight in-person showing day.",
+  },
+  {
+    title: "How do I close from out of state?",
+    body: "Digital disclosures, local inspectors she trusts, and a closing plan that works with your travel calendar.",
+  },
 ];
 
 export default function RelocationPage() {
+  const faqSchema = generateFAQSchema(faqs);
+  const webPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Relocating to Las Vegas — Dr. Jan Duffy",
+    url: `${siteUrl}/relocation`,
+    description: metadata.description,
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "h2", "h3"],
+    },
+  };
+
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(relocationSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([webPageSchema, faqSchema]),
+        }}
       />
       <Navbar />
-      <main className="pt-24 pb-16">
-        <div className="container mx-auto px-4">
-          {/* Hero */}
-          <div className="max-w-4xl mx-auto text-center mb-16">
-            <div className="inline-block bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold mb-6">
-              Las Vegas REALTOR®
+      <main>
+        <LuxuryPageHero
+          brand="Dr. Jan Duffy · Berkshire Hathaway HomeServices"
+          h1="How do you relocate to Las Vegas without wasting trips?"
+          subhead="Home-finding answers for movers from California, Arizona, and beyond — with one Berkshire Hathaway HomeServices agent who owns the Nevada purchase."
+          imageKey="modernInterior"
+          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
+          secondaryCta={{ label: "California relocator path", href: "/buyers/california-relocator" }}
+        />
+
+        <RealScoutOfficeWidget
+          title="Homes relocators are shortlisting now"
+          subtitle="Live MLS inventory through Berkshire Hathaway HomeServices. Filter remotely, then book a showing day."
+          priceMin="400000"
+          priceMax="5000000"
+        />
+
+        <section className="py-16 md:py-20 bg-white">
+          <div className="container mx-auto max-w-6xl px-4 grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-4">
+                Why relocating buyers hire Dr. Jan Duffy
+              </h2>
+              <p className="text-slate-600 mb-8 leading-relaxed">
+                Moves fail on calendars, not curb appeal. Dr. Jan Duffy sequences consultation,
+                shortlist, showings, and closing so California and Arizona clients land once —
+                correctly. Call{" "}
+                <a href={agentInfo.phoneTel} className="font-medium text-slate-900 underline-offset-2 hover:underline">
+                  {agentInfo.phone}
+                </a>
+                .
+              </p>
+              <ul className="space-y-6">
+                {uniquenessPoints.map((point) => (
+                  <li key={point.title}>
+                    <h3 className="text-lg font-semibold text-slate-900 mb-1">{point.title}</h3>
+                    <p className="text-slate-600 text-sm leading-relaxed">{point.body}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-6">
-              Relocating to Las Vegas?
-            </h1>
-            <p className="text-xl text-slate-600 mb-8">
-              Dr. Jan Duffy makes your move seamless. With a nationwide referral network, she coordinates your relocation from anywhere in the country.
-              Whether you're moving from California, the Midwest, or across the globe, Dr. Jan Duffy 
-              provides comprehensive relocation services to ensure your transition is stress-free.
-            </p>
-            <div className="flex flex-wrap justify-center gap-4 text-sm text-slate-500">
-              <span className="flex items-center"><CheckCircle className="h-4 w-4 text-green-500 mr-1" /> Nationwide Referral Network</span>
-              <span className="flex items-center"><CheckCircle className="h-4 w-4 text-green-500 mr-1" /> Virtual Home Tours</span>
-              <span className="flex items-center"><CheckCircle className="h-4 w-4 text-green-500 mr-1" /> School Research</span>
+            <div className="relative aspect-[4/5] overflow-hidden bg-stone-200">
+              <Image
+                src={PAGE_IMAGES.agentPortrait.src}
+                alt={PAGE_IMAGES.agentPortrait.alt}
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 40vw"
+              />
             </div>
           </div>
+        </section>
 
-          {/* Why Las Vegas */}
-
-          <RealScoutOfficeWidget />
-
-          <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
-            <h2 className="text-2xl font-bold mb-4 text-center">Why People Are Moving to Las Vegas</h2>
-            <p className="text-slate-300 text-center max-w-3xl mx-auto mb-8">
-              Las Vegas has become one of the fastest-growing cities in America, attracting 
-              families, professionals, and retirees from across the country. Here's why so 
-              many people are making the move to Southern Nevada.
+        <section className="py-16 md:py-20 bg-stone-100">
+          <div className="container mx-auto max-w-6xl px-4">
+            <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-3">
+              How do I run a relocation home search?
+            </h2>
+            <p className="text-slate-600 mb-10 max-w-2xl leading-relaxed">
+              Three logistics questions every out-of-state buyer should settle with a Berkshire
+              Hathaway HomeServices agent before booking flights.
             </p>
+            <div className="grid md:grid-cols-3 gap-8">
+              {moveSteps.map((step) => (
+                <article key={step.title}>
+                  <h3 className="font-display text-xl text-slate-900 mb-2">{step.title}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">{step.body}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="py-16 md:py-20 bg-white border-t border-stone-200">
+          <div className="container mx-auto max-w-6xl px-4">
+            <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-3">
+              Where do relocators typically look first?
+            </h2>
+            <p className="text-slate-600 mb-10 max-w-2xl leading-relaxed">
+              Match commute, HOA rules, and square footage — then tour. No lifestyle slogans
+              required.
+            </p>
+            <div className="grid md:grid-cols-3 gap-8 mb-12">
+              {areas.map((area) => (
+                <article key={area.name}>
+                  <h3 className="font-display text-xl text-slate-900 mb-2">{area.name}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">{area.body}</p>
+                </article>
+              ))}
+            </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="text-center">
-                <DollarSign className="h-12 w-12 text-green-400 mx-auto mb-3" />
-                <h3 className="font-bold mb-1">No State Income Tax</h3>
-                <p className="text-slate-400 text-sm">Keep more of what you earn—California residents can save 10%+ on taxes</p>
-              </div>
-              <div className="text-center">
-                <Sun className="h-12 w-12 text-yellow-400 mx-auto mb-3" />
-                <h3 className="font-bold mb-1">300+ Days of Sunshine</h3>
-                <p className="text-slate-400 text-sm">Year-round outdoor lifestyle with golf, hiking, and recreation</p>
-              </div>
-              <div className="text-center">
-                <Building className="h-12 w-12 text-blue-400 mx-auto mb-3" />
-                <h3 className="font-bold mb-1">Affordable Housing</h3>
-                <p className="text-slate-400 text-sm">40-60% lower home prices than California coastal cities</p>
-              </div>
-              <div className="text-center">
-                <Users className="h-12 w-12 text-purple-400 mx-auto mb-3" />
-                <h3 className="font-bold mb-1">Growing Economy</h3>
-                <p className="text-slate-400 text-sm">Sports, tech, healthcare, and entertainment job growth</p>
-              </div>
-            </div>
-          </section>
-
-          {/* Expert Quote */}
-          <section className="mb-16 max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-slate-900 mb-6 text-center">
-              Expert Relocation Guidance
-            </h2>
-            <div className="bg-slate-50 rounded-lg p-8">
-              <blockquote className="text-lg text-slate-700 italic mb-4">
-                "Moving to a new city is stressful enough. I handle everything from neighborhood
-                tours to school research to contractor referrals so you can focus on your new
-                beginning. And because has agents nationwide, I can
-                coordinate with your agent back home to make the transition seamless. My goal is to 
-                make Las Vegas feel like home before you even arrive."
-              </blockquote>
-              <cite className="text-slate-900 font-semibold">
-                — Dr. Jan Duffy, REALTOR® | Licensed Since 2008
-              </cite>
-            </div>
-          </section>
-
-          {/* Relocation Services */}
-          <section className="mb-16 max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4 text-center">
-              Comprehensive Relocation Services
-            </h2>
-            <p className="text-slate-600 text-center max-w-3xl mx-auto mb-8">
-              Relocating involves much more than just finding a home. Dr. Jan Duffy provides 
-              end-to-end relocation services that address every aspect of your move, from 
-              neighborhood selection to utility setup and local provider recommendations.
-            </p>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {relocationServices.map((service) => (
-                <div key={service} className="flex items-center bg-white p-4 rounded-lg border border-slate-200">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span className="text-slate-700 text-sm">{service}</span>
-                </div>
+              {serviceMarkets.map((market) => (
+                <article key={market.slug} className="border border-stone-200 p-5">
+                  <h3 className="font-semibold text-slate-900 mb-1">{market.name}</h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">{market.focus}</p>
+                </article>
               ))}
             </div>
-          </section>
+          </div>
+        </section>
 
-          {/* Neighborhoods */}
-          <section className="mb-16 bg-slate-50 rounded-2xl p-8 md:p-12 max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4 text-center">
-              Popular Relocation Destinations
+        <section className="relative py-20 text-white overflow-hidden">
+          <Image
+            src={PAGE_IMAGES.desertEstate.src}
+            alt={PAGE_IMAGES.desertEstate.alt}
+            fill
+            className="object-cover"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-slate-950/75" aria-hidden />
+          <div className="relative z-10 container mx-auto max-w-4xl px-4 text-center">
+            <h2 className="font-display text-3xl md:text-4xl mb-4">
+              One trip. Better questions. Berkshire Hathaway HomeServices.
             </h2>
-            <p className="text-slate-600 text-center max-w-3xl mx-auto mb-8">
-              Choosing the right neighborhood is crucial for a successful relocation. Each Las 
-              Vegas community offers a unique lifestyle, price point, and amenities. Dr. Jan 
-              helps you identify which area matches your priorities—whether that's schools, 
-              commute times, outdoor access, or community feel.
+            <p className="text-stone-200 mb-6 leading-relaxed">
+              {agentStats.yearsInLasVegas} years in Las Vegas · Licensed since{" "}
+              {agentStats.servingSince} · {agentStats.volumeClosed} career volume
             </p>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {popularRelocationAreas.map((area) => (
-                <div
-                  key={area.name}
-                  className="bg-white border border-slate-200 rounded-xl p-6 hover:shadow-lg transition-shadow"
-                >
-                  <div className="flex justify-between items-start mb-2">
-                    <h3 className="font-bold text-lg text-slate-900">{area.name}</h3>
-                    <span className="bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-1 rounded">
-                      From {area.from}
-                    </span>
-                  </div>
-                  <p className="text-sm text-blue-600 mb-3">Best for: {area.best}</p>
-                  <p className="text-slate-600 text-sm">{area.highlights}</p>
-                </div>
-              ))}
-            </div>
-            <div className="text-center mt-8">
-              <Link href="/neighborhoods" className="text-blue-600 hover:text-blue-700 font-semibold inline-flex items-center">
-                Explore All Neighborhoods <ArrowRight className="h-4 w-4 ml-2" />
-              </Link>
-            </div>
-          </section>
+            <Link
+              href="/buyers/california-relocator"
+              className="inline-flex bg-amber-100 text-slate-900 px-6 py-3 text-sm font-semibold no-underline hover:bg-white"
+            >
+              California-specific path
+            </Link>
+          </div>
+        </section>
 
-          {/* School Information */}
-          <section className="mb-16 max-w-5xl mx-auto">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4 text-center">
-              Las Vegas Schools & Education
-            </h2>
-            <p className="text-slate-600 text-center max-w-3xl mx-auto mb-8">
-              Many buyers ask about schools; check current CCSD and state ratings when 
-              relocating. Las Vegas offers a range of public, charter, and private school 
-              options. Dr. Jan provides detailed school research to help you make informed decisions.
-            </p>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-white border border-slate-200 rounded-xl p-6">
-                <h3 className="font-bold text-lg text-slate-900 mb-4 flex items-center">
-                  <School className="h-5 w-5 text-blue-600 mr-2" />
-                  School Attendance Zones
-                </h3>
-                <ul className="space-y-2 text-slate-700">
-                  <li className="flex items-start">
-                    <CheckCircle className="h-4 w-4 text-green-500 mr-2 mt-1 flex-shrink-0" />
-                    <span><strong>Summerlin:</strong> Palo Verde HS, West Career & Tech Academy</span>
-                  </li>
-                  <li className="flex items-start">
-                    <CheckCircle className="h-4 w-4 text-green-500 mr-2 mt-1 flex-shrink-0" />
-                    <span><strong>Henderson:</strong> Coronado HS, Green Valley HS, The Meadows</span>
-                  </li>
-                  <li className="flex items-start">
-                    <CheckCircle className="h-4 w-4 text-green-500 mr-2 mt-1 flex-shrink-0" />
-                    <span><strong>Private:</strong> The Meadows, Bishop Gorman, Faith Lutheran</span>
-                  </li>
-                </ul>
-              </div>
-              <div className="bg-white border border-slate-200 rounded-xl p-6">
-                <h3 className="font-bold text-lg text-slate-900 mb-4 flex items-center">
-                  <Home className="h-5 w-5 text-blue-600 mr-2" />
-                  School Research Services
-                </h3>
-                <ul className="space-y-2 text-slate-700">
-                  <li className="flex items-start">
-                    <CheckCircle className="h-4 w-4 text-green-500 mr-2 mt-1 flex-shrink-0" />
-                    <span>School ratings and test score comparisons</span>
-                  </li>
-                  <li className="flex items-start">
-                    <CheckCircle className="h-4 w-4 text-green-500 mr-2 mt-1 flex-shrink-0" />
-                    <span>Zoned school identification for specific addresses</span>
-                  </li>
-                  <li className="flex items-start">
-                    <CheckCircle className="h-4 w-4 text-green-500 mr-2 mt-1 flex-shrink-0" />
-                    <span>Magnet and charter school options</span>
-                  </li>
-                  <li className="flex items-start">
-                    <CheckCircle className="h-4 w-4 text-green-500 mr-2 mt-1 flex-shrink-0" />
-                    <span>Private school recommendations</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </section>
+        <HomeFindingQuestions
+          heading="Relocation questions buyers ask before hiring Dr. Jan"
+          intro="Direct answers for people moving into Las Vegas from California, Arizona, or elsewhere."
+          items={faqs}
+        />
 
-          {/* Coming From California */}
-          <section className="mb-16 bg-blue-600 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
-            <h2 className="text-2xl font-bold mb-4 text-center">Moving from California?</h2>
-            <p className="text-blue-100 text-center max-w-3xl mx-auto mb-8">
-              California to Nevada is one of the most popular relocation routes in the country. 
-              Thousands of California families move to Las Vegas each year seeking lower costs, 
-              no state income tax, and a better quality of life. Here's what the numbers look like.
-            </p>
-            <div className="grid md:grid-cols-2 gap-8">
-              <div>
-                <h3 className="font-bold text-lg mb-3">What You'll Save</h3>
-                <ul className="space-y-2 text-blue-100">
-                  <li>• <strong>State income tax:</strong> 0% vs CA's up to 13.3%</li>
-                  <li>• <strong>Home prices:</strong> 40-60% lower than LA/SF</li>
-                  <li>• <strong>Property taxes:</strong> Typically lower rates</li>
-                  <li>• <strong>Cost of living:</strong> 30-40% less overall</li>
-                  <li>• <strong>Example:</strong> $200K earner saves $20K+ in taxes annually</li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="font-bold text-lg mb-3">What You'll Gain</h3>
-                <ul className="space-y-2 text-blue-100">
-                  <li>• <strong>More home:</strong> 50%+ more space for your budget</li>
-                  <li>• <strong>Short commutes:</strong> 20-30 min vs 60+ in CA</li>
-                  <li>• <strong>Outdoor recreation:</strong> Red Rock, Lake Mead, skiing</li>
-                  <li>• <strong>Entertainment:</strong> World-class dining, shows, sports</li>
-                  <li>• <strong>Easy visits back:</strong> 4-hour drive, 1-hour flight to SoCal</li>
-                </ul>
-              </div>
-            </div>
-            <div className="text-center mt-8">
-              <Link 
-                href="/buyers/california-relocator" 
-                className="inline-flex items-center bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors"
-              >
-                California Relocator Guide <ArrowRight className="h-4 w-4 ml-2" />
-              </Link>
-            </div>
-          </section>
+        <CalendlyTrio
+          heading="Schedule the relocation conversation"
+          subheading="Remote buyer consultation first — then a home showing day or in-person office appointment when you arrive."
+          primary="buyerConsultation"
+        />
 
-          {/* Referral Network */}
-          <section className="mb-16 max-w-5xl mx-auto">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4 text-center">
-              The Referral Network Advantage
-            </h2>
-            <p className="text-slate-600 text-center max-w-3xl mx-auto mb-8">
-              A nationwide referral network provides seamless coordination for relocations. Your agent back home can connect 
-              directly with Dr. Jan to ensure a smooth transition—no gaps, no miscommunication.
-            </p>
-            <div className="grid md:grid-cols-3 gap-6">
-              <div className="text-center p-6 bg-slate-50 rounded-xl">
-                <Globe className="h-12 w-12 text-blue-600 mx-auto mb-4" />
-                <h3 className="font-bold text-lg mb-2">Nationwide Network</h3>
-                <p className="text-slate-600 text-sm">
-                  Seamless referrals from any local REALTOR® in the country directly to Dr. Jan
-                </p>
-              </div>
-              <div className="text-center p-6 bg-slate-50 rounded-xl">
-                <Shield className="h-12 w-12 text-blue-600 mx-auto mb-4" />
-                <h3 className="font-bold text-lg mb-2">Coordinated Transactions</h3>
-                <p className="text-slate-600 text-sm">
-                  Sell your current home and buy in Las Vegas with coordinated timelines
-                </p>
-              </div>
-              <div className="text-center p-6 bg-slate-50 rounded-xl">
-                <Users className="h-12 w-12 text-blue-600 mx-auto mb-4" />
-                <h3 className="font-bold text-lg mb-2">Trusted Referrals</h3>
-                <p className="text-slate-600 text-sm">
-                  Need an agent back home? Dr. Jan can recommend a trusted agent in your area
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* FAQ */}
-          <section className="mb-16 max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4 text-center">
-              Relocation Frequently Asked Questions
-            </h2>
-            <p className="text-slate-600 text-center max-w-3xl mx-auto mb-8">
-              Moving to a new city raises many questions. Here are answers to the most common 
-              concerns from people relocating to Las Vegas.
-            </p>
-            <div className="space-y-4">
-              {[
-                {
-                  q: "Can you help me find a home before I move?",
-                  a: "Absolutely. Dr. Jan provides virtual tours, video walkthroughs, and detailed neighborhood analysis so you can purchase confidently before relocating. Many clients buy their Las Vegas home without ever visiting in person until closing day.",
-                },
-                {
-                  q: "What are the best areas for families relocating to Las Vegas?",
-                  a: "Summerlin, Henderson (especially Green Valley and Inspirada), and Skye Canyon are popular for their parks, trails, and newer schools. School ratings and police crime maps are public, and Dr. Jan can match you with the right area based on your specific priorities—commute, budget, size, and lifestyle.",
-                },
-                {
-                  q: "How does the cost of living compare to California?",
-                  a: "Las Vegas costs about 30-40% less than LA/Orange County and 50%+ less than San Francisco. The biggest savings come from no state income tax (California charges up to 13.3%) and significantly lower housing costs. A family earning $200K in California could save $20,000+ annually just in state taxes.",
-                },
-                {
-                  q: "Do you help coordinate the sale of my current home too?",
-                  a: "Yes! Through a nationwide referral network, Dr. Jan can connect you with a trusted agent in your current city. This coordination ensures both transactions stay on track with synchronized timelines for a seamless transition.",
-                },
-                {
-                  q: "What's the job market like in Las Vegas?",
-                  a: "Las Vegas has diversified beyond gaming and hospitality. Major growth sectors include healthcare (Intermountain Health, UMC), technology (Switch, various startups), sports (Raiders, Golden Knights, Aces), logistics (Amazon), and professional services. The economy is growing faster than the national average.",
-                },
-                {
-                  q: "Is Las Vegas safe for families?",
-                  a: "Henderson Police and LVMPD both publish crime data online, so you can compare Summerlin, Green Valley, Inspirada, and any other neighborhood yourself. Dr. Jan can point you to those sources for any area you're considering.",
-                },
-              ].map((faq, index) => (
-                <div key={index} className="bg-slate-50 rounded-lg p-6">
-                  <h3 className="font-bold text-slate-900 mb-2">{faq.q}</h3>
-                  <p className="text-slate-600">{faq.a}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* CTA */}
-          <section className="text-center bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Planning Your Move to Las Vegas?</h2>
-            <p className="text-xl text-slate-300 mb-8">
-              Let Dr. Jan Duffy and make your relocation stress-free.
-              Whether you're moving next month or exploring options, a free consultation can help 
-              you understand the Las Vegas market and plan your transition.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="tel:+17028421192"
-                className="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-md font-bold text-lg transition-colors"
-              >
-                <Phone className="h-5 w-5 mr-2" />
-                Call (702) 842-1192
-              </a>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center bg-slate-700 hover:bg-slate-600 text-white px-8 py-4 rounded-md font-bold text-lg transition-colors"
-              >
-                Schedule Consultation
-              </Link>
-            </div>
-          </section>
-        </div>
-
-        {/* Last Updated */}
-        <div className="text-center text-sm text-slate-500 mt-8">Last Updated: January 2026</div>
+        <NapStrip />
       </main>
-      <CalendlyTrio primary="buyerConsultation" />
-      <NapStrip />
       <Footer />
     </>
   );
