@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import { headers } from "next/headers";
 import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import Script from "next/script";
 import { agentInfo, officeInfo, siteConfig } from "@/lib/site-config";
 import { canonicalForPath } from "@/lib/page-metadata";
@@ -144,6 +145,7 @@ export default function RootLayout({
       <body className="font-sans antialiased bg-stone-50 text-slate-900">
         {children}
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
