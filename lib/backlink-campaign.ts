@@ -45,10 +45,7 @@ export const LINK_PRIORITY_PAGES: Array<{
   {
     path: SEO_HUBS.listings,
     pillar: "IDX / MLS",
-    suggestedAnchors: [
-      "Las Vegas MLS home search",
-      "Dr. Jan Duffy listings",
-    ],
+    suggestedAnchors: ["Las Vegas MLS home search", "Dr. Jan Duffy listings"],
     utmCampaign: "mls_listings",
   },
   {
@@ -116,22 +113,26 @@ export const CHANNEL_PLAYBOOK: Record<
 > = {
   gbp_post: {
     cadence: "Weekly",
-    action: "One post → one priority URL with localized anchor (rotate pillars).",
+    action:
+      "One post → one priority URL with localized anchor (rotate pillars).",
     defaultMedium: "gbp",
   },
   gbp_description: {
     cadence: "Once / audit quarterly",
-    action: "Website field = www; description links to /buyers and /luxury-homes (plain URLs).",
+    action:
+      "Website field = www; description links to /buyers and /luxury-homes (plain URLs).",
     defaultMedium: "gbp",
   },
   bhhs_agent_bio: {
     cadence: "Once + after merges",
-    action: "Office/agent bio → https://www.askberkshirehomes.com/contact?utm_source=bhhs",
+    action:
+      "Office/agent bio → https://www.askberkshirehomes.com/contact?utm_source=bhhs",
     defaultMedium: "referral",
   },
   realscout_profile: {
     cadence: "Once",
-    action: "Client portal / shared search footer → /listings with agent attribution.",
+    action:
+      "Client portal / shared search footer → /listings with agent attribution.",
     defaultMedium: "idx",
   },
   youtube_description: {
@@ -141,27 +142,32 @@ export const CHANNEL_PLAYBOOK: Record<
   },
   guest_post: {
     cadence: "2× / month target",
-    action: "One contextual link per article; relo + luxury angles for CA/AZ pubs.",
+    action:
+      "One contextual link per article; relo + luxury angles for CA/AZ pubs.",
     defaultMedium: "content",
   },
   podcast_show_notes: {
     cadence: "Per episode",
-    action: "Single deep link to matching pillar (relo → /buyers/california-relocator).",
+    action:
+      "Single deep link to matching pillar (relo → /buyers/california-relocator).",
     defaultMedium: "podcast",
   },
   local_association: {
     cadence: "Quarterly",
-    action: "NVAR / local board directory — NAP + one link to /about or /why-berkshire-hathaway.",
+    action:
+      "NVAR / local board directory — NAP + one link to /about or /why-berkshire-hathaway.",
     defaultMedium: "directory",
   },
   relo_partner: {
     cadence: "Ongoing",
-    action: "Mortgage, CPA, estate attorney reciprocal links → /relocation only.",
+    action:
+      "Mortgage, CPA, estate attorney reciprocal links → /relocation only.",
     defaultMedium: "partner",
   },
   citation_nap: {
     cadence: "Monthly audit",
-    action: "Yelp, Realtor.com, Zillow PA — identical NAP; one link to homepage or /contact.",
+    action:
+      "Yelp, Realtor.com, Zillow PA — identical NAP; one link to homepage or /contact.",
     defaultMedium: "citation",
   },
 };
