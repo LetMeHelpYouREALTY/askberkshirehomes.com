@@ -61,7 +61,10 @@ const CONTEXTUAL_MAP: Array<{ prefix: string; links: InternalLink[] }> = [
     prefix: "/buyers/california-relocator",
     links: [
       { href: "/relocation", label: "Relocation overview: NV vs CA taxes" },
-      { href: "/neighborhoods/summerlin", label: "Summerlin homes for California buyers" },
+      {
+        href: "/neighborhoods/summerlin",
+        label: "Summerlin homes for California buyers",
+      },
       { href: "/luxury-homes", label: "Luxury inventory after your CA sale" },
     ],
   },
@@ -69,16 +72,31 @@ const CONTEXTUAL_MAP: Array<{ prefix: string; links: InternalLink[] }> = [
     prefix: "/buyers",
     links: [
       { href: "/listings", label: "Live MLS listings with Dr. Jan Duffy" },
-      { href: "/buyers/first-time-buyers", label: "First-time buyer questions" },
-      { href: "/new-construction", label: "New construction buyer representation" },
+      {
+        href: "/buyers/first-time-buyers",
+        label: "First-time buyer questions",
+      },
+      {
+        href: "/new-construction",
+        label: "New construction buyer representation",
+      },
     ],
   },
   {
     prefix: "/luxury-homes",
     links: [
-      { href: "/neighborhoods/the-ridges", label: "The Ridges luxury homes guide" },
-      { href: "/neighborhoods/southern-highlands", label: "Southern Highlands estates" },
-      { href: "/buyers/luxury-homes-las-vegas", label: "Luxury buyer consultation path" },
+      {
+        href: "/neighborhoods/the-ridges",
+        label: "The Ridges luxury homes guide",
+      },
+      {
+        href: "/neighborhoods/southern-highlands",
+        label: "Southern Highlands estates",
+      },
+      {
+        href: "/buyers/luxury-homes-las-vegas",
+        label: "Luxury buyer consultation path",
+      },
     ],
   },
   {
@@ -100,15 +118,27 @@ const CONTEXTUAL_MAP: Array<{ prefix: string; links: InternalLink[] }> = [
   {
     prefix: "/neighborhoods",
     links: [
-      { href: "/neighborhoods/summerlin", label: "Summerlin real estate questions" },
-      { href: "/neighborhoods/henderson", label: "Henderson home search guide" },
-      { href: "/neighborhoods/the-ridges", label: "The Ridges luxury community" },
+      {
+        href: "/neighborhoods/summerlin",
+        label: "Summerlin real estate questions",
+      },
+      {
+        href: "/neighborhoods/henderson",
+        label: "Henderson home search guide",
+      },
+      {
+        href: "/neighborhoods/the-ridges",
+        label: "The Ridges luxury community",
+      },
     ],
   },
   {
     prefix: "/55-plus-communities/",
     links: [
-      { href: "/55-plus-communities", label: "Compare 55+ communities Las Vegas" },
+      {
+        href: "/55-plus-communities",
+        label: "Compare 55+ communities Las Vegas",
+      },
       { href: "/sellers/downsizing", label: "Sell before you downsize" },
       { href: "/buyers", label: "55+ buyer consultation" },
     ],
@@ -116,14 +146,23 @@ const CONTEXTUAL_MAP: Array<{ prefix: string; links: InternalLink[] }> = [
   {
     prefix: "/55-plus-communities",
     links: [
-      { href: "/55-plus-communities/sun-city-summerlin", label: "Sun City Summerlin homes" },
-      { href: "/55-plus-communities/sun-city-anthem", label: "Sun City Anthem Henderson" },
+      {
+        href: "/55-plus-communities/sun-city-summerlin",
+        label: "Sun City Summerlin homes",
+      },
+      {
+        href: "/55-plus-communities/sun-city-anthem",
+        label: "Sun City Anthem Henderson",
+      },
     ],
   },
   {
     prefix: "/relocation",
     links: [
-      { href: "/buyers/california-relocator", label: "California to Las Vegas buyer path" },
+      {
+        href: "/buyers/california-relocator",
+        label: "California to Las Vegas buyer path",
+      },
       { href: "/market-insights", label: "Las Vegas market insights" },
       { href: "/contact", label: "Schedule relocation consultation" },
     ],
@@ -140,7 +179,10 @@ const CONTEXTUAL_MAP: Array<{ prefix: string; links: InternalLink[] }> = [
     prefix: "/",
     links: [
       { href: "/about", label: "About Dr. Jan Duffy, REALTOR®" },
-      { href: "/contact", label: "Contact Berkshire Hathaway HomeServices office" },
+      {
+        href: "/contact",
+        label: "Contact Berkshire Hathaway HomeServices office",
+      },
       { href: "/listings", label: "Search Las Vegas MLS homes" },
     ],
   },
@@ -149,11 +191,21 @@ const CONTEXTUAL_MAP: Array<{ prefix: string; links: InternalLink[] }> = [
 /**
  * Returns deduplicated contextual + global backlinks for a pathname (excludes self).
  */
-export function getContextualBacklinks(pathname: string, max = 8): InternalLink[] {
-  const normalized = pathname === "" ? "/" : pathname.startsWith("/") ? pathname : `/${pathname}`;
-  const sorted = [...CONTEXTUAL_MAP].sort((a, b) => b.prefix.length - a.prefix.length);
+export function getContextualBacklinks(
+  pathname: string,
+  max = 8,
+): InternalLink[] {
+  const normalized =
+    pathname === ""
+      ? "/"
+      : pathname.startsWith("/")
+        ? pathname
+        : `/${pathname}`;
+  const sorted = [...CONTEXTUAL_MAP].sort(
+    (a, b) => b.prefix.length - a.prefix.length,
+  );
   const match = sorted.find((row) =>
-    row.prefix === "/" ? normalized === "/" : normalized.startsWith(row.prefix)
+    row.prefix === "/" ? normalized === "/" : normalized.startsWith(row.prefix),
   );
 
   const combined = [...(match?.links ?? []), ...GLOBAL_BACKLINKS];

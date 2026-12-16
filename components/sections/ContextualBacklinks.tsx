@@ -43,7 +43,9 @@ export default async function ContextualBacklinks({
                 {link.label}
               </Link>
               {link.reason ? (
-                <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">{link.reason}</p>
+                <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
+                  {link.reason}
+                </p>
               ) : null}
             </li>
           ))}
