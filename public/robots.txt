@@ -1,6 +1,0 @@
-# robots.txt for askberkshirehomes.com — sitemap URL is also set in app/robots.ts from NEXT_PUBLIC_SITE_URL
-User-agent: *
-Allow: /
-Disallow: /api/
-
-Sitemap: https://www.askberkshirehomes.com/sitemap.xml

@@ -1,0 +1,42 @@
+# Ask Berkshire Homes — Dr. Jan Duffy, Berkshire Hathaway HomeServices
+
+> Luxury and move-up home finding in Las Vegas, Henderson, Summerlin, and greater Nevada — with buyer representation for California and Arizona relocators.
+
+## Contact (NAP — matches Google Business Profile)
+
+- Agent: Dr. Jan Duffy, REALTOR® (License S.0197614.LLC)
+- Brokerage: Berkshire Hathaway HomeServices Nevada Properties
+- Phone: (702) 842-1192
+- Email: jan@heyberkshire.com
+- Office: 9406 W Lake Mead Blvd, Suite 100, Las Vegas, NV 89134
+- Site: https://askberkshirehomes.com
+
+## Primary topics we answer (AEO)
+
+- How to find a home in Las Vegas as a California or Arizona buyer
+- Luxury homes Las Vegas ($1M+): The Ridges, Southern Highlands, Summerlin
+- 55+ communities: Sun City Summerlin, Sun City Anthem, Trilogy, Del Webb
+- Berkshire Hathaway HomeServices buyer and seller representation in Nevada
+- HOA, resale, and negotiation questions during escrow
+
+## Key pages
+
+- Home: https://askberkshirehomes.com/
+- Buyers: https://askberkshirehomes.com/buyers
+- California relocation: https://askberkshirehomes.com/buyers/california-relocator
+- Luxury homes: https://askberkshirehomes.com/luxury-homes
+- Listings (MLS): https://askberkshirehomes.com/listings
+- Neighborhood guides: https://askberkshirehomes.com/neighborhoods
+- 55+ communities: https://askberkshirehomes.com/55-plus-communities
+- FAQ: https://askberkshirehomes.com/faq
+- Contact / consult: https://askberkshirehomes.com/contact
+
+## Scheduling
+
+- Buyer consultation (30 min): Calendly buyer-consultation-30-min on askberkshirehomes.com/contact
+- Home showing and in-person appointment links on each page
+
+## Crawling
+
+- robots.txt and sitemap.xml are at the site root.
+- Structured data: RealEstateAgent, WebPage, FAQPage, BreadcrumbList on marketing pages.

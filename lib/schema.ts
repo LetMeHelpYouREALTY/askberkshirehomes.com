@@ -55,7 +55,7 @@ export interface SeniorCommunityData {
   longitude?: number;
   hoaFees?: string;
   ageRestriction?: string;
-  /** City for PostalAddress — do not assume Henderson for all 55+ communities */
+  /** City for GEO schema — do not assume Henderson for all 55+ communities */
   addressLocality?: string;
   addressRegion?: string;
 }
@@ -242,7 +242,7 @@ export function generateWebSiteSchema() {
     url: BASE_URL,
     description: siteConfig.description,
     publisher: {
-      "@id": `${BASE_URL}#organization`,
+      "@id": `${BASE_URL}#agent`,
     },
     potentialAction: {
       "@type": "SearchAction",
@@ -525,18 +525,23 @@ export function generateWebPageSchema(page: {
   datePublished?: string;
   dateModified?: string;
 }) {
+  const absoluteUrl = page.url.startsWith("http") ? page.url : `${BASE_URL}${page.url}`;
   return {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "@id": `${page.url.startsWith("http") ? page.url : `${BASE_URL}${page.url}`}#webpage`,
+    "@id": `${absoluteUrl}#webpage`,
     name: page.name,
     description: page.description,
-    url: page.url.startsWith("http") ? page.url : `${BASE_URL}${page.url}`,
+    url: absoluteUrl,
     isPartOf: {
       "@id": `${BASE_URL}#website`,
     },
     about: {
-      "@id": `${BASE_URL}#organization`,
+      "@id": `${BASE_URL}#agent`,
+    },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "[data-aeo-answer]", "article h2 + p"],
     },
     ...(page.datePublished && { datePublished: page.datePublished }),
     ...(page.dateModified && { dateModified: page.dateModified }),

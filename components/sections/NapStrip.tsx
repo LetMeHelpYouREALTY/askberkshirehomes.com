@@ -1,8 +1,11 @@
 import { agentInfo, officeInfo } from "@/lib/site-config";
+import ContextualBacklinks from "./ContextualBacklinks";
 
-/** Visible NAP matching GBP — required on every page */
+/** Visible NAP matching GBP + contextual internal links — required on every page */
 export default function NapStrip() {
   return (
+    <>
+    <ContextualBacklinks />
     <section className="border-t border-stone-200 bg-stone-50 py-10" aria-label="Business contact information">
       <div className="container mx-auto max-w-4xl px-4 text-center text-sm text-slate-600">
         <p className="font-semibold text-slate-900">
@@ -21,5 +24,6 @@ export default function NapStrip() {
         <p className="mt-2 text-xs text-slate-500">License {agentInfo.license}</p>
       </div>
     </section>
+    </>
   );
 }

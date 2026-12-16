@@ -8,6 +8,7 @@ import { agentInfo, officeInfo, siteConfig } from "@/lib/site-config";
 import { canonicalForPath } from "@/lib/page-metadata";
 import { getSiteUrl } from "@/lib/site-url";
 import { REALSCOUT_SCRIPT_SRC } from "@/lib/realscout";
+import { generateWebSiteSchema } from "@/lib/schema";
 
 const display = Cormorant_Garamond({
   subsets: ["latin"],
@@ -65,6 +66,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   const siteUrl = getSiteUrl();
+  const webSiteSchema = generateWebSiteSchema();
   const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
@@ -96,7 +98,7 @@ export default function RootLayout({
     ],
     memberOf: {
       "@type": "Organization",
-      "@id": `${siteUrl}/#org`,
+      "@id": `${siteUrl}/#organization`,
       name: agentInfo.brokerage,
     },
     knowsAbout: [
@@ -114,7 +116,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(localBusinessSchema),
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [webSiteSchema, localBusinessSchema],
+            }),
           }}
         />
         <Script id="widget-tracker" strategy="afterInteractive">{`

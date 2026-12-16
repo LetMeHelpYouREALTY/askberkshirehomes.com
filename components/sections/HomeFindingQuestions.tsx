@@ -25,7 +25,9 @@ export default function HomeFindingQuestions({
           {items.map((item) => (
             <article key={item.question} className="border-t border-stone-200 pt-8">
               <h3 className="text-xl font-semibold text-slate-900 mb-3">{item.question}</h3>
-              <p className="text-slate-700 leading-relaxed">{item.answer}</p>
+              <p className="text-slate-700 leading-relaxed" data-aeo-answer>
+                {item.answer}
+              </p>
             </article>
           ))}
         </div>
