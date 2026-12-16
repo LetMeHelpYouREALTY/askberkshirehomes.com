@@ -135,3 +135,6 @@ credentials.json
 # *.mp4
 # *.mov
 # *.avi
+
+# Agent worktrees
+.worktrees/

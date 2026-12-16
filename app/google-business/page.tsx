@@ -18,10 +18,10 @@ import {
   Heart,
 } from "lucide-react";
 import type { Metadata } from "next";
-import {
 import RealScoutOfficeWidget from "@/components/realscout/RealScoutOfficeWidget";
 import CalendlyTrio from "@/components/calendly/CalendlyTrio";
 import NapStrip from "@/components/sections/NapStrip";
+import {
   businessInfo,
   gbpDescription,
   gbpFAQs,
