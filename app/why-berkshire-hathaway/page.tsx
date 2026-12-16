@@ -42,7 +42,8 @@ const pageSchema = {
 
 const bhhsFaqs = [
   {
-    question: "Why choose a Berkshire Hathaway HomeServices agent to find a home?",
+    question:
+      "Why choose a Berkshire Hathaway HomeServices agent to find a home?",
     answer:
       "You get local MLS execution plus a national referral network. With Dr. Jan Duffy, that means Las Vegas negotiation experience and coordination when your search or sale still touches California or Arizona.",
   },
@@ -57,7 +58,8 @@ const bhhsFaqs = [
       "Clear disclosure habits, documented communication, and compliance support when contracts get complex. That structure protects buyers and sellers when timelines, inspections, or appraisal gaps appear.",
   },
   {
-    question: "Can Berkshire Hathaway HomeServices help if I am selling in California and buying in Nevada?",
+    question:
+      "Can Berkshire Hathaway HomeServices help if I am selling in California and buying in Nevada?",
     answer:
       "Yes. Dr. Jan Duffy executes the Nevada purchase while BHHS referrals can support your California listing side so both ends of the move stay coordinated.",
   },
@@ -92,7 +94,10 @@ export default function WhyBerkshireHathawayPage() {
           h1="Why does Berkshire Hathaway HomeServices matter when you are finding a home?"
           subhead="Brand reach and ethics infrastructure behind Dr. Jan Duffy — so Las Vegas, Nevada, California, and Arizona buyers get local execution plus network support."
           imageKey="story"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
           secondaryCta={{ label: "About Dr. Jan", href: "/about" }}
         />
 
@@ -110,15 +115,20 @@ export default function WhyBerkshireHathawayPage() {
                 What does brokerage support actually change for a buyer?
               </h2>
               <p className="text-slate-600 mb-8 leading-relaxed">
-                A sign in the yard is not a strategy. Berkshire Hathaway HomeServices gives Dr. Jan
-                Duffy marketing reach, referral paths, and compliance depth — while you still get
-                one agent answering your questions about price, timing, and fit.
+                A sign in the yard is not a strategy. Berkshire Hathaway
+                HomeServices gives Dr. Jan Duffy marketing reach, referral
+                paths, and compliance depth — while you still get one agent
+                answering your questions about price, timing, and fit.
               </p>
               <ul className="space-y-6">
                 {supportPillars.map((pillar) => (
                   <li key={pillar.title}>
-                    <h3 className="text-lg font-semibold text-slate-900 mb-1">{pillar.title}</h3>
-                    <p className="text-slate-600 text-sm leading-relaxed">{pillar.body}</p>
+                    <h3 className="text-lg font-semibold text-slate-900 mb-1">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-slate-600 text-sm leading-relaxed">
+                      {pillar.body}
+                    </p>
                   </li>
                 ))}
               </ul>
@@ -141,30 +151,37 @@ export default function WhyBerkshireHathawayPage() {
               How does BHHS uniqueness show up across markets?
             </h2>
             <p className="text-slate-600 mb-10 max-w-2xl">
-              Dr. Jan Duffy executes in Las Vegas and Southern Nevada. The Berkshire Hathaway
-              HomeServices network extends the conversation when California or Arizona logistics
-              are still in play.
+              Dr. Jan Duffy executes in Las Vegas and Southern Nevada. The
+              Berkshire Hathaway HomeServices network extends the conversation
+              when California or Arizona logistics are still in play.
             </p>
             <div className="grid md:grid-cols-3 gap-6">
               <article className="bg-white border border-stone-200 p-6">
-                <h3 className="font-display text-xl text-slate-900 mb-2">Las Vegas / Nevada</h3>
+                <h3 className="font-display text-xl text-slate-900 mb-2">
+                  Las Vegas / Nevada
+                </h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  Local comps, HOA document review, and showing calendars managed by Dr. Jan Duffy
-                  at {officeInfo.address.city}.
+                  Local comps, HOA document review, and showing calendars
+                  managed by Dr. Jan Duffy at {officeInfo.address.city}.
                 </p>
               </article>
               <article className="bg-white border border-stone-200 p-6">
-                <h3 className="font-display text-xl text-slate-900 mb-2">California relocators</h3>
+                <h3 className="font-display text-xl text-slate-900 mb-2">
+                  California relocators
+                </h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  Tax and timeline questions answered early, with BHHS referrals available if you
-                  still need listing support in California.
+                  Tax and timeline questions answered early, with BHHS referrals
+                  available if you still need listing support in California.
                 </p>
               </article>
               <article className="bg-white border border-stone-200 p-6">
-                <h3 className="font-display text-xl text-slate-900 mb-2">Arizona cross-border</h3>
+                <h3 className="font-display text-xl text-slate-900 mb-2">
+                  Arizona cross-border
+                </h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  Compare markets without losing a single point of contact — Dr. Jan coordinates
-                  Nevada purchases and BHHS peer introductions as needed.
+                  Compare markets without losing a single point of contact — Dr.
+                  Jan coordinates Nevada purchases and BHHS peer introductions
+                  as needed.
                 </p>
               </article>
             </div>
@@ -185,7 +202,8 @@ export default function WhyBerkshireHathawayPage() {
               Brand behind you. Dr. Jan Duffy in the room.
             </h2>
             <p className="text-stone-200 mb-8 leading-relaxed">
-              Questions about how Berkshire Hathaway HomeServices supports your search? Call{" "}
+              Questions about how Berkshire Hathaway HomeServices supports your
+              search? Call{" "}
               <a
                 href={agentInfo.phoneTel}
                 className="text-amber-100 underline-offset-2 hover:underline"

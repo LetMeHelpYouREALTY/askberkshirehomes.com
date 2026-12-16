@@ -40,7 +40,10 @@ const faqCategories = [
   {
     title: "Hiring Dr. Jan Duffy & Berkshire Hathaway HomeServices",
     faqs: [
-      ...coreHomeFindingFaqs.map((item) => ({ q: item.question, a: item.answer })),
+      ...coreHomeFindingFaqs.map((item) => ({
+        q: item.question,
+        a: item.answer,
+      })),
       {
         q: "Does using a Berkshire Hathaway HomeServices agent cost more?",
         a: "Commission rates are negotiable and comparable across brokerages. The value is marketing reach, referral coordination, and an agent — Dr. Jan Duffy — who stays on your strategy, not a handoff after the first call.",
@@ -121,7 +124,7 @@ const allFaqs = faqCategories.flatMap((category) =>
   category.faqs.map((faq) => ({
     question: faq.q,
     answer: faq.a,
-  }))
+  })),
 );
 
 const pageSchemas = combineSchemas(
@@ -133,7 +136,7 @@ const pageSchemas = combineSchemas(
     url: "/faq",
     dateModified: "2026-03-16",
   }),
-  generateFAQSchema(allFaqs)
+  generateFAQSchema(allFaqs),
 );
 
 export default function FAQPage() {
@@ -147,7 +150,10 @@ export default function FAQPage() {
           h1="What do buyers ask before they hire a home-finding agent?"
           subhead="Direct FAQ answers for Las Vegas, Nevada, California, and Arizona home searches with Dr. Jan Duffy — no fluff, Fair Housing compliant."
           imageKey="modernInterior"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
           secondaryCta={{ label: "Contact", href: "/contact" }}
         />
 
@@ -165,9 +171,10 @@ export default function FAQPage() {
                 Why these FAQs are written as questions first
               </h2>
               <p className="text-slate-600 leading-relaxed">
-                Home finding is a Q&A sport: price, timing, HOA rules, relocation logistics, and
-                which Berkshire Hathaway HomeServices agent will walk the deal. Use the categories
-                below, then book time with Dr. Jan Duffy at {agentInfo.phone}.
+                Home finding is a Q&A sport: price, timing, HOA rules,
+                relocation logistics, and which Berkshire Hathaway HomeServices
+                agent will walk the deal. Use the categories below, then book
+                time with Dr. Jan Duffy at {agentInfo.phone}.
               </p>
             </div>
             <div className="relative aspect-[16/11] overflow-hidden bg-stone-200">
@@ -191,8 +198,13 @@ export default function FAQPage() {
                 </h2>
                 <div className="space-y-8">
                   {category.faqs.map((faq) => (
-                    <article key={faq.q} className="border-t border-stone-200 pt-6 first:border-t-0 first:pt-0">
-                      <h3 className="text-xl font-semibold text-slate-900 mb-3">{faq.q}</h3>
+                    <article
+                      key={faq.q}
+                      className="border-t border-stone-200 pt-6 first:border-t-0 first:pt-0"
+                    >
+                      <h3 className="text-xl font-semibold text-slate-900 mb-3">
+                        {faq.q}
+                      </h3>
                       <p className="text-slate-700 leading-relaxed">{faq.a}</p>
                     </article>
                   ))}
@@ -212,7 +224,9 @@ export default function FAQPage() {
           />
           <div className="absolute inset-0 bg-slate-950/75" aria-hidden />
           <div className="relative z-10 container mx-auto max-w-4xl px-4 text-center">
-            <h2 className="font-display text-3xl md:text-5xl mb-4">Still have a question?</h2>
+            <h2 className="font-display text-3xl md:text-5xl mb-4">
+              Still have a question?
+            </h2>
             <p className="text-stone-200 mb-8">
               Call{" "}
               <a

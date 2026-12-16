@@ -92,8 +92,14 @@ export default function SellersPage() {
           h1="What should you ask before you list your Las Vegas home?"
           subhead="Pricing, prep, and Berkshire Hathaway HomeServices marketing with Dr. Jan Duffy — so your listing answers buyer questions before they walk through the door."
           imageKey="classicHome"
-          primaryCta={{ label: "Book Listing Consultation", calendly: "appointment" }}
-          secondaryCta={{ label: "Free home valuation", href: "/home-valuation" }}
+          primaryCta={{
+            label: "Book Listing Consultation",
+            calendly: "appointment",
+          }}
+          secondaryCta={{
+            label: "Free home valuation",
+            href: "/home-valuation",
+          }}
         />
 
         <RealScoutOfficeWidget
@@ -110,10 +116,11 @@ export default function SellersPage() {
                 Why sellers hire Dr. Jan Duffy
               </h2>
               <p className="text-slate-600 mb-6 leading-relaxed">
-                Licensed since {agentStats.servingSince} with {agentStats.yearsInLasVegas} years in
-                Las Vegas and {agentStats.volumeClosed} career sales volume. You get one agent who
-                prices from comps, markets through Berkshire Hathaway HomeServices, and stays
-                through inspection negotiations.
+                Licensed since {agentStats.servingSince} with{" "}
+                {agentStats.yearsInLasVegas} years in Las Vegas and{" "}
+                {agentStats.volumeClosed} career sales volume. You get one agent
+                who prices from comps, markets through Berkshire Hathaway
+                HomeServices, and stays through inspection negotiations.
               </p>
               <ul className="space-y-5">
                 <li>
@@ -121,7 +128,8 @@ export default function SellersPage() {
                     Comp-based pricing, not guesswork
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed">
-                    Launch sharp enough to create traffic without leaving money on the table.
+                    Launch sharp enough to create traffic without leaving money
+                    on the table.
                   </p>
                 </li>
                 <li>
@@ -129,8 +137,9 @@ export default function SellersPage() {
                     BHHS reach for relocating buyers
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed">
-                    California and Arizona movers regularly scan Las Vegas inventory — brand and
-                    referral paths help them find your address.
+                    California and Arizona movers regularly scan Las Vegas
+                    inventory — brand and referral paths help them find your
+                    address.
                   </p>
                 </li>
                 <li>
@@ -138,8 +147,8 @@ export default function SellersPage() {
                     Sell-and-buy coordination
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed">
-                    If you are moving up, downsizing, or relocating, listing and purchase timelines
-                    stay on one calendar.
+                    If you are moving up, downsizing, or relocating, listing and
+                    purchase timelines stay on one calendar.
                   </p>
                 </li>
               </ul>
@@ -162,14 +171,21 @@ export default function SellersPage() {
               What does the selling process look like?
             </h2>
             <p className="text-slate-600 mb-10 max-w-2xl">
-              Three stages. Clear questions at each step. Call {agentInfo.phone} when you are ready
-              to price.
+              Three stages. Clear questions at each step. Call {agentInfo.phone}{" "}
+              when you are ready to price.
             </p>
             <div className="grid md:grid-cols-3 gap-6">
               {processSteps.map((step) => (
-                <article key={step.title} className="bg-white border border-stone-200 p-6">
-                  <h3 className="font-display text-xl text-slate-900 mb-2">{step.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{step.body}</p>
+                <article
+                  key={step.title}
+                  className="bg-white border border-stone-200 p-6"
+                >
+                  <h3 className="font-display text-xl text-slate-900 mb-2">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {step.body}
+                  </p>
                 </article>
               ))}
             </div>
@@ -210,8 +226,8 @@ export default function SellersPage() {
               List with answers ready for the first showing
             </h2>
             <p className="text-stone-200 mb-8 leading-relaxed">
-              Book a listing consultation or valuation conversation with Dr. Jan Duffy at Berkshire
-              Hathaway HomeServices Nevada Properties.
+              Book a listing consultation or valuation conversation with Dr. Jan
+              Duffy at Berkshire Hathaway HomeServices Nevada Properties.
             </p>
             <a
               href={agentInfo.phoneTel}

@@ -75,7 +75,8 @@ const aboutFaqs = [
       "Dr. Jan Duffy is a Berkshire Hathaway HomeServices Nevada Properties REALTOR® (license S.0197614.LLC). Licensed since 2008 with 35 years in Las Vegas and $127M+ in Dr. Duffy Group career sales, she focuses on answering home-finding questions before the tour calendar fills up.",
   },
   {
-    question: "What makes working with Dr. Jan different from a generic listing portal?",
+    question:
+      "What makes working with Dr. Jan different from a generic listing portal?",
     answer:
       "Portals show inventory. Dr. Jan Duffy clarifies budget, HOA rules, commute constraints, and offer strategy — then uses RealScout office listings and private showings so you tour homes that already fit.",
   },
@@ -105,8 +106,14 @@ export default function AboutPage() {
           h1="Who guides your home search when the questions get specific?"
           subhead="Dr. Jan Duffy answers luxury home-finding questions for Las Vegas, Nevada, California, and Arizona buyers — with Berkshire Hathaway HomeServices reach and one agent who stays on your file."
           imageKey="agentPortrait"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
-          secondaryCta={{ label: "Why BHHS matters", href: "/why-berkshire-hathaway" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
+          secondaryCta={{
+            label: "Why BHHS matters",
+            href: "/why-berkshire-hathaway",
+          }}
         />
 
         <RealScoutOfficeWidget
@@ -123,16 +130,21 @@ export default function AboutPage() {
                 Why buyers ask for Dr. Jan Duffy by name
               </h2>
               <p className="text-slate-600 mb-6 leading-relaxed">
-                Finding a home is not a brochure exercise. It is commute math, HOA documents,
-                inspection risk, and whether your Berkshire Hathaway HomeServices agent will still
-                pick up the phone after the first call. Dr. Jan Duffy keeps strategy, showings, and
+                Finding a home is not a brochure exercise. It is commute math,
+                HOA documents, inspection risk, and whether your Berkshire
+                Hathaway HomeServices agent will still pick up the phone after
+                the first call. Dr. Jan Duffy keeps strategy, showings, and
                 offer review personal.
               </p>
               <ul className="space-y-5">
                 {uniquenessPoints.map((point) => (
                   <li key={point.title}>
-                    <h3 className="text-lg font-semibold text-slate-900 mb-1">{point.title}</h3>
-                    <p className="text-slate-600 text-sm leading-relaxed">{point.body}</p>
+                    <h3 className="text-lg font-semibold text-slate-900 mb-1">
+                      {point.title}
+                    </h3>
+                    <p className="text-slate-600 text-sm leading-relaxed">
+                      {point.body}
+                    </p>
                   </li>
                 ))}
               </ul>
@@ -155,14 +167,22 @@ export default function AboutPage() {
               Which markets does this practice answer questions for?
             </h2>
             <p className="text-slate-600 mb-10 max-w-2xl">
-              One agent, four geographies of intent — local Las Vegas execution plus Berkshire
-              Hathaway HomeServices coordination when your search crosses state lines.
+              One agent, four geographies of intent — local Las Vegas execution
+              plus Berkshire Hathaway HomeServices coordination when your search
+              crosses state lines.
             </p>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {serviceMarkets.map((market) => (
-                <article key={market.slug} className="bg-white border border-stone-200 p-6">
-                  <h3 className="font-display text-xl text-slate-900 mb-2">{market.name}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{market.focus}</p>
+                <article
+                  key={market.slug}
+                  className="bg-white border border-stone-200 p-6"
+                >
+                  <h3 className="font-display text-xl text-slate-900 mb-2">
+                    {market.name}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {market.focus}
+                  </p>
                 </article>
               ))}
             </div>
@@ -183,9 +203,10 @@ export default function AboutPage() {
               Credentials that show up in the deal, not just the bio
             </h2>
             <p className="text-stone-200 mb-8 leading-relaxed">
-              Licensed since {agentStats.servingSince} · {agentStats.yearsInLasVegas} years in Las
-              Vegas · {agentStats.volumeClosed} career sales volume · License {agentInfo.license}.
-              Call{" "}
+              Licensed since {agentStats.servingSince} ·{" "}
+              {agentStats.yearsInLasVegas} years in Las Vegas ·{" "}
+              {agentStats.volumeClosed} career sales volume · License{" "}
+              {agentInfo.license}. Call{" "}
               <a
                 href={agentInfo.phoneTel}
                 className="text-amber-100 underline-offset-2 hover:underline"
@@ -233,13 +254,17 @@ export default function AboutPage() {
                 Where do you meet and how do you stay in touch?
               </h2>
               <p className="text-slate-600 mb-4 leading-relaxed">
-                In-person consultations run at {officeInfo.address.full}. Phone and text reach Dr.
-                Jan at {agentInfo.phone}. Email: {agentInfo.email}.
+                In-person consultations run at {officeInfo.address.full}. Phone
+                and text reach Dr. Jan at {agentInfo.phone}. Email:{" "}
+                {agentInfo.email}.
               </p>
-              <h3 className="font-semibold text-slate-900 mb-2">Office hours</h3>
+              <h3 className="font-semibold text-slate-900 mb-2">
+                Office hours
+              </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Mon–Fri 9:00 AM–6:00 PM · Sat 10:00 AM–4:00 PM · Sun by appointment. Outside those
-                windows, book Calendly below or leave a message.
+                Mon–Fri 9:00 AM–6:00 PM · Sat 10:00 AM–4:00 PM · Sun by
+                appointment. Outside those windows, book Calendly below or leave
+                a message.
               </p>
             </div>
           </div>

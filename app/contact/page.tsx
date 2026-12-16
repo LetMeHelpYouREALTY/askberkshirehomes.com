@@ -46,7 +46,8 @@ const contactSchema = {
 
 const contactFaqs = [
   {
-    question: "What should I expect in a first consultation with Dr. Jan Duffy?",
+    question:
+      "What should I expect in a first consultation with Dr. Jan Duffy?",
     answer:
       "A no-pressure conversation about budget, neighborhoods, timeline, and whether you are relocating from California or Arizona. You leave with next steps — RealScout shortlist criteria, financing referrals, or a showing date.",
   },
@@ -80,7 +81,10 @@ export default function ContactPage() {
           h1="Ready to ask the next home-finding question?"
           subhead="Book a buyer consultation, schedule a home showing, or meet in person at Berkshire Hathaway HomeServices Nevada Properties. Call (702) 842-1192."
           imageKey="mission"
-          primaryCta={{ label: "Book In-Person Appointment", calendly: "appointment" }}
+          primaryCta={{
+            label: "Book In-Person Appointment",
+            calendly: "appointment",
+          }}
         />
 
         <RealScoutOfficeWidget
@@ -97,22 +101,29 @@ export default function ContactPage() {
                 How do you reach Dr. Jan Duffy today?
               </h2>
               <p className="text-slate-600 mb-8 leading-relaxed">
-                Choose the channel that matches urgency. Strategy questions fit a consultation;
-                a specific address fits a showing; complex relocation plans fit an in-person
-                appointment.
+                Choose the channel that matches urgency. Strategy questions fit
+                a consultation; a specific address fits a showing; complex
+                relocation plans fit an in-person appointment.
               </p>
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-lg font-semibold text-slate-900 mb-1">Phone / text</h3>
+                  <h3 className="text-lg font-semibold text-slate-900 mb-1">
+                    Phone / text
+                  </h3>
                   <p className="text-slate-600 text-sm">
-                    <a href={agentInfo.phoneTel} className="font-semibold text-slate-900 hover:underline">
+                    <a
+                      href={agentInfo.phoneTel}
+                      className="font-semibold text-slate-900 hover:underline"
+                    >
                       {agentInfo.phone}
                     </a>{" "}
                     — available seven days, 9am–6pm; after hours by appointment.
                   </p>
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold text-slate-900 mb-1">Email</h3>
+                  <h3 className="text-lg font-semibold text-slate-900 mb-1">
+                    Email
+                  </h3>
                   <p className="text-slate-600 text-sm">
                     <a
                       href={`mailto:${agentInfo.email}`}
@@ -124,17 +135,23 @@ export default function ContactPage() {
                   </p>
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold text-slate-900 mb-1">Office</h3>
+                  <h3 className="text-lg font-semibold text-slate-900 mb-1">
+                    Office
+                  </h3>
                   <address className="not-italic text-slate-600 text-sm leading-relaxed">
                     {officeInfo.address.street}
                     <br />
-                    {officeInfo.address.city}, {officeInfo.address.state} {officeInfo.address.zip}
+                    {officeInfo.address.city}, {officeInfo.address.state}{" "}
+                    {officeInfo.address.zip}
                   </address>
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold text-slate-900 mb-1">Hours</h3>
+                  <h3 className="text-lg font-semibold text-slate-900 mb-1">
+                    Hours
+                  </h3>
                   <p className="text-slate-600 text-sm leading-relaxed">
-                    Mon–Fri 9:00 AM–6:00 PM · Sat–Sun 10:00 AM–4:00 PM · evenings by appointment
+                    Mon–Fri 9:00 AM–6:00 PM · Sat–Sun 10:00 AM–4:00 PM ·
+                    evenings by appointment
                   </p>
                 </div>
               </div>
@@ -188,28 +205,36 @@ export default function ContactPage() {
               Which Calendly path should you pick?
             </h2>
             <p className="text-slate-600 mb-10 max-w-2xl">
-              All three event types below are live. Use the full inline booking grid for contact
-              page convenience — or call {agentInfo.phone} if you need same-day help.
+              All three event types below are live. Use the full inline booking
+              grid for contact page convenience — or call {agentInfo.phone} if
+              you need same-day help.
             </p>
             <div className="grid md:grid-cols-3 gap-6">
               <article className="bg-white border border-stone-200 p-6">
-                <h3 className="font-display text-xl text-slate-900 mb-2">Buyer consultation</h3>
+                <h3 className="font-display text-xl text-slate-900 mb-2">
+                  Buyer consultation
+                </h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  30 minutes to align budget, markets, and must-haves across Las Vegas, Nevada,
-                  California, or Arizona intent.
+                  30 minutes to align budget, markets, and must-haves across Las
+                  Vegas, Nevada, California, or Arizona intent.
                 </p>
               </article>
               <article className="bg-white border border-stone-200 p-6">
-                <h3 className="font-display text-xl text-slate-900 mb-2">Home showing</h3>
+                <h3 className="font-display text-xl text-slate-900 mb-2">
+                  Home showing
+                </h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  Tour a specific property with comps prepared before you walk through the door.
+                  Tour a specific property with comps prepared before you walk
+                  through the door.
                 </p>
               </article>
               <article className="bg-white border border-stone-200 p-6">
-                <h3 className="font-display text-xl text-slate-900 mb-2">In-person appointment</h3>
+                <h3 className="font-display text-xl text-slate-900 mb-2">
+                  In-person appointment
+                </h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  60-minute strategy session at the W Lake Mead Blvd office — ideal for relocation
-                  and multi-property plans.
+                  60-minute strategy session at the W Lake Mead Blvd office —
+                  ideal for relocation and multi-property plans.
                 </p>
               </article>
             </div>

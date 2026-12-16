@@ -14,7 +14,8 @@ import { PAGE_IMAGES } from "@/lib/page-images";
 
 export const metadata: Metadata = pageMetadata({
   path: "/services",
-  title: "Home Finding Services | Dr. Jan Duffy · Berkshire Hathaway HomeServices",
+  title:
+    "Home Finding Services | Dr. Jan Duffy · Berkshire Hathaway HomeServices",
   description:
     "Luxury home-finding services with Dr. Jan Duffy — buying, selling, valuation, relocation, and 55+ communities across Las Vegas, Nevada, California, and Arizona. Call (702) 842-1192.",
   keywords: [
@@ -79,7 +80,8 @@ const servicesFaqs = [
       "Start with a buyer consultation and the RealScout office listings on this site. Dr. Jan Duffy will tell you quickly whether your budget and must-haves point to buying now, waiting, or refining criteria.",
   },
   {
-    question: "Can Dr. Jan Duffy both list my current home and find the next one?",
+    question:
+      "Can Dr. Jan Duffy both list my current home and find the next one?",
     answer:
       "Yes. Many clients sell and buy in the same window. Listing strategy and buyer search stay with one Berkshire Hathaway HomeServices agent so timelines stay aligned.",
   },
@@ -109,7 +111,10 @@ export default function ServicesPage() {
           h1="Which home-finding service matches the question you have today?"
           subhead="Buying, selling, valuation, luxury search, and CA/AZ relocation — one Berkshire Hathaway HomeServices agent who answers before the tour calendar fills up."
           imageKey="services"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
           secondaryCta={{ label: "Contact", href: "/contact" }}
         />
 
@@ -126,18 +131,26 @@ export default function ServicesPage() {
               What can Dr. Jan Duffy help you do?
             </h2>
             <p className="text-slate-600 mb-10 max-w-2xl">
-              Each track is question-led. Pick the path that matches your next decision — not a
-              generic package of “full service.”
+              Each track is question-led. Pick the path that matches your next
+              decision — not a generic package of “full service.”
             </p>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {serviceTracks.map((service) => (
-                <article key={service.href} className="border border-stone-200 p-6 bg-stone-50">
+                <article
+                  key={service.href}
+                  className="border border-stone-200 p-6 bg-stone-50"
+                >
                   <h3 className="font-display text-xl text-slate-900 mb-2">
-                    <Link href={service.href} className="no-underline hover:underline">
+                    <Link
+                      href={service.href}
+                      className="no-underline hover:underline"
+                    >
                       {service.title}
                     </Link>
                   </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed mb-4">{service.body}</p>
+                  <p className="text-sm text-slate-600 leading-relaxed mb-4">
+                    {service.body}
+                  </p>
                   <Link
                     href={service.href}
                     className="text-sm font-semibold text-slate-900 no-underline hover:underline"
@@ -166,14 +179,18 @@ export default function ServicesPage() {
                 Where do these services apply geographically?
               </h2>
               <p className="text-slate-600 mb-6 leading-relaxed">
-                Markets of intent stay clear so you know what is local execution versus network
-                coordination.
+                Markets of intent stay clear so you know what is local execution
+                versus network coordination.
               </p>
               <ul className="space-y-4">
                 {serviceMarkets.map((market) => (
                   <li key={market.slug}>
-                    <h3 className="font-semibold text-slate-900">{market.name}</h3>
-                    <p className="text-sm text-slate-600 mt-1">{market.focus}</p>
+                    <h3 className="font-semibold text-slate-900">
+                      {market.name}
+                    </h3>
+                    <p className="text-sm text-slate-600 mt-1">
+                      {market.focus}
+                    </p>
                   </li>
                 ))}
               </ul>
@@ -195,8 +212,8 @@ export default function ServicesPage() {
               One agent. Clear next step. Call {agentInfo.phone}.
             </h2>
             <p className="text-stone-200 mb-8 leading-relaxed">
-              Not sure which service fits? Book a consultation and Dr. Jan Duffy will tell you in
-              the first ten minutes.
+              Not sure which service fits? Book a consultation and Dr. Jan Duffy
+              will tell you in the first ten minutes.
             </p>
             <Link
               href="/contact"

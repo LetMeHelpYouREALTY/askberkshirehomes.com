@@ -31,7 +31,8 @@ export const metadata: Metadata = pageMetadata({
 
 const valuationFaqs = [
   {
-    question: "How accurate are online home value estimates like Zillow’s Zestimate?",
+    question:
+      "How accurate are online home value estimates like Zillow’s Zestimate?",
     answer:
       "Automated estimates can miss upgrades, condition, views, and lot characteristics — often by 5–15% or more in varied Las Vegas product. A professional CMA from Dr. Jan Duffy uses current MLS comps.",
   },
@@ -73,8 +74,14 @@ export default function HomeValuationPage() {
           h1="What is your Las Vegas home actually worth right now?"
           subhead="Free comps-based valuation from Dr. Jan Duffy — then a listing consultation if you are ready to price, prep, and launch with Berkshire Hathaway HomeServices."
           imageKey="classicHome"
-          primaryCta={{ label: "Book Listing Consultation", calendly: "appointment" }}
-          secondaryCta={{ label: "Call (702) 842-1192", href: agentInfo.phoneTel }}
+          primaryCta={{
+            label: "Book Listing Consultation",
+            calendly: "appointment",
+          }}
+          secondaryCta={{
+            label: "Call (702) 842-1192",
+            href: agentInfo.phoneTel,
+          }}
         />
 
         <RealScoutOfficeWidget
@@ -91,12 +98,15 @@ export default function HomeValuationPage() {
                 Why ask Dr. Jan Duffy instead of a portal estimate?
               </h2>
               <p className="text-slate-600 mb-6 leading-relaxed">
-                Portals average algorithms. Dr. Jan Duffy reads the street: recent closed sales,
-                active competition, and the upgrades buyers pay for in your micro-market. Licensed
-                since {agentStats.servingSince} · {agentStats.yearsInLasVegas} years in Las Vegas ·{" "}
-                {agentStats.volumeClosed} career volume.
+                Portals average algorithms. Dr. Jan Duffy reads the street:
+                recent closed sales, active competition, and the upgrades buyers
+                pay for in your micro-market. Licensed since{" "}
+                {agentStats.servingSince} · {agentStats.yearsInLasVegas} years
+                in Las Vegas · {agentStats.volumeClosed} career volume.
               </p>
-              <h3 className="text-lg font-semibold text-slate-900 mb-2">What you receive</h3>
+              <h3 className="text-lg font-semibold text-slate-900 mb-2">
+                What you receive
+              </h3>
               <ul className="space-y-2 text-sm text-slate-600 mb-8">
                 <li>Recommended list-price range with supporting comps</li>
                 <li>Notes on prep that change offers in your band</li>
@@ -133,15 +143,17 @@ export default function HomeValuationPage() {
               How do you request a valuation?
             </h2>
             <p className="text-slate-600 mb-10 max-w-2xl">
-              Three paths — pick what matches your urgency. Call {agentInfo.phone} if you need a
-              same-day conversation.
+              Three paths — pick what matches your urgency. Call{" "}
+              {agentInfo.phone} if you need a same-day conversation.
             </p>
             <div className="grid md:grid-cols-3 gap-6">
               <article className="bg-white border border-stone-200 p-6">
-                <h3 className="font-display text-xl text-slate-900 mb-2">1. Call or text</h3>
+                <h3 className="font-display text-xl text-slate-900 mb-2">
+                  1. Call or text
+                </h3>
                 <p className="text-sm text-slate-600 leading-relaxed mb-4">
-                  Share your address and a few upgrade notes. Dr. Jan will confirm what she needs
-                  for the CMA.
+                  Share your address and a few upgrade notes. Dr. Jan will
+                  confirm what she needs for the CMA.
                 </p>
                 <a
                   href={agentInfo.phoneTel}
@@ -151,9 +163,12 @@ export default function HomeValuationPage() {
                 </a>
               </article>
               <article className="bg-white border border-stone-200 p-6">
-                <h3 className="font-display text-xl text-slate-900 mb-2">2. Listing consultation</h3>
+                <h3 className="font-display text-xl text-slate-900 mb-2">
+                  2. Listing consultation
+                </h3>
                 <p className="text-sm text-slate-600 leading-relaxed mb-4">
-                  Sit down for a 60-minute appointment to walk price, prep, and launch timing.
+                  Sit down for a 60-minute appointment to walk price, prep, and
+                  launch timing.
                 </p>
                 <CalendlyButton
                   url={CALENDLY_EVENTS.appointment.url}
@@ -162,10 +177,12 @@ export default function HomeValuationPage() {
                 />
               </article>
               <article className="bg-white border border-stone-200 p-6">
-                <h3 className="font-display text-xl text-slate-900 mb-2">3. Sell-and-buy plan</h3>
+                <h3 className="font-display text-xl text-slate-900 mb-2">
+                  3. Sell-and-buy plan
+                </h3>
                 <p className="text-sm text-slate-600 leading-relaxed mb-4">
-                  If you need the next home too, start with a buyer consultation so both sides share
-                  one timeline.
+                  If you need the next home too, start with a buyer consultation
+                  so both sides share one timeline.
                 </p>
                 <Link
                   href="/sellers"
@@ -194,15 +211,18 @@ export default function HomeValuationPage() {
                 Neighborhoods covered in valuation work
               </h2>
               <p className="text-slate-600 leading-relaxed mb-4">
-                Summerlin, Henderson, Green Valley, Southern Highlands, Centennial Hills, The
-                Ridges, Skye Canyon, North Las Vegas, and surrounding Southern Nevada communities —
-                with Berkshire Hathaway HomeServices context when California or Arizona buyers are
-                part of your demand set.
+                Summerlin, Henderson, Green Valley, Southern Highlands,
+                Centennial Hills, The Ridges, Skye Canyon, North Las Vegas, and
+                surrounding Southern Nevada communities — with Berkshire
+                Hathaway HomeServices context when California or Arizona buyers
+                are part of your demand set.
               </p>
-              <h3 className="font-semibold text-slate-900 mb-2">Fair pricing talk only</h3>
+              <h3 className="font-semibold text-slate-900 mb-2">
+                Fair pricing talk only
+              </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Valuations focus on property attributes, comps, and market conditions — never
-                protected-class proxies.
+                Valuations focus on property attributes, comps, and market
+                conditions — never protected-class proxies.
               </p>
             </div>
           </div>
