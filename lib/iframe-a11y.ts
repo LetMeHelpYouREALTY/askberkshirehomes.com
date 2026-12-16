@@ -8,7 +8,8 @@ const TITLE_RULES: { test: (src: string) => boolean; title: string }[] = [
     title: "MLS home listings search",
   },
   {
-    test: (src) => src.includes("maps.google") || src.includes("google.com/maps"),
+    test: (src) =>
+      src.includes("maps.google") || src.includes("google.com/maps"),
     title: "Office location map",
   },
   {

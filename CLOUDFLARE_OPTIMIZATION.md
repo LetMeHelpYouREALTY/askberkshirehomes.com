@@ -53,13 +53,11 @@ This guide covers the complete Cloudflare optimization setup including:
 ### Prerequisites
 
 1. **Cloudflare Account**
-
    - Sign up at https://dash.cloudflare.com/sign-up
    - Add your domain (heyberkshire.com)
    - Update nameservers to Cloudflare
 
 2. **Cloudflare API Token**
-
    - Go to https://dash.cloudflare.com/profile/api-tokens
    - Create token with permissions:
      - ✅ Account - Cloudflare Pages:Edit

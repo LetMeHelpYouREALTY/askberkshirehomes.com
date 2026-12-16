@@ -39,8 +39,8 @@ export default function RealScoutListings({
         </div>
 
         <p className="sr-only">
-          Live MLS listings for Las Vegas and Henderson from Dr. Jan Duffy&apos;s
-          office.
+          Live MLS listings for Las Vegas and Henderson from Dr. Jan
+          Duffy&apos;s office.
         </p>
         <div
           role="region"

@@ -785,7 +785,6 @@ CLAUDE_DEBUG=true
    ```
 
 2. **Track Cache Performance:**
-
    - Monitor cache hit rate (target: 40-60%)
    - Adjust TTL based on data freshness needs
    - Review most expensive queries

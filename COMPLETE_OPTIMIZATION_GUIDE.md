@@ -271,19 +271,16 @@ await automation.progressStaleLeads(30);
 ### This Week
 
 - [ ] **Test Claude AI**
-
   - Follow: `CLAUDE_QUICK_START.md`
   - Test API: `/api/claude/chat`
   - Monitor costs
 
 - [ ] **Test Follow Up Boss**
-
   - Follow: `FUB_QUICK_START.md`
   - Create test lead
   - Setup webhooks
 
 - [ ] **Cloudflare Setup**
-
   - Add `account_id` to `wrangler.toml`
   - Deploy workers: `npm run cloudflare:deploy`
 
@@ -295,13 +292,11 @@ await automation.progressStaleLeads(30);
 ### This Month
 
 - [ ] **Integrate AI Assistant**
-
   - Add chat widget
   - Configure templates
   - A/B test different approaches
 
 - [ ] **FUB Integration**
-
   - Add lead capture forms
   - Setup automation workflows
   - Configure webhooks
