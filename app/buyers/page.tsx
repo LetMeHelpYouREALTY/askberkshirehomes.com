@@ -82,7 +82,7 @@ const processSteps = [
   },
   {
     title: "How do I shortlist homes?",
-    body: "Use live RealScout office listings below, then refine with Dr. Jan’s read on days on market, HOA docs, and resale comps.",
+    body: "Use the live RealScout office listings above, then refine with Dr. Jan’s read on days on market, HOA docs, and resale comps.",
   },
   {
     title: "How do I tour and offer?",

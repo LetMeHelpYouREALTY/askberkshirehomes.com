@@ -55,6 +55,9 @@ export interface SeniorCommunityData {
   longitude?: number;
   hoaFees?: string;
   ageRestriction?: string;
+  /** City for PostalAddress — do not assume Henderson for all 55+ communities */
+  addressLocality?: string;
+  addressRegion?: string;
 }
 
 // ============================================================================
@@ -372,8 +375,8 @@ export function generateSeniorCommunitySchema(community: SeniorCommunityData) {
     description: community.description,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Henderson",
-      addressRegion: "NV",
+      addressLocality: community.addressLocality || "Las Vegas",
+      addressRegion: community.addressRegion || "NV",
       addressCountry: "US",
     },
     numberOfAccommodationUnits: community.numberOfHomes,

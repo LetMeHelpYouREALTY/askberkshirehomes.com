@@ -57,6 +57,7 @@ const pageSchemas = combineSchemas(
     amenities: [{"name":"Dining","description":"On-site dining experiences"},{"name":"Spa","description":"Spa facilities"},{"name":"Fitness","description":"Upscale fitness center"},{"name":"Resort pool","description":"Resort-style pool"}],
     latitude: 36.17,
     longitude: -115.34,
+    addressLocality: "Las Vegas",
     hoaFees: "Resort-level dues",
     ageRestriction: "55+",
   }),
@@ -92,9 +93,7 @@ export default function Page() {
                 What buyers ask about Trilogy at Summerlin
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Trilogy at Summerlin targets buyers who want resort-style dining, spa, fitness, and pool amenities in a smaller luxury 55+ footprint. Typical pricing sits around $500,000 - $1,100,000, with HOA context near{" "}
-                Resort-level dues. Dr. Jan Duffy confirms age-occupancy rules and amenity access before you
-                write an offer.
+                Trilogy at Summerlin targets buyers who want resort-style dining, spa, fitness, and pool amenities in a smaller luxury 55+ footprint. Typical pricing sits around $500,000–$1,100,000; expect resort-level HOA dues that match the amenity package. Dr. Jan Duffy confirms age-occupancy rules and amenity access before you write an offer.
               </p>
             </div>
             <div>

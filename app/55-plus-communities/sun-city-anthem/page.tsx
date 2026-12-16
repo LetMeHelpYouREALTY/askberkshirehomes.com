@@ -57,6 +57,7 @@ const pageSchemas = combineSchemas(
     amenities: [{"name":"Clubhouse","description":"Approximately 64,000 sq ft clubhouse"},{"name":"Golf","description":"Two golf courses"},{"name":"Clubs","description":"80+ clubs and activities"},{"name":"Pools","description":"Community pools and fitness"}],
     latitude: 35.957,
     longitude: -115.084,
+    addressLocality: "Henderson",
     hoaFees: "$180–$230/mo",
     ageRestriction: "55+",
   }),
@@ -92,9 +93,7 @@ export default function Page() {
                 What buyers ask about Sun City Anthem
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Sun City Anthem in Henderson features roughly 7,100 homes, two golf courses, and a large clubhouse with extensive clubs and fitness amenities. Typical pricing sits around $350,000 - $1,200,000, with HOA context near{" "}
-                $180–$230/mo. Dr. Jan Duffy confirms age-occupancy rules and amenity access before you
-                write an offer.
+                Sun City Anthem in Henderson features roughly 7,100 homes, two golf courses, and a large clubhouse with extensive clubs and fitness amenities. Typical pricing sits around $350,000–$1,200,000; HOA fees are about $180–$230/mo. Dr. Jan Duffy confirms age-occupancy rules and amenity access before you write an offer.
               </p>
             </div>
             <div>

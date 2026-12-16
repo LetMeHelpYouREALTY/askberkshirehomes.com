@@ -3,7 +3,15 @@ import type { NextRequest } from "next/server";
 
 export function middleware(request: NextRequest) {
   const hostname = request.headers.get("host") || "";
-  const response = NextResponse.next();
+  // Forward pathname on the *request* so root generateMetadata can read it via headers().
+  // Response-only headers are not visible to Server Components.
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-domain", hostname);
+  requestHeaders.set("x-pathname", request.nextUrl.pathname);
+
+  const response = NextResponse.next({
+    request: { headers: requestHeaders },
+  });
   response.headers.set("x-domain", hostname);
   response.headers.set("x-pathname", request.nextUrl.pathname);
   return response;

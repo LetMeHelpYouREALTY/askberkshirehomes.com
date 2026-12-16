@@ -57,6 +57,7 @@ const pageSchemas = combineSchemas(
     amenities: [{"name":"Lake access","description":"Lake Las Vegas setting"},{"name":"Resort pools","description":"Resort-style pools"},{"name":"Fitness","description":"Fitness facilities"},{"name":"Pickleball","description":"Pickleball courts"}],
     latitude: 36.121,
     longitude: -114.925,
+    addressLocality: "Henderson",
     hoaFees: "Varies by product",
     ageRestriction: "55+",
   }),
@@ -92,9 +93,7 @@ export default function Page() {
                 What buyers ask about Del Webb Lake Las Vegas
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Del Webb at Lake Las Vegas pairs active-adult floor plans with resort pools, fitness, and lake-area amenities in Henderson. Typical pricing sits around $400,000 - $900,000, with HOA context near{" "}
-                Varies by product. Dr. Jan Duffy confirms age-occupancy rules and amenity access before you
-                write an offer.
+                Del Webb at Lake Las Vegas pairs active-adult floor plans with resort pools, fitness, and lake-area amenities in Henderson. Typical pricing sits around $400,000–$900,000; HOA dues vary by product and amenity package. Dr. Jan Duffy confirms age-occupancy rules and amenity access before you write an offer.
               </p>
             </div>
             <div>

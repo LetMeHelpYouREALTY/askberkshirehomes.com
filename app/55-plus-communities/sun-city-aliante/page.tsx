@@ -57,6 +57,7 @@ const pageSchemas = combineSchemas(
     amenities: [{"name":"Golf","description":"18-hole golf course"},{"name":"Fitness center","description":"Community fitness facilities"},{"name":"Pools","description":"Community pools"},{"name":"Tennis","description":"Tennis courts"}],
     latitude: 36.312,
     longitude: -115.21,
+    addressLocality: "North Las Vegas",
     hoaFees: "$140–$175/mo",
     ageRestriction: "55+",
   }),
@@ -92,9 +93,7 @@ export default function Page() {
                 What buyers ask about Sun City Aliante
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Sun City Aliante offers 2,800+ homes with golf, pools, fitness, and typically lower entry prices than Summerlin or Anthem Sun City products. Typical pricing sits around $280,000 - $550,000, with HOA context near{" "}
-                $140–$175/mo. Dr. Jan Duffy confirms age-occupancy rules and amenity access before you
-                write an offer.
+                Sun City Aliante offers 2,800+ homes with golf, pools, fitness, and typically lower entry prices than Summerlin or Anthem Sun City products. Typical pricing sits around $280,000–$550,000; HOA fees are about $140–$175/mo. Dr. Jan Duffy confirms age-occupancy rules and amenity access before you write an offer.
               </p>
             </div>
             <div>

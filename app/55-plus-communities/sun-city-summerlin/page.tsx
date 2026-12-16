@@ -57,6 +57,7 @@ const pageSchemas = combineSchemas(
     amenities: [{"name":"Golf courses","description":"Three golf courses within the community"},{"name":"Recreation centers","description":"Four recreation centers"},{"name":"Clubs","description":"100+ resident clubs"},{"name":"Pools","description":"Multiple community pools"}],
     latitude: 36.2048,
     longitude: -115.2954,
+    addressLocality: "Las Vegas",
     hoaFees: "$155–$195/mo",
     ageRestriction: "55+",
   }),
@@ -92,9 +93,7 @@ export default function Page() {
                 What buyers ask about Sun City Summerlin
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Sun City Summerlin offers 7,700+ homes, three golf courses, four recreation centers, and 100+ clubs near Red Rock Canyon and Summerlin retail. Typical pricing sits around $320,000 - $850,000, with HOA context near{" "}
-                $155–$195/mo. Dr. Jan Duffy confirms age-occupancy rules and amenity access before you
-                write an offer.
+                Sun City Summerlin offers 7,700+ homes, three golf courses, four recreation centers, and 100+ clubs near Red Rock Canyon and Summerlin retail. Typical pricing sits around $320,000–$850,000; HOA fees are about $155–$195/mo. Dr. Jan Duffy confirms age-occupancy rules and amenity access before you write an offer.
               </p>
             </div>
             <div>

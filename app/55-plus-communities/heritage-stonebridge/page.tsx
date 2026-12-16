@@ -57,6 +57,7 @@ const pageSchemas = combineSchemas(
     amenities: [{"name":"Clubhouse","description":"Community clubhouse"},{"name":"Pool and spa","description":"Pool and spa facilities"},{"name":"Fitness","description":"Fitness center"},{"name":"Social clubs","description":"Resident social clubs"}],
     latitude: 36.18,
     longitude: -115.36,
+    addressLocality: "Las Vegas",
     hoaFees: "Community-specific",
     ageRestriction: "55+",
   }),
@@ -92,9 +93,7 @@ export default function Page() {
                 What buyers ask about Heritage at Stonebridge
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Heritage at Stonebridge offers clubhouse, pool, fitness, and social programming in a smaller-scale Summerlin 55+ setting. Typical pricing sits around $400,000 - $750,000, with HOA context near{" "}
-                Community-specific. Dr. Jan Duffy confirms age-occupancy rules and amenity access before you
-                write an offer.
+                Heritage at Stonebridge offers clubhouse, pool, fitness, and social programming in a smaller-scale Summerlin 55+ setting. Typical pricing sits around $400,000–$750,000; HOA dues are community-specific—review docs before you offer. Dr. Jan Duffy confirms age-occupancy rules and amenity access before you write an offer.
               </p>
             </div>
             <div>

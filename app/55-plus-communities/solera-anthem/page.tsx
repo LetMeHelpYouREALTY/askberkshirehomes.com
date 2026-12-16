@@ -57,6 +57,7 @@ const pageSchemas = combineSchemas(
     amenities: [{"name":"Guard-gated entry","description":"Staffed or gated access"},{"name":"Clubhouse","description":"Community clubhouse"},{"name":"Fitness","description":"Fitness facilities"},{"name":"Tennis","description":"Tennis courts"}],
     latitude: 35.965,
     longitude: -115.09,
+    addressLocality: "Henderson",
     hoaFees: "Often lower than mega-communities",
     ageRestriction: "55+",
   }),
@@ -92,9 +93,7 @@ export default function Page() {
                 What buyers ask about Solera at Anthem
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Solera at Anthem is a guard-gated active-adult community in Henderson with clubhouse, fitness, and tennis amenities. Typical pricing sits around $380,000 - $650,000, with HOA context near{" "}
-                Often lower than mega-communities. Dr. Jan Duffy confirms age-occupancy rules and amenity access before you
-                write an offer.
+                Solera at Anthem is a guard-gated active-adult community in Henderson with clubhouse, fitness, and tennis amenities. Typical pricing sits around $380,000–$650,000; HOA dues are often lower than larger mega-communities. Dr. Jan Duffy confirms age-occupancy rules and amenity access before you write an offer.
               </p>
             </div>
             <div>
