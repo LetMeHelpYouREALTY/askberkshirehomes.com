@@ -97,15 +97,41 @@ export default function Page() {
           priceMax="1500000"
         />
 
-        <LuxuryContentSection h2="Views vs interior lots" imageKey="desertEstate">
-          <p>View premiums are real. Dr. Jan Duffy shows street-level comps so you know what the mountain vista actually costs.</p>
+        <LuxuryContentSection
+          h2="Views vs interior lots"
+          imageKey="desertEstate"
+        >
+          <p>
+            View premiums are real. Dr. Jan Duffy shows street-level comps so
+            you know what the mountain vista actually costs.
+          </p>
         </LuxuryContentSection>
-        <LuxuryContentSection h2="Southwest Las Vegas logistics" imageKey="agentPortrait" reverse className="bg-stone-50">
-          <p>Drive times to the Strip, I-15, and employment centers shape the search. She builds the tour route around your work week.</p>
+        <LuxuryContentSection
+          h2="Southwest Las Vegas logistics"
+          imageKey="agentPortrait"
+          reverse
+          className="bg-stone-50"
+        >
+          <p>
+            Drive times to the Strip, I-15, and employment centers shape the
+            search. She builds the tour route around your work week.
+          </p>
         </LuxuryContentSection>
-        <LuxuryContentSection h2="BHHS buyer representation" imageKey="modernInterior">
-          <p>One agent, clear answers, RealScout inventory — including support if you are selling in California or Arizona.</p>
-          <p className="text-sm text-slate-500">Questions? Call <a href={agentInfo.phoneTel} className="font-medium text-slate-900">{agentInfo.phone}</a>.</p>
+        <LuxuryContentSection
+          h2="BHHS buyer representation"
+          imageKey="modernInterior"
+        >
+          <p>
+            One agent, clear answers, RealScout inventory — including support if
+            you are selling in California or Arizona.
+          </p>
+          <p className="text-sm text-slate-500">
+            Questions? Call{" "}
+            <a href={agentInfo.phoneTel} className="font-medium text-slate-900">
+              {agentInfo.phone}
+            </a>
+            .
+          </p>
         </LuxuryContentSection>
         <HomeFindingQuestions
           heading="Buyer questions about finding a home in Mountains Edge"

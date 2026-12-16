@@ -98,15 +98,42 @@ export default function Page() {
           priceMax="1500000"
         />
 
-        <LuxuryContentSection h2="Commute and daily logistics" imageKey="desertEstate">
-          <p>Centennial Hills buyers care about the 215, Centennial Hills Hospital area, and trail access. Those facts drive the shortlist more than brochure language.</p>
+        <LuxuryContentSection
+          h2="Commute and daily logistics"
+          imageKey="desertEstate"
+        >
+          <p>
+            Centennial Hills buyers care about the 215, Centennial Hills
+            Hospital area, and trail access. Those facts drive the shortlist
+            more than brochure language.
+          </p>
         </LuxuryContentSection>
-        <LuxuryContentSection h2="Solid mid-market inventory" imageKey="agentPortrait" reverse className="bg-stone-50">
-          <p>Median near $495K with a mix of 2000s resale and newer builds. BHHS comps protect you on bidding strategy.</p>
+        <LuxuryContentSection
+          h2="Solid mid-market inventory"
+          imageKey="agentPortrait"
+          reverse
+          className="bg-stone-50"
+        >
+          <p>
+            Median near $495K with a mix of 2000s resale and newer builds. BHHS
+            comps protect you on bidding strategy.
+          </p>
         </LuxuryContentSection>
-        <LuxuryContentSection h2="One agent through closing" imageKey="modernInterior">
-          <p>Dr. Jan Duffy stays on your search from consultation through offer — including CA/AZ relocation coordination.</p>
-          <p className="text-sm text-slate-500">Questions? Call <a href={agentInfo.phoneTel} className="font-medium text-slate-900">{agentInfo.phone}</a>.</p>
+        <LuxuryContentSection
+          h2="One agent through closing"
+          imageKey="modernInterior"
+        >
+          <p>
+            Dr. Jan Duffy stays on your search from consultation through offer —
+            including CA/AZ relocation coordination.
+          </p>
+          <p className="text-sm text-slate-500">
+            Questions? Call{" "}
+            <a href={agentInfo.phoneTel} className="font-medium text-slate-900">
+              {agentInfo.phone}
+            </a>
+            .
+          </p>
         </LuxuryContentSection>
         <HomeFindingQuestions
           heading="Buyer questions about finding a home in Centennial Hills"

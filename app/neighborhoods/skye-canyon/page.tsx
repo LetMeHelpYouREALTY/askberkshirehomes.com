@@ -98,15 +98,43 @@ export default function Page() {
           priceMax="2000000"
         />
 
-        <LuxuryContentSection h2="What Skye Canyon buyers ask" imageKey="desertEstate">
-          <p>Lot premiums, builder vs resale, and commute to the 215 beltway dominate early calls. Dr. Jan answers those before touring every model home on the map.</p>
+        <LuxuryContentSection
+          h2="What Skye Canyon buyers ask"
+          imageKey="desertEstate"
+        >
+          <p>
+            Lot premiums, builder vs resale, and commute to the 215 beltway
+            dominate early calls. Dr. Jan answers those before touring every
+            model home on the map.
+          </p>
         </LuxuryContentSection>
-        <LuxuryContentSection h2="Modern inventory, disciplined offers" imageKey="agentPortrait" reverse className="bg-stone-50">
-          <p>Newer communities still need appraisal and inspection strategy. Berkshire Hathaway HomeServices representation keeps the process sharp.</p>
+        <LuxuryContentSection
+          h2="Modern inventory, disciplined offers"
+          imageKey="agentPortrait"
+          reverse
+          className="bg-stone-50"
+        >
+          <p>
+            Newer communities still need appraisal and inspection strategy.
+            Berkshire Hathaway HomeServices representation keeps the process
+            sharp.
+          </p>
         </LuxuryContentSection>
-        <LuxuryContentSection h2="Relocating from CA or AZ" imageKey="modernInterior">
-          <p>If you are trading coastal prices for Nevada square footage, she models payment and HOA impact in the first consultation.</p>
-          <p className="text-sm text-slate-500">Questions? Call <a href={agentInfo.phoneTel} className="font-medium text-slate-900">{agentInfo.phone}</a>.</p>
+        <LuxuryContentSection
+          h2="Relocating from CA or AZ"
+          imageKey="modernInterior"
+        >
+          <p>
+            If you are trading coastal prices for Nevada square footage, she
+            models payment and HOA impact in the first consultation.
+          </p>
+          <p className="text-sm text-slate-500">
+            Questions? Call{" "}
+            <a href={agentInfo.phoneTel} className="font-medium text-slate-900">
+              {agentInfo.phone}
+            </a>
+            .
+          </p>
         </LuxuryContentSection>
         <HomeFindingQuestions
           heading="Buyer questions about finding a home in Skye Canyon"

@@ -97,15 +97,42 @@ export default function Page() {
           priceMax="2000000"
         />
 
-        <LuxuryContentSection h2="Inspirada questions that matter" imageKey="desertEstate">
-          <p>Pool access rules, solar leases, and lot premiums show up in almost every first call. Dr. Jan Duffy gets those answered up front.</p>
+        <LuxuryContentSection
+          h2="Inspirada questions that matter"
+          imageKey="desertEstate"
+        >
+          <p>
+            Pool access rules, solar leases, and lot premiums show up in almost
+            every first call. Dr. Jan Duffy gets those answered up front.
+          </p>
         </LuxuryContentSection>
-        <LuxuryContentSection h2="Newer construction nuance" imageKey="agentPortrait" reverse className="bg-stone-50">
-          <p>Builder inventory and resales compete. She compares incentives versus move-in-ready resale under Berkshire Hathaway HomeServices representation.</p>
+        <LuxuryContentSection
+          h2="Newer construction nuance"
+          imageKey="agentPortrait"
+          reverse
+          className="bg-stone-50"
+        >
+          <p>
+            Builder inventory and resales compete. She compares incentives
+            versus move-in-ready resale under Berkshire Hathaway HomeServices
+            representation.
+          </p>
         </LuxuryContentSection>
-        <LuxuryContentSection h2="From CA/AZ to Henderson" imageKey="modernInterior">
-          <p>Relocators often want square footage and amenity access. She models payment and timeline in consultation one.</p>
-          <p className="text-sm text-slate-500">Questions? Call <a href={agentInfo.phoneTel} className="font-medium text-slate-900">{agentInfo.phone}</a>.</p>
+        <LuxuryContentSection
+          h2="From CA/AZ to Henderson"
+          imageKey="modernInterior"
+        >
+          <p>
+            Relocators often want square footage and amenity access. She models
+            payment and timeline in consultation one.
+          </p>
+          <p className="text-sm text-slate-500">
+            Questions? Call{" "}
+            <a href={agentInfo.phoneTel} className="font-medium text-slate-900">
+              {agentInfo.phone}
+            </a>
+            .
+          </p>
         </LuxuryContentSection>
         <HomeFindingQuestions
           heading="Buyer questions about finding a home in Inspirada"

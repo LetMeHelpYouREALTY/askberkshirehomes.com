@@ -48,12 +48,15 @@ export default function GlossaryIndexPage() {
           priceMax="3000000"
         />
 
-        <LuxuryContentSection h2="Why a glossary belongs in your home search" imageKey="mission">
+        <LuxuryContentSection
+          h2="Why a glossary belongs in your home search"
+          imageKey="mission"
+        >
           <p>
-            Nevada purchase agreements reference assessments, disclosures, and HOA
-            packages that affect cash to close. Dr. Jan Duffy explains each term for
-            your deal — not in the abstract — so you know why Berkshire Hathaway
-            HomeServices representation matters before you tour.
+            Nevada purchase agreements reference assessments, disclosures, and
+            HOA packages that affect cash to close. Dr. Jan Duffy explains each
+            term for your deal — not in the abstract — so you know why Berkshire
+            Hathaway HomeServices representation matters before you tour.
           </p>
         </LuxuryContentSection>
 
@@ -64,7 +67,10 @@ export default function GlossaryIndexPage() {
             </h2>
             <p className="text-slate-600 mb-8">
               Call{" "}
-              <a href={agentInfo.phoneTel} className="font-medium text-slate-900">
+              <a
+                href={agentInfo.phoneTel}
+                className="font-medium text-slate-900"
+              >
                 {agentInfo.phone}
               </a>{" "}
               for deal-specific guidance.

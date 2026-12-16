@@ -98,15 +98,42 @@ export default function Page() {
           priceMax="4000000"
         />
 
-        <LuxuryContentSection h2="Southern Highlands buyer checklist" imageKey="desertEstate">
-          <p>Ask about golf memberships, gate structure, HOA caps, and drive time to I-15. Dr. Jan Duffy turns that checklist into a filtered MLS shortlist.</p>
+        <LuxuryContentSection
+          h2="Southern Highlands buyer checklist"
+          imageKey="desertEstate"
+        >
+          <p>
+            Ask about golf memberships, gate structure, HOA caps, and drive time
+            to I-15. Dr. Jan Duffy turns that checklist into a filtered MLS
+            shortlist.
+          </p>
         </LuxuryContentSection>
-        <LuxuryContentSection h2="Luxury without guessing comps" imageKey="agentPortrait" reverse className="bg-stone-50">
-          <p>View lots and golf-course frontage price differently than interior streets. BHHS comps keep offers grounded.</p>
+        <LuxuryContentSection
+          h2="Luxury without guessing comps"
+          imageKey="agentPortrait"
+          reverse
+          className="bg-stone-50"
+        >
+          <p>
+            View lots and golf-course frontage price differently than interior
+            streets. BHHS comps keep offers grounded.
+          </p>
         </LuxuryContentSection>
-        <LuxuryContentSection h2="Personal representation" imageKey="modernInterior">
-          <p>Strategy stays with Dr. Jan — ideal when you are relocating from California or Arizona and need one accountable agent.</p>
-          <p className="text-sm text-slate-500">Questions? Call <a href={agentInfo.phoneTel} className="font-medium text-slate-900">{agentInfo.phone}</a>.</p>
+        <LuxuryContentSection
+          h2="Personal representation"
+          imageKey="modernInterior"
+        >
+          <p>
+            Strategy stays with Dr. Jan — ideal when you are relocating from
+            California or Arizona and need one accountable agent.
+          </p>
+          <p className="text-sm text-slate-500">
+            Questions? Call{" "}
+            <a href={agentInfo.phoneTel} className="font-medium text-slate-900">
+              {agentInfo.phone}
+            </a>
+            .
+          </p>
         </LuxuryContentSection>
         <HomeFindingQuestions
           heading="Buyer questions about finding a home in Southern Highlands"

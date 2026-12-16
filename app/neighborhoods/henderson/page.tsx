@@ -99,15 +99,45 @@ export default function Page() {
           priceMax="2500000"
         />
 
-        <LuxuryContentSection h2="Henderson vs Las Vegas — what buyers need to know" imageKey="desertEstate">
-          <p>Henderson often means different city services, HOA structures, and commute patterns to the airport or Strip. Dr. Jan Duffy translates those differences into a practical shortlist, not a marketing brochure.</p>
+        <LuxuryContentSection
+          h2="Henderson vs Las Vegas — what buyers need to know"
+          imageKey="desertEstate"
+        >
+          <p>
+            Henderson often means different city services, HOA structures, and
+            commute patterns to the airport or Strip. Dr. Jan Duffy translates
+            those differences into a practical shortlist, not a marketing
+            brochure.
+          </p>
         </LuxuryContentSection>
-        <LuxuryContentSection h2="Master-planned options without the guesswork" imageKey="agentPortrait" reverse className="bg-stone-50">
-          <p>From Green Valley Ranch to Anthem and Inspirada, floor plans and amenity packages vary widely. BHHS representation means you see true comps and builder vs resale tradeoffs before you write an offer.</p>
+        <LuxuryContentSection
+          h2="Master-planned options without the guesswork"
+          imageKey="agentPortrait"
+          reverse
+          className="bg-stone-50"
+        >
+          <p>
+            From Green Valley Ranch to Anthem and Inspirada, floor plans and
+            amenity packages vary widely. BHHS representation means you see true
+            comps and builder vs resale tradeoffs before you write an offer.
+          </p>
         </LuxuryContentSection>
-        <LuxuryContentSection h2="Why Dr. Jan for Henderson searches" imageKey="modernInterior">
-          <p>She keeps strategy, showings, and offer review with one agent. California and Arizona buyers get Nevada tax and HOA document walkthroughs as part of the same search.</p>
-          <p className="text-sm text-slate-500">Questions? Call <a href={agentInfo.phoneTel} className="font-medium text-slate-900">{agentInfo.phone}</a>.</p>
+        <LuxuryContentSection
+          h2="Why Dr. Jan for Henderson searches"
+          imageKey="modernInterior"
+        >
+          <p>
+            She keeps strategy, showings, and offer review with one agent.
+            California and Arizona buyers get Nevada tax and HOA document
+            walkthroughs as part of the same search.
+          </p>
+          <p className="text-sm text-slate-500">
+            Questions? Call{" "}
+            <a href={agentInfo.phoneTel} className="font-medium text-slate-900">
+              {agentInfo.phone}
+            </a>
+            .
+          </p>
         </LuxuryContentSection>
         <HomeFindingQuestions
           heading="Buyer questions about finding a home in Henderson"

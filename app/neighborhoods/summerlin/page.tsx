@@ -98,15 +98,46 @@ export default function Page() {
           priceMax="5000000"
         />
 
-        <LuxuryContentSection h2="What buyers ask about Summerlin villages" imageKey="desertEstate">
-          <p>Summerlin spans distinct villages near Red Rock Canyon and Downtown Summerlin. Dr. Jan Duffy maps your commute, square footage needs, and HOA dues to the right village before the calendar fills with mismatched tours.</p>
+        <LuxuryContentSection
+          h2="What buyers ask about Summerlin villages"
+          imageKey="desertEstate"
+        >
+          <p>
+            Summerlin spans distinct villages near Red Rock Canyon and Downtown
+            Summerlin. Dr. Jan Duffy maps your commute, square footage needs,
+            and HOA dues to the right village before the calendar fills with
+            mismatched tours.
+          </p>
         </LuxuryContentSection>
-        <LuxuryContentSection h2="Why hire Dr. Jan for a Summerlin search" imageKey="agentPortrait" reverse className="bg-stone-50">
-          <p>You get one Berkshire Hathaway HomeServices agent — not a call center — who reads comps by street, flags private-sale opportunities, and coordinates California or Arizona move timelines when your search crosses state lines.</p>
+        <LuxuryContentSection
+          h2="Why hire Dr. Jan for a Summerlin search"
+          imageKey="agentPortrait"
+          reverse
+          className="bg-stone-50"
+        >
+          <p>
+            You get one Berkshire Hathaway HomeServices agent — not a call
+            center — who reads comps by street, flags private-sale
+            opportunities, and coordinates California or Arizona move timelines
+            when your search crosses state lines.
+          </p>
         </LuxuryContentSection>
-        <LuxuryContentSection h2="How Summerlin inventory actually moves" imageKey="modernInterior">
-          <p>Well-priced homes often move in about three weeks. Live MLS filters above start at $500K so you see competitive Summerlin inventory, then book a showing when a listing matches your shortlist.</p>
-          <p className="text-sm text-slate-500">Questions? Call <a href={agentInfo.phoneTel} className="font-medium text-slate-900">{agentInfo.phone}</a>.</p>
+        <LuxuryContentSection
+          h2="How Summerlin inventory actually moves"
+          imageKey="modernInterior"
+        >
+          <p>
+            Well-priced homes often move in about three weeks. Live MLS filters
+            above start at $500K so you see competitive Summerlin inventory,
+            then book a showing when a listing matches your shortlist.
+          </p>
+          <p className="text-sm text-slate-500">
+            Questions? Call{" "}
+            <a href={agentInfo.phoneTel} className="font-medium text-slate-900">
+              {agentInfo.phone}
+            </a>
+            .
+          </p>
         </LuxuryContentSection>
         <HomeFindingQuestions
           heading="Buyer questions about finding a home in Summerlin"

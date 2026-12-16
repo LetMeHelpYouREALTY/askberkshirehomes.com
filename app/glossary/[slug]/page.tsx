@@ -157,7 +157,10 @@ export default async function GlossaryTermPage({
             </h3>
             <p className="text-slate-600 text-sm">
               Call{" "}
-              <a href={agentInfo.phoneTel} className="font-medium text-slate-900">
+              <a
+                href={agentInfo.phoneTel}
+                className="font-medium text-slate-900"
+              >
                 {agentInfo.phone}
               </a>{" "}
               — Berkshire Hathaway HomeServices buyer representation for Las

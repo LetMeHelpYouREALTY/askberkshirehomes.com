@@ -98,15 +98,45 @@ export default function Page() {
           priceMax="2000000"
         />
 
-        <LuxuryContentSection h2="Green Valley fit questions" imageKey="desertEstate">
-          <p>Buyers usually ask about lot size, remodel vintage, golf proximity, and drive time to Harry Reid International Airport. Those answers come before the showing calendar — that is the Dr. Jan Duffy process.</p>
+        <LuxuryContentSection
+          h2="Green Valley fit questions"
+          imageKey="desertEstate"
+        >
+          <p>
+            Buyers usually ask about lot size, remodel vintage, golf proximity,
+            and drive time to Harry Reid International Airport. Those answers
+            come before the showing calendar — that is the Dr. Jan Duffy
+            process.
+          </p>
         </LuxuryContentSection>
-        <LuxuryContentSection h2="Resale vs newer product" imageKey="agentPortrait" reverse className="bg-stone-50">
-          <p>Green Valley includes 1980s–2000s resale stock next to refreshed homes. Berkshire Hathaway HomeServices comps keep you from overpaying for cosmetic updates that do not move appraisal.</p>
+        <LuxuryContentSection
+          h2="Resale vs newer product"
+          imageKey="agentPortrait"
+          reverse
+          className="bg-stone-50"
+        >
+          <p>
+            Green Valley includes 1980s–2000s resale stock next to refreshed
+            homes. Berkshire Hathaway HomeServices comps keep you from
+            overpaying for cosmetic updates that do not move appraisal.
+          </p>
         </LuxuryContentSection>
-        <LuxuryContentSection h2="Local agent, BHHS reach" imageKey="modernInterior">
-          <p>Hire Dr. Jan when you want one agent for strategy and tours, plus network support if your California or Arizona sale must sync with a Henderson purchase.</p>
-          <p className="text-sm text-slate-500">Questions? Call <a href={agentInfo.phoneTel} className="font-medium text-slate-900">{agentInfo.phone}</a>.</p>
+        <LuxuryContentSection
+          h2="Local agent, BHHS reach"
+          imageKey="modernInterior"
+        >
+          <p>
+            Hire Dr. Jan when you want one agent for strategy and tours, plus
+            network support if your California or Arizona sale must sync with a
+            Henderson purchase.
+          </p>
+          <p className="text-sm text-slate-500">
+            Questions? Call{" "}
+            <a href={agentInfo.phoneTel} className="font-medium text-slate-900">
+              {agentInfo.phone}
+            </a>
+            .
+          </p>
         </LuxuryContentSection>
         <HomeFindingQuestions
           heading="Buyer questions about finding a home in Green Valley"

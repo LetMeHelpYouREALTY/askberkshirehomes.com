@@ -98,15 +98,44 @@ export default function Page() {
           priceMax="1200000"
         />
 
-        <LuxuryContentSection h2="New construction vs resale" imageKey="desertEstate">
-          <p>Builder incentives change monthly. Dr. Jan Duffy compares turnkey resale against incentives so you do not leave money on the table — buyer representation is typically free of charge from the builder side.</p>
+        <LuxuryContentSection
+          h2="New construction vs resale"
+          imageKey="desertEstate"
+        >
+          <p>
+            Builder incentives change monthly. Dr. Jan Duffy compares turnkey
+            resale against incentives so you do not leave money on the table —
+            buyer representation is typically free of charge from the builder
+            side.
+          </p>
         </LuxuryContentSection>
-        <LuxuryContentSection h2="Entry price with a plan" imageKey="agentPortrait" reverse className="bg-stone-50">
-          <p>Median near $385K attracts first-time and move-up buyers. She still runs comps and inspection strategy with Berkshire Hathaway HomeServices discipline.</p>
+        <LuxuryContentSection
+          h2="Entry price with a plan"
+          imageKey="agentPortrait"
+          reverse
+          className="bg-stone-50"
+        >
+          <p>
+            Median near $385K attracts first-time and move-up buyers. She still
+            runs comps and inspection strategy with Berkshire Hathaway
+            HomeServices discipline.
+          </p>
         </LuxuryContentSection>
-        <LuxuryContentSection h2="Investors welcome clarity" imageKey="modernInterior">
-          <p>Rent comps and HOA rental caps get answered before you chase the wrong subdivision.</p>
-          <p className="text-sm text-slate-500">Questions? Call <a href={agentInfo.phoneTel} className="font-medium text-slate-900">{agentInfo.phone}</a>.</p>
+        <LuxuryContentSection
+          h2="Investors welcome clarity"
+          imageKey="modernInterior"
+        >
+          <p>
+            Rent comps and HOA rental caps get answered before you chase the
+            wrong subdivision.
+          </p>
+          <p className="text-sm text-slate-500">
+            Questions? Call{" "}
+            <a href={agentInfo.phoneTel} className="font-medium text-slate-900">
+              {agentInfo.phone}
+            </a>
+            .
+          </p>
         </LuxuryContentSection>
         <HomeFindingQuestions
           heading="Buyer questions about finding a home in North Las Vegas"

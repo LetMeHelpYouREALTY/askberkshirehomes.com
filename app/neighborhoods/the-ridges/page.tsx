@@ -98,15 +98,44 @@ export default function Page() {
           priceMax="15000000"
         />
 
-        <LuxuryContentSection h2="What The Ridges search really requires" imageKey="desertEstate">
-          <p>Architectural guidelines, guard-gate logistics, and view premiums matter as much as bed count. Dr. Jan Duffy frames those constraints before you tour multimillion-dollar estates.</p>
+        <LuxuryContentSection
+          h2="What The Ridges search really requires"
+          imageKey="desertEstate"
+        >
+          <p>
+            Architectural guidelines, guard-gate logistics, and view premiums
+            matter as much as bed count. Dr. Jan Duffy frames those constraints
+            before you tour multimillion-dollar estates.
+          </p>
         </LuxuryContentSection>
-        <LuxuryContentSection h2="Why BHHS for ultra-luxury" imageKey="agentPortrait" reverse className="bg-stone-50">
-          <p>Berkshire Hathaway HomeServices clients expect confidentiality and accurate comps. Dr. Jan keeps showings tightly managed and coordinates off-market inquiries when appropriate.</p>
+        <LuxuryContentSection
+          h2="Why BHHS for ultra-luxury"
+          imageKey="agentPortrait"
+          reverse
+          className="bg-stone-50"
+        >
+          <p>
+            Berkshire Hathaway HomeServices clients expect confidentiality and
+            accurate comps. Dr. Jan keeps showings tightly managed and
+            coordinates off-market inquiries when appropriate.
+          </p>
         </LuxuryContentSection>
-        <LuxuryContentSection h2="CA and AZ executives relocating" imageKey="modernInterior">
-          <p>If you are comparing Nevada estates with California or Arizona holdings, she syncs timelines and referral partners so you are not juggling three agents.</p>
-          <p className="text-sm text-slate-500">Questions? Call <a href={agentInfo.phoneTel} className="font-medium text-slate-900">{agentInfo.phone}</a>.</p>
+        <LuxuryContentSection
+          h2="CA and AZ executives relocating"
+          imageKey="modernInterior"
+        >
+          <p>
+            If you are comparing Nevada estates with California or Arizona
+            holdings, she syncs timelines and referral partners so you are not
+            juggling three agents.
+          </p>
+          <p className="text-sm text-slate-500">
+            Questions? Call{" "}
+            <a href={agentInfo.phoneTel} className="font-medium text-slate-900">
+              {agentInfo.phone}
+            </a>
+            .
+          </p>
         </LuxuryContentSection>
         <HomeFindingQuestions
           heading="Buyer questions about finding a home in The Ridges"
