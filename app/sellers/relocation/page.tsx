@@ -54,7 +54,7 @@ export default function SellerRelocationPage() {
         }}
       />
       <Navbar />
-      <main>
+      <main id="main-content">
         <LuxuryPageHero
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Selling because you are relocating — what is the first question?"

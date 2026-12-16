@@ -107,7 +107,7 @@ export default async function GlossaryTermPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(definedTermSchema) }}
       />
       <Navbar />
-      <main className="py-12 md:py-16 pt-28">
+      <main id="main-content" className="py-12 md:py-16 pt-28">
         <article className="container mx-auto px-4 max-w-3xl">
           <Link
             href="/"

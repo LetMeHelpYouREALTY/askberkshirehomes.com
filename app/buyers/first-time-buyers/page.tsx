@@ -96,7 +96,7 @@ export default function FirstTimeBuyersPage() {
         }}
       />
       <Navbar />
-      <main>
+      <main id="main-content">
         <LuxuryPageHero
           brand="Dr. Jan Duffy · Berkshire Hathaway HomeServices"
           h1="How do first-time buyers find a home in Las Vegas?"

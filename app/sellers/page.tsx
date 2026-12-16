@@ -86,7 +86,7 @@ export default function SellersPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(sellerSchema) }}
       />
       <Navbar />
-      <main>
+      <main id="main-content">
         <LuxuryPageHero
           brand="Dr. Jan Duffy · Berkshire Hathaway HomeServices"
           h1="What should you ask before you list your Las Vegas home?"

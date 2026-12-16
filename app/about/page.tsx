@@ -100,7 +100,7 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
       />
       <Navbar />
-      <main>
+      <main id="main-content">
         <LuxuryPageHero
           brand="Dr. Jan Duffy · Berkshire Hathaway HomeServices"
           h1="Who guides your home search when the questions get specific?"

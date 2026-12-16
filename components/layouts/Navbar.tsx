@@ -32,18 +32,18 @@ export default function Navbar() {
   ];
 
   return (
-    <nav
+    <header
       className={`fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-stone-200 transition-all duration-300 ${
         isScrolled ? "py-2 shadow-sm" : "py-3"
       }`}
     >
-      <div className="container mx-auto px-4">
+      <nav aria-label="Primary" className="container mx-auto px-4">
         <div className="flex justify-between items-center">
           <Link href="/" className="flex flex-col no-underline">
             <span className="font-display text-lg md:text-xl lg:text-2xl font-semibold text-slate-900 leading-tight">
               {siteConfig.name}
             </span>
-            <span className="text-[11px] uppercase tracking-[0.18em] text-stone-500 hidden sm:block">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-stone-600 hidden sm:block">
               {siteConfig.tagline}
             </span>
           </Link>
@@ -145,7 +145,7 @@ export default function Navbar() {
             </div>
           </div>
         )}
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 }

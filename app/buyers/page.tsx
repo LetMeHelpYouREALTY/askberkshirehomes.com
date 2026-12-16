@@ -114,7 +114,7 @@ export default function BuyersPage() {
         }}
       />
       <Navbar />
-      <main>
+      <main id="main-content">
         <LuxuryPageHero
           brand="Dr. Jan Duffy · Berkshire Hathaway HomeServices"
           h1="How do you find the right home in Las Vegas?"

@@ -38,7 +38,13 @@ export default function RealScoutListings({
           </Button>
         </div>
 
+        <p className="sr-only">
+          Live MLS listings for Las Vegas and Henderson from Dr. Jan Duffy&apos;s
+          office.
+        </p>
         <div
+          role="region"
+          aria-label="Featured MLS home listings"
           dangerouslySetInnerHTML={{
             __html: `<realscout-office-listings 
               agent-encoded-id="${REALSCOUT_AGENT_ID}" 

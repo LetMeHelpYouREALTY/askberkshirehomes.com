@@ -98,7 +98,7 @@ export default function CaliforniaRelocatorPage() {
         }}
       />
       <Navbar />
-      <main>
+      <main id="main-content">
         <LuxuryPageHero
           brand="Dr. Jan Duffy · Berkshire Hathaway HomeServices"
           h1="How do California buyers find the right Las Vegas home?"

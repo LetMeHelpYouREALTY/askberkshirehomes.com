@@ -18,6 +18,9 @@ const nextConfig = {
   compress: true,
 
   // Performance optimizations
+  experimental: {
+    optimizePackageImports: ["lucide-react"],
+  },
 
   // Redirect non-www to www + legacy paths (GSC 404 reclaim for backlink equity)
   async redirects() {

@@ -77,7 +77,7 @@ export default function Page() {
     <>
       <SchemaScript schema={pageSchemas} />
       <Navbar />
-      <main>
+      <main id="main-content">
         <LuxuryPageHero
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="How do luxury buyers find a home in The Ridges?"

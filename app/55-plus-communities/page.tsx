@@ -98,7 +98,7 @@ export default function Page() {
     <>
       <SchemaScript schema={generateFAQSchema(faqs)} />
       <Navbar />
-      <main>
+      <main id="main-content">
         <LuxuryPageHero
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Which 55+ community is the right place to find your next home?"

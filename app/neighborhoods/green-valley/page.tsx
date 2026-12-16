@@ -77,7 +77,7 @@ export default function Page() {
     <>
       <SchemaScript schema={pageSchemas} />
       <Navbar />
-      <main>
+      <main id="main-content">
         <LuxuryPageHero
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Searching for a Green Valley home — what should you ask first?"

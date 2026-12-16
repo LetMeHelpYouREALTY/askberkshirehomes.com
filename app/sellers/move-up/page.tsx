@@ -53,7 +53,7 @@ export default function MoveUpPage() {
         }}
       />
       <Navbar />
-      <main>
+      <main id="main-content">
         <LuxuryPageHero
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Moving up in Las Vegas — how do you sell and buy without gaps?"

@@ -53,7 +53,7 @@ export default function DownsizingPage() {
         }}
       />
       <Navbar />
-      <main>
+      <main id="main-content">
         <LuxuryPageHero
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Ready to downsize in Las Vegas — what should you ask first?"

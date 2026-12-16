@@ -22,7 +22,7 @@ export default function GlossaryIndexPage() {
   return (
     <>
       <Navbar />
-      <main className="pt-28 pb-16">
+      <main id="main-content" className="pt-28 pb-16">
         <div className="container mx-auto px-4 max-w-4xl">
           <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
             Nevada Real Estate Glossary

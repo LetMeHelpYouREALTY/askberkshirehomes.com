@@ -68,14 +68,8 @@ export default function Home() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([webPageSchema, faqSchema]),
-        }}
-      />
       <Navbar />
-      <main>
+      <main id="main-content">
         <LuxuryPageHero
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1={siteConfig.h1}
@@ -260,6 +254,12 @@ export default function Home() {
         />
 
         <NapStrip />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([webPageSchema, faqSchema]),
+          }}
+        />
       </main>
       <Footer />
     </>

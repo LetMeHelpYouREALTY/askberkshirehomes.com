@@ -144,7 +144,7 @@ export default function FAQPage() {
     <>
       <SchemaScript schema={pageSchemas} id="faq-page-schema" />
       <Navbar />
-      <main>
+      <main id="main-content">
         <LuxuryPageHero
           brand="Dr. Jan Duffy · Berkshire Hathaway HomeServices"
           h1="What do buyers ask before they hire a home-finding agent?"

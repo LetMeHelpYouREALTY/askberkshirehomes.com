@@ -53,7 +53,7 @@ export default function DivorceProbatePage() {
         }}
       />
       <Navbar />
-      <main>
+      <main id="main-content">
         <LuxuryPageHero
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Divorce or probate sale — who should guide the listing?"

@@ -89,7 +89,7 @@ export default function Page() {
     <>
       <SchemaScript schema={pageSchemas} />
       <Navbar />
-      <main>
+      <main id="main-content">
         <LuxuryPageHero
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Is Heritage at Stonebridge the 55+ fit you are looking for?"

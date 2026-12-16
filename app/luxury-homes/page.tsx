@@ -87,7 +87,7 @@ export default function LuxuryHomesPage() {
         }}
       />
       <Navbar />
-      <main>
+      <main id="main-content">
         <LuxuryPageHero
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Find luxury homes with Dr. Jan Duffy"

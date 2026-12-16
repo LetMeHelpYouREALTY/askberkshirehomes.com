@@ -89,7 +89,7 @@ export default function Page() {
     <>
       <SchemaScript schema={pageSchemas} />
       <Navbar />
-      <main>
+      <main id="main-content">
         <LuxuryPageHero
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Want Del Webb living at Lake Las Vegas — what should you ask first?"

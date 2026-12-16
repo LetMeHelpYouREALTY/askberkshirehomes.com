@@ -118,7 +118,7 @@ export default function NeighborhoodsPage() {
     <>
       <SchemaScript schema={generateFAQSchema(faqs)} />
       <Navbar />
-      <main>
+      <main id="main-content">
         <LuxuryPageHero
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Where should you find a home in Las Vegas?"

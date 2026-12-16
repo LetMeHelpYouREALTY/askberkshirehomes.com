@@ -86,7 +86,7 @@ export default function Page() {
     <>
       <SchemaScript schema={pageSchemas} />
       <Navbar />
-      <main>
+      <main id="main-content">
         <LuxuryPageHero
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Can you find full Sun City amenities at a lower price in Aliante?"

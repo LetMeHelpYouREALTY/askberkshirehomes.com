@@ -88,7 +88,7 @@ export default function WhyBerkshireHathawayPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}
       />
       <Navbar />
-      <main>
+      <main id="main-content">
         <LuxuryPageHero
           brand="Berkshire Hathaway HomeServices · Dr. Jan Duffy"
           h1="Why does Berkshire Hathaway HomeServices matter when you are finding a home?"
