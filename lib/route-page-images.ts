@@ -39,7 +39,10 @@ function fileExists(publicPath: string): boolean {
 }
 
 /** Visual topic hint for image generation scripts / prompts */
-export function imagePromptForPath(pathname: string, slot: PageImageSlot): string {
+export function imagePromptForPath(
+  pathname: string,
+  slot: PageImageSlot,
+): string {
   const slug = pathnameToImageSlug(pathname);
   const base =
     "Photorealistic luxury real estate marketing photo, southwestern Nevada desert light, no people, no text, no logos, fair housing safe (architecture and amenities only).";
@@ -47,13 +50,17 @@ export function imagePromptForPath(pathname: string, slot: PageImageSlot): strin
     hero: "Wide cinematic exterior or aerial neighborhood establishing shot.",
     "section-1": "Kitchen or great room interior with natural light.",
     "section-2": "Pool patio, desert landscaping, or mountain backdrop.",
-    "section-3": "Entry, office nook with home-buying paperwork props (no readable text), or garage/courtyard detail.",
+    "section-3":
+      "Entry, office nook with home-buying paperwork props (no readable text), or garage/courtyard detail.",
   };
 
   const topic = slug
     .replace(/-/g, " ")
     .replace(/home/, "Las Vegas luxury home search")
-    .replace(/55 plus communities/, "active adult clubhouse and desert community");
+    .replace(
+      /55 plus communities/,
+      "active adult clubhouse and desert community",
+    );
 
   return `${base} Theme: ${topic}. ${slotFocus[slot]}`;
 }

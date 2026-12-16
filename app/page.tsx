@@ -17,7 +17,10 @@ import {
   serviceMarkets,
   agentStats,
 } from "@/lib/site-config";
-import { PAGE_IMAGES } from "@/lib/page-images";
+import {
+  getPageImage,
+  pageImagePublicPath,
+} from "@/lib/route-page-images";
 import { getSiteUrl } from "@/lib/site-url";
 import { generateFAQSchema } from "@/lib/schema";
 import { openGraphFields, twitterCardFields } from "@/lib/share-metadata";
@@ -120,8 +123,8 @@ export default function Home() {
             </div>
             <div className="relative aspect-[4/5] overflow-hidden bg-stone-200">
               <Image
-                src={PAGE_IMAGES.agentPortrait.src}
-                alt={PAGE_IMAGES.agentPortrait.alt}
+                src={pageImagePublicPath("/", "section-1")}
+                alt={getPageImage("/", "section-2").alt}
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 40vw"
@@ -160,8 +163,8 @@ export default function Home() {
 
         <section className="relative py-20 md:py-24 text-white overflow-hidden">
           <Image
-            src={PAGE_IMAGES.desertEstate.src}
-            alt={PAGE_IMAGES.desertEstate.alt}
+            src={pageImagePublicPath("/", "section-3")}
+            alt={getPageImage("/", "hero").alt}
             fill
             className="object-cover"
             sizes="100vw"
@@ -206,8 +209,8 @@ export default function Home() {
           <div className="container mx-auto max-w-6xl px-4 grid md:grid-cols-2 gap-10 items-center">
             <div className="relative aspect-[16/11] overflow-hidden bg-stone-200">
               <Image
-                src={PAGE_IMAGES.modernInterior.src}
-                alt={PAGE_IMAGES.modernInterior.alt}
+                src={pageImagePublicPath("/", "section-1")}
+                alt={getPageImage("/", "section-2").alt}
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 50vw"

@@ -11,7 +11,10 @@ import NapStrip from "@/components/sections/NapStrip";
 import CalendlyButton from "@/components/calendly/CalendlyButton";
 import { pageMetadata } from "@/lib/page-metadata";
 import { agentInfo, agentStats } from "@/lib/site-config";
-import { PAGE_IMAGES } from "@/lib/page-images";
+import {
+  getPageImage,
+  pageImagePublicPath,
+} from "@/lib/route-page-images";
 import { CALENDLY_EVENTS } from "@/lib/calendly";
 import { generateFAQSchema } from "@/lib/schema";
 
@@ -127,8 +130,8 @@ export default function HomeValuationPage() {
             </div>
             <div className="relative aspect-[4/5] overflow-hidden bg-stone-200">
               <Image
-                src={PAGE_IMAGES.mission.src}
-                alt={PAGE_IMAGES.mission.alt}
+                src={pageImagePublicPath("/home-valuation", "section-1")}
+                alt={getPageImage("/home-valuation", "section-2").alt}
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 40vw"
@@ -199,8 +202,8 @@ export default function HomeValuationPage() {
           <div className="container mx-auto max-w-6xl px-4 grid md:grid-cols-2 gap-10 items-center">
             <div className="relative aspect-[16/11] overflow-hidden bg-stone-200">
               <Image
-                src={PAGE_IMAGES.services.src}
-                alt={PAGE_IMAGES.services.alt}
+                src={pageImagePublicPath("/home-valuation", "section-3")}
+                alt={getPageImage("/home-valuation", "hero").alt}
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 50vw"

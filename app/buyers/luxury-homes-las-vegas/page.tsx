@@ -9,7 +9,10 @@ import HomeFindingQuestions from "@/components/sections/HomeFindingQuestions";
 import CalendlyTrio from "@/components/calendly/CalendlyTrio";
 import NapStrip from "@/components/sections/NapStrip";
 import { agentInfo, agentStats, uniquenessPoints } from "@/lib/site-config";
-import { PAGE_IMAGES } from "@/lib/page-images";
+import {
+  getPageImage,
+  pageImagePublicPath,
+} from "@/lib/route-page-images";
 import { getSiteUrl } from "@/lib/site-url";
 import { generateFAQSchema } from "@/lib/schema";
 
@@ -146,8 +149,8 @@ export default function LuxuryHomesLasVegasBuyersPage() {
             </div>
             <div className="relative aspect-[4/5] overflow-hidden bg-stone-200">
               <Image
-                src={PAGE_IMAGES.luxuryExterior.src}
-                alt={PAGE_IMAGES.luxuryExterior.alt}
+                src={pageImagePublicPath("/buyers/luxury-homes-las-vegas", "section-1")}
+                alt={getPageImage("/buyers/luxury-homes-las-vegas", "section-2").alt}
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 40vw"
@@ -192,8 +195,8 @@ export default function LuxuryHomesLasVegasBuyersPage() {
 
         <section className="relative py-20 text-white overflow-hidden">
           <Image
-            src={PAGE_IMAGES.modernInterior.src}
-            alt={PAGE_IMAGES.modernInterior.alt}
+            src={pageImagePublicPath("/buyers/luxury-homes-las-vegas", "section-3")}
+            alt={getPageImage("/buyers/luxury-homes-las-vegas", "hero").alt}
             fill
             className="object-cover"
             sizes="100vw"

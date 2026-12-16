@@ -10,7 +10,10 @@ import NapStrip from "@/components/sections/NapStrip";
 import SchemaScript from "@/components/SchemaScript";
 import { pageMetadata } from "@/lib/page-metadata";
 import { agentInfo, coreHomeFindingFaqs, officeInfo } from "@/lib/site-config";
-import { PAGE_IMAGES } from "@/lib/page-images";
+import {
+  getPageImage,
+  pageImagePublicPath,
+} from "@/lib/route-page-images";
 import {
   generateBreadcrumbSchema,
   generateFAQSchema,
@@ -179,8 +182,8 @@ export default function FAQPage() {
             </div>
             <div className="relative aspect-[16/11] overflow-hidden bg-stone-200">
               <Image
-                src={PAGE_IMAGES.services.src}
-                alt={PAGE_IMAGES.services.alt}
+                src={pageImagePublicPath("/faq", "section-1")}
+                alt={getPageImage("/faq", "section-2").alt}
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -216,8 +219,8 @@ export default function FAQPage() {
 
         <section className="relative py-20 text-white overflow-hidden">
           <Image
-            src={PAGE_IMAGES.desertEstate.src}
-            alt={PAGE_IMAGES.desertEstate.alt}
+            src={pageImagePublicPath("/faq", "section-3")}
+            alt={getPageImage("/faq", "hero").alt}
             fill
             className="object-cover"
             sizes="100vw"

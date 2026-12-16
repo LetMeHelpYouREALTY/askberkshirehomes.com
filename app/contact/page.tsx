@@ -10,7 +10,10 @@ import CalendlyTrio from "@/components/calendly/CalendlyTrio";
 import NapStrip from "@/components/sections/NapStrip";
 import { pageMetadata } from "@/lib/page-metadata";
 import { agentInfo, officeInfo } from "@/lib/site-config";
-import { PAGE_IMAGES } from "@/lib/page-images";
+import {
+  getPageImage,
+  pageImagePublicPath,
+} from "@/lib/route-page-images";
 
 export const metadata: Metadata = pageMetadata({
   path: "/contact",
@@ -175,8 +178,8 @@ export default function ContactPage() {
             <div className="space-y-6">
               <div className="relative aspect-[16/11] overflow-hidden bg-stone-200">
                 <Image
-                  src={PAGE_IMAGES.agentPortrait.src}
-                  alt={PAGE_IMAGES.agentPortrait.alt}
+                  src={pageImagePublicPath("/contact", "section-1")}
+                  alt={getPageImage("/contact", "section-2").alt}
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"

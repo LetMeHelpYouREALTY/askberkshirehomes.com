@@ -10,7 +10,10 @@ import CalendlyTrio from "@/components/calendly/CalendlyTrio";
 import NapStrip from "@/components/sections/NapStrip";
 import { pageMetadata } from "@/lib/page-metadata";
 import { agentInfo, agentStats } from "@/lib/site-config";
-import { PAGE_IMAGES } from "@/lib/page-images";
+import {
+  getPageImage,
+  pageImagePublicPath,
+} from "@/lib/route-page-images";
 
 export const metadata: Metadata = pageMetadata({
   path: "/sellers",
@@ -155,8 +158,8 @@ export default function SellersPage() {
             </div>
             <div className="relative aspect-[4/5] overflow-hidden bg-stone-200">
               <Image
-                src={PAGE_IMAGES.desertEstate.src}
-                alt={PAGE_IMAGES.desertEstate.alt}
+                src={pageImagePublicPath("/sellers", "section-1")}
+                alt={getPageImage("/sellers", "section-2").alt}
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 40vw"
@@ -214,8 +217,8 @@ export default function SellersPage() {
 
         <section className="relative py-20 md:py-24 text-white overflow-hidden">
           <Image
-            src={PAGE_IMAGES.modernInterior.src}
-            alt={PAGE_IMAGES.modernInterior.alt}
+            src={pageImagePublicPath("/sellers", "section-3")}
+            alt={getPageImage("/sellers", "hero").alt}
             fill
             className="object-cover"
             sizes="100vw"

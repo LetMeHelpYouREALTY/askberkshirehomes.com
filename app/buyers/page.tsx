@@ -14,7 +14,10 @@ import {
   coreHomeFindingFaqs,
   uniquenessPoints,
 } from "@/lib/site-config";
-import { PAGE_IMAGES } from "@/lib/page-images";
+import {
+  getPageImage,
+  pageImagePublicPath,
+} from "@/lib/route-page-images";
 import { getSiteUrl } from "@/lib/site-url";
 import { generateFAQSchema } from "@/lib/schema";
 
@@ -163,8 +166,8 @@ export default function BuyersPage() {
             </div>
             <div className="relative aspect-[4/5] overflow-hidden bg-stone-200">
               <Image
-                src={PAGE_IMAGES.agentPortrait.src}
-                alt={PAGE_IMAGES.agentPortrait.alt}
+                src={pageImagePublicPath("/buyers", "section-1")}
+                alt={getPageImage("/buyers", "section-2").alt}
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 40vw"
@@ -227,8 +230,8 @@ export default function BuyersPage() {
 
         <section className="relative py-20 md:py-24 text-white overflow-hidden">
           <Image
-            src={PAGE_IMAGES.desertEstate.src}
-            alt={PAGE_IMAGES.desertEstate.alt}
+            src={pageImagePublicPath("/buyers", "section-3")}
+            alt={getPageImage("/buyers", "hero").alt}
             fill
             className="object-cover"
             sizes="100vw"

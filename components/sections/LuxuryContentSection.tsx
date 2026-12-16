@@ -1,10 +1,7 @@
 import Image from "next/image";
 import { headers } from "next/headers";
 import { PAGE_IMAGES, type PageImageKey } from "@/lib/page-images";
-import {
-  getPageImage,
-  type PageImageSlot,
-} from "@/lib/route-page-images";
+import { getPageImage, type PageImageSlot } from "@/lib/route-page-images";
 
 type LuxuryContentSectionProps = {
   h2: string;

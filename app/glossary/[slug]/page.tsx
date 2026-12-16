@@ -121,7 +121,6 @@ export default async function GlossaryTermPage({
           brand="Dr. Jan Duffy · Berkshire Hathaway HomeServices"
           h1={term.term}
           subhead={term.shortDefinition}
-
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",
@@ -136,7 +135,6 @@ export default async function GlossaryTermPage({
           priceMax="2500000"
         />
 
-        
         <LuxuryContentSection
           sectionIndex={0}
           h2={`What ${term.term} means for your Nevada purchase`}

@@ -16,7 +16,10 @@ import {
   uniquenessPoints,
   serviceMarkets,
 } from "@/lib/site-config";
-import { PAGE_IMAGES } from "@/lib/page-images";
+import {
+  getPageImage,
+  pageImagePublicPath,
+} from "@/lib/route-page-images";
 import { getSiteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = pageMetadata({
@@ -151,8 +154,8 @@ export default function AboutPage() {
             </div>
             <div className="relative aspect-[4/5] overflow-hidden bg-stone-200">
               <Image
-                src={PAGE_IMAGES.story.src}
-                alt={PAGE_IMAGES.story.alt}
+                src={pageImagePublicPath("/about", "section-1")}
+                alt={getPageImage("/about", "section-2").alt}
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 40vw"
@@ -191,8 +194,8 @@ export default function AboutPage() {
 
         <section className="relative py-20 md:py-24 text-white overflow-hidden">
           <Image
-            src={PAGE_IMAGES.mission.src}
-            alt={PAGE_IMAGES.mission.alt}
+            src={pageImagePublicPath("/about", "section-3")}
+            alt={getPageImage("/about", "hero").alt}
             fill
             className="object-cover"
             sizes="100vw"
@@ -242,8 +245,8 @@ export default function AboutPage() {
           <div className="container mx-auto max-w-6xl px-4 grid md:grid-cols-2 gap-10 items-center">
             <div className="relative aspect-[16/11] overflow-hidden bg-stone-200">
               <Image
-                src={PAGE_IMAGES.modernInterior.src}
-                alt={PAGE_IMAGES.modernInterior.alt}
+                src={pageImagePublicPath("/about", "section-1")}
+                alt={getPageImage("/about", "section-2").alt}
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 50vw"

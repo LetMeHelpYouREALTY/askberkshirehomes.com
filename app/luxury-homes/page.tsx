@@ -14,7 +14,10 @@ import {
   serviceMarkets,
   uniquenessPoints,
 } from "@/lib/site-config";
-import { PAGE_IMAGES } from "@/lib/page-images";
+import {
+  getPageImage,
+  pageImagePublicPath,
+} from "@/lib/route-page-images";
 import { getSiteUrl } from "@/lib/site-url";
 import { generateFAQSchema } from "@/lib/schema";
 
@@ -115,8 +118,8 @@ export default function LuxuryHomesPage() {
           <div className="container mx-auto max-w-6xl px-4 grid lg:grid-cols-2 gap-12 items-center">
             <div className="relative aspect-[4/5] overflow-hidden bg-stone-200">
               <Image
-                src={PAGE_IMAGES.agentPortrait.src}
-                alt={PAGE_IMAGES.agentPortrait.alt}
+                src={pageImagePublicPath("/luxury-homes", "section-1")}
+                alt={getPageImage("/luxury-homes", "section-2").alt}
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 40vw"
@@ -226,8 +229,8 @@ export default function LuxuryHomesPage() {
             </div>
             <div className="relative aspect-[16/11] overflow-hidden bg-stone-200">
               <Image
-                src={PAGE_IMAGES.modernInterior.src}
-                alt={PAGE_IMAGES.modernInterior.alt}
+                src={pageImagePublicPath("/luxury-homes", "section-3")}
+                alt={getPageImage("/luxury-homes", "hero").alt}
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 50vw"

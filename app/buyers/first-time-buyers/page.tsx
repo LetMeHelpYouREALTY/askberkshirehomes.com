@@ -9,7 +9,10 @@ import HomeFindingQuestions from "@/components/sections/HomeFindingQuestions";
 import CalendlyTrio from "@/components/calendly/CalendlyTrio";
 import NapStrip from "@/components/sections/NapStrip";
 import { agentInfo, agentStats } from "@/lib/site-config";
-import { PAGE_IMAGES } from "@/lib/page-images";
+import {
+  getPageImage,
+  pageImagePublicPath,
+} from "@/lib/route-page-images";
 import { getSiteUrl } from "@/lib/site-url";
 import { generateFAQSchema } from "@/lib/schema";
 
@@ -120,8 +123,8 @@ export default function FirstTimeBuyersPage() {
           <div className="container mx-auto max-w-6xl px-4 grid lg:grid-cols-2 gap-12 items-center">
             <div className="relative aspect-[16/11] overflow-hidden bg-stone-200 order-2 lg:order-1">
               <Image
-                src={PAGE_IMAGES.mission.src}
-                alt={PAGE_IMAGES.mission.alt}
+                src={pageImagePublicPath("/buyers/first-time-buyers", "section-1")}
+                alt={getPageImage("/buyers/first-time-buyers", "section-2").alt}
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -199,8 +202,8 @@ export default function FirstTimeBuyersPage() {
             </div>
             <div className="relative aspect-[16/11] overflow-hidden bg-stone-200">
               <Image
-                src={PAGE_IMAGES.services.src}
-                alt={PAGE_IMAGES.services.alt}
+                src={pageImagePublicPath("/buyers/first-time-buyers", "section-3")}
+                alt={getPageImage("/buyers/first-time-buyers", "hero").alt}
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 50vw"
