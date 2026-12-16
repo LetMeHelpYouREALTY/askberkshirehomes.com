@@ -123,7 +123,7 @@ export default function NeighborhoodsPage() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Where should you find a home in Las Vegas?"
           subhead="Neighborhood fit before the showing marathon — Dr. Jan Duffy answers Summerlin, Henderson, The Ridges, and more with Berkshire Hathaway HomeServices representation across NV, CA, and AZ moves."
-          imageKey="services"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

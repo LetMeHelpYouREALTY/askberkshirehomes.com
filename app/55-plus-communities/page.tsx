@@ -103,7 +103,7 @@ export default function Page() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Which 55+ community is the right place to find your next home?"
           subhead="Sun City, Del Webb, Heritage, Solera, Trilogy — Dr. Jan Duffy compares amenities, HOA dues, and inventory before you tour."
-          imageKey="services"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

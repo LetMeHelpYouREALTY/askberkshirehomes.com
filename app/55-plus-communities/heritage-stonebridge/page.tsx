@@ -94,7 +94,7 @@ export default function Page() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Is Heritage at Stonebridge the 55+ fit you are looking for?"
           subhead="A more intimate Summerlin active-adult option — Dr. Jan Duffy compares size, HOA, and inventory before you tour."
-          imageKey="services"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

@@ -73,7 +73,7 @@ export default function HomeValuationPage() {
           brand="Dr. Jan Duffy · Berkshire Hathaway HomeServices"
           h1="What is your Las Vegas home actually worth right now?"
           subhead="Free comps-based valuation from Dr. Jan Duffy — then a listing consultation if you are ready to price, prep, and launch with Berkshire Hathaway HomeServices."
-          imageKey="classicHome"
+
           primaryCta={{
             label: "Book Listing Consultation",
             calendly: "appointment",

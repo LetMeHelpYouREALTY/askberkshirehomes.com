@@ -82,7 +82,7 @@ export default function Page() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="How do you find a Mountains Edge home with the right views and price?"
           subhead="Southwest Las Vegas mountain-view lots and HOA facts — Dr. Jan Duffy helps you shortlist before touring."
-          imageKey="services"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",
@@ -97,18 +97,20 @@ export default function Page() {
           priceMax="1500000"
         />
 
+        
         <LuxuryContentSection
+          sectionIndex={0}
           h2="Views vs interior lots"
-          imageKey="desertEstate"
         >
           <p>
             View premiums are real. Dr. Jan Duffy shows street-level comps so
             you know what the mountain vista actually costs.
           </p>
         </LuxuryContentSection>
+        
         <LuxuryContentSection
+          sectionIndex={1}
           h2="Southwest Las Vegas logistics"
-          imageKey="agentPortrait"
           reverse
           className="bg-stone-50"
         >
@@ -117,9 +119,10 @@ export default function Page() {
             search. She builds the tour route around your work week.
           </p>
         </LuxuryContentSection>
+        
         <LuxuryContentSection
+          sectionIndex={2}
           h2="BHHS buyer representation"
-          imageKey="modernInterior"
         >
           <p>
             One agent, clear answers, RealScout inventory — including support if

@@ -14,6 +14,9 @@ concurrency:
 
 jobs:
   deploy-preview:
+    # Disabled: Vercel Git integration already deploys PR previews for this repo.
+    # A second `vercel deploy --prebuilt` here caused duplicate previews. See docs/VERCEL_DEPLOYMENT_AUDIT.md
+    if: false
     name: Deploy to Vercel Preview
     runs-on: ubuntu-latest
     outputs:

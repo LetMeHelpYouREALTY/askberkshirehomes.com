@@ -94,7 +94,7 @@ export default function Page() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Want Del Webb living at Lake Las Vegas — what should you ask first?"
           subhead="Resort-style 55+ near the lake — Dr. Jan Duffy covers HOA, views, and tour logistics for Henderson buyers."
-          imageKey="services"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

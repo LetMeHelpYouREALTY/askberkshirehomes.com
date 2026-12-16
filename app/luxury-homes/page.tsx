@@ -92,7 +92,7 @@ export default function LuxuryHomesPage() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Find luxury homes with Dr. Jan Duffy"
           subhead="Estates and elevated residences across Las Vegas — with Berkshire Hathaway HomeServices reach when your search includes Nevada, California, or Arizona."
-          imageKey="desertEstate"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

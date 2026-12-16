@@ -1,28 +1,54 @@
 import Image from "next/image";
+import { headers } from "next/headers";
 import { PAGE_IMAGES, type PageImageKey } from "@/lib/page-images";
+import {
+  getPageImage,
+  type PageImageSlot,
+} from "@/lib/route-page-images";
 
 type LuxuryContentSectionProps = {
   h2: string;
   children: React.ReactNode;
+  /** 0-based section index → section-1..3 image for this route */
+  sectionIndex?: number;
+  /** Legacy override */
   imageKey?: PageImageKey;
   imageAlt?: string;
+  pagePath?: string;
   /** Image on right by default; set true for left */
   reverse?: boolean;
   className?: string;
 };
 
+function slotForSectionIndex(index: number): PageImageSlot {
+  if (index <= 0) {
+    return "section-1";
+  }
+  if (index === 1) {
+    return "section-2";
+  }
+  return "section-3";
+}
+
 /**
- * H2 section with supporting luxury photo aligned to the copy (fair housing: architecture/amenities, not people proxies).
+ * H2 section with per-route luxury photo (fair housing: architecture/amenities).
  */
-export default function LuxuryContentSection({
+export default async function LuxuryContentSection({
   h2,
   children,
-  imageKey = "luxuryExterior",
+  sectionIndex = 0,
+  imageKey,
   imageAlt,
+  pagePath: pagePathProp,
   reverse = false,
   className = "bg-white",
 }: LuxuryContentSectionProps) {
-  const image = PAGE_IMAGES[imageKey];
+  const headerList = await headers();
+  const pagePath = pagePathProp ?? headerList.get("x-pathname") ?? "/";
+
+  const image = imageKey
+    ? PAGE_IMAGES[imageKey]
+    : getPageImage(pagePath, slotForSectionIndex(sectionIndex));
   const alt = imageAlt ?? image.alt;
 
   return (

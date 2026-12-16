@@ -9,10 +9,7 @@ import { canonicalForPath } from "@/lib/page-metadata";
 import { getSiteUrl } from "@/lib/site-url";
 import { REALSCOUT_SCRIPT_SRC } from "@/lib/realscout";
 import { generateWebSiteSchema } from "@/lib/schema";
-import {
-  openGraphFields,
-  twitterCardFields,
-} from "@/lib/share-metadata";
+import { openGraphFields, twitterCardFields } from "@/lib/share-metadata";
 
 const display = Cormorant_Garamond({
   subsets: ["latin"],
@@ -59,10 +56,7 @@ export async function generateMetadata(): Promise<Metadata> {
       url: canonical,
       siteName: `${siteConfig.name} · Dr. Jan Duffy`,
     }),
-    twitter: twitterCardFields(
-      siteConfig.pageTitle,
-      siteConfig.description,
-    ),
+    twitter: twitterCardFields(siteConfig.pageTitle, siteConfig.description),
   };
 }
 

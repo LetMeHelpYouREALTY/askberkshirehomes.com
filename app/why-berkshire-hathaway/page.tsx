@@ -93,7 +93,7 @@ export default function WhyBerkshireHathawayPage() {
           brand="Berkshire Hathaway HomeServices · Dr. Jan Duffy"
           h1="Why does Berkshire Hathaway HomeServices matter when you are finding a home?"
           subhead="Brand reach and ethics infrastructure behind Dr. Jan Duffy — so Las Vegas, Nevada, California, and Arizona buyers get local execution plus network support."
-          imageKey="story"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

@@ -91,7 +91,7 @@ export default function Page() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="How do you find a home in Solera at Anthem?"
           subhead="Guard-gated Henderson 55+ living — Dr. Jan Duffy explains scale, HOA, and how it compares to larger Sun City options."
-          imageKey="services"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

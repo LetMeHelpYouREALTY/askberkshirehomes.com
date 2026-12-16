@@ -4,16 +4,16 @@
 
 ## Production (single project — correct)
 
-| Item | Value |
-|------|--------|
-| **Project** | `askberkshirehomes-com` (`prj_FDqsnwV5fpGwmCKg5fnu8jQ4OMAi`) |
+| Item                   | Value                                                                            |
+| ---------------------- | -------------------------------------------------------------------------------- |
+| **Project**            | `askberkshirehomes-com` (`prj_FDqsnwV5fpGwmCKg5fnu8jQ4OMAi`)                     |
 | **Production domains** | `www.askberkshirehomes.com` (primary), apex `askberkshirehomes.com` → 308 to www |
-| **Git** | `LetMeHelpYouREALTY/askberkshirehomes.com` — production branch **`main`** |
+| **Git**                | `LetMeHelpYouREALTY/askberkshirehomes.com` — production branch **`main`**        |
 
 ## Not a duplicate of askberkshirehomes
 
-| Project | Domains | Notes |
-|---------|---------|--------|
+| Project                 | Domains                     | Notes                                         |
+| ----------------------- | --------------------------- | --------------------------------------------- |
 | `heyberkshirehomes.com` | `www.heyberkshirehomes.com` | Sister brand / different site — keep separate |
 
 ## Why you see “double” deployments

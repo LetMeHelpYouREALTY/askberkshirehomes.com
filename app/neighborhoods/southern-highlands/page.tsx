@@ -83,7 +83,7 @@ export default function Page() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Want a Southern Highlands home — which questions come first?"
           subhead="Golf, gate, and mountain-view premiums explained by Dr. Jan Duffy before you tour southwest Las Vegas luxury inventory."
-          imageKey="desertEstate"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",
@@ -98,9 +98,10 @@ export default function Page() {
           priceMax="4000000"
         />
 
+        
         <LuxuryContentSection
+          sectionIndex={0}
           h2="Southern Highlands buyer checklist"
-          imageKey="desertEstate"
         >
           <p>
             Ask about golf memberships, gate structure, HOA caps, and drive time
@@ -108,9 +109,10 @@ export default function Page() {
             shortlist.
           </p>
         </LuxuryContentSection>
+        
         <LuxuryContentSection
+          sectionIndex={1}
           h2="Luxury without guessing comps"
-          imageKey="agentPortrait"
           reverse
           className="bg-stone-50"
         >
@@ -119,9 +121,10 @@ export default function Page() {
             streets. BHHS comps keep offers grounded.
           </p>
         </LuxuryContentSection>
+        
         <LuxuryContentSection
+          sectionIndex={2}
           h2="Personal representation"
-          imageKey="modernInterior"
         >
           <p>
             Strategy stays with Dr. Jan — ideal when you are relocating from

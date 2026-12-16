@@ -69,7 +69,7 @@ export default function Page() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Should you buy new construction — or is resale the smarter find?"
           subhead="Dr. Jan Duffy compares builder incentives, lot premiums, and timelines so you hire representation before you fall for a model home."
-          imageKey="modernInterior"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

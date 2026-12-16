@@ -70,7 +70,7 @@ export default function Page() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="What do today’s Las Vegas market trends mean for finding a home?"
           subhead="Dr. Jan Duffy turns migration, inventory, and rate noise into a clear buyer plan — Berkshire Hathaway HomeServices guidance for Nevada, California, and Arizona searches."
-          imageKey="modernInterior"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

@@ -70,7 +70,7 @@ export default function Page() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="How do you search Las Vegas homes for sale without wasting weekends?"
           subhead="Live MLS inventory first — then Dr. Jan Duffy turns filters into a showing plan with Berkshire Hathaway HomeServices representation."
-          imageKey="luxuryExterior"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

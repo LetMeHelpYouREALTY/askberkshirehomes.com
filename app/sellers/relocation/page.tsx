@@ -59,7 +59,7 @@ export default function SellerRelocationPage() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Selling because you are relocating — what is the first question?"
           subhead="Timeline, pricing, and Berkshire Hathaway HomeServices referrals answered by Dr. Jan Duffy for California, Arizona, and beyond."
-          imageKey="desertEstate"
+
           primaryCta={{
             label: "Book Listing Appointment",
             calendly: "appointment",

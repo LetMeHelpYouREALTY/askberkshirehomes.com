@@ -84,7 +84,7 @@ export default function Page() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="How do you find the right home in Henderson?"
           subhead="Compare Green Valley, Anthem, Inspirada, and Lake Las Vegas with Dr. Jan Duffy — clear answers on price, HOAs, and commute before you book showings."
-          imageKey="services"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",
@@ -99,9 +99,10 @@ export default function Page() {
           priceMax="2500000"
         />
 
+        
         <LuxuryContentSection
+          sectionIndex={0}
           h2="Henderson vs Las Vegas — what buyers need to know"
-          imageKey="desertEstate"
         >
           <p>
             Henderson often means different city services, HOA structures, and
@@ -110,9 +111,10 @@ export default function Page() {
             brochure.
           </p>
         </LuxuryContentSection>
+        
         <LuxuryContentSection
+          sectionIndex={1}
           h2="Master-planned options without the guesswork"
-          imageKey="agentPortrait"
           reverse
           className="bg-stone-50"
         >
@@ -122,9 +124,10 @@ export default function Page() {
             comps and builder vs resale tradeoffs before you write an offer.
           </p>
         </LuxuryContentSection>
+        
         <LuxuryContentSection
+          sectionIndex={2}
           h2="Why Dr. Jan for Henderson searches"
-          imageKey="modernInterior"
         >
           <p>
             She keeps strategy, showings, and offer review with one agent.

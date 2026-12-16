@@ -69,7 +69,7 @@ export default function Page() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="What changed this month for buyers finding a Las Vegas home?"
           subhead="A concise update from Dr. Jan Duffy — inventory shifts, pricing texture, and where to focus your next tours."
-          imageKey="classicHome"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

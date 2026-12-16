@@ -20,10 +20,7 @@ import {
 import { PAGE_IMAGES } from "@/lib/page-images";
 import { getSiteUrl } from "@/lib/site-url";
 import { generateFAQSchema } from "@/lib/schema";
-import {
-  openGraphFields,
-  twitterCardFields,
-} from "@/lib/share-metadata";
+import { openGraphFields, twitterCardFields } from "@/lib/share-metadata";
 
 const siteUrl = getSiteUrl();
 
@@ -37,10 +34,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: `${siteConfig.name} · Dr. Jan Duffy`,
   }),
-  twitter: twitterCardFields(
-    siteConfig.pageTitle,
-    siteConfig.description,
-  ),
+  twitter: twitterCardFields(siteConfig.pageTitle, siteConfig.description),
 };
 
 const homepageFaqs = [
@@ -83,7 +77,7 @@ export default function Home() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1={siteConfig.h1}
           subhead="Hyper-focused answers for buyers searching Las Vegas, Nevada, California, and Arizona — with Berkshire Hathaway HomeServices representation that stays personal."
-          imageKey="luxuryExterior"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

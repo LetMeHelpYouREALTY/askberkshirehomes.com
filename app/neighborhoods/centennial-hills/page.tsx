@@ -83,7 +83,7 @@ export default function Page() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="How do you find a Centennial Hills home that fits your commute?"
           subhead="Northwest Las Vegas parks, medical corridor access, and price bands — Dr. Jan Duffy shortlists before you tour."
-          imageKey="classicHome"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",
@@ -98,9 +98,10 @@ export default function Page() {
           priceMax="1500000"
         />
 
+        
         <LuxuryContentSection
+          sectionIndex={0}
           h2="Commute and daily logistics"
-          imageKey="desertEstate"
         >
           <p>
             Centennial Hills buyers care about the 215, Centennial Hills
@@ -108,9 +109,10 @@ export default function Page() {
             more than brochure language.
           </p>
         </LuxuryContentSection>
+        
         <LuxuryContentSection
+          sectionIndex={1}
           h2="Solid mid-market inventory"
-          imageKey="agentPortrait"
           reverse
           className="bg-stone-50"
         >
@@ -119,9 +121,10 @@ export default function Page() {
             comps protect you on bidding strategy.
           </p>
         </LuxuryContentSection>
+        
         <LuxuryContentSection
+          sectionIndex={2}
           h2="One agent through closing"
-          imageKey="modernInterior"
         >
           <p>
             Dr. Jan Duffy stays on your search from consultation through offer —

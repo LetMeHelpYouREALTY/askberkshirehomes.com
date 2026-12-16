@@ -58,7 +58,7 @@ export default function MoveUpPage() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Moving up in Las Vegas — how do you sell and buy without gaps?"
           subhead="One Berkshire Hathaway HomeServices agent for both sides: Dr. Jan Duffy on equity, contingencies, and the next address."
-          imageKey="modernInterior"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

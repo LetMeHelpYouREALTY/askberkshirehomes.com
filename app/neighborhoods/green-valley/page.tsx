@@ -83,7 +83,7 @@ export default function Page() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Searching for a Green Valley home — what should you ask first?"
           subhead="Dr. Jan Duffy helps buyers weigh Green Valley Ranch, The District access, and HOA packages before touring Henderson inventory."
-          imageKey="classicHome"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",
@@ -98,9 +98,10 @@ export default function Page() {
           priceMax="2000000"
         />
 
+        
         <LuxuryContentSection
+          sectionIndex={0}
           h2="Green Valley fit questions"
-          imageKey="desertEstate"
         >
           <p>
             Buyers usually ask about lot size, remodel vintage, golf proximity,
@@ -109,9 +110,10 @@ export default function Page() {
             process.
           </p>
         </LuxuryContentSection>
+        
         <LuxuryContentSection
+          sectionIndex={1}
           h2="Resale vs newer product"
-          imageKey="agentPortrait"
           reverse
           className="bg-stone-50"
         >
@@ -121,9 +123,10 @@ export default function Page() {
             overpaying for cosmetic updates that do not move appraisal.
           </p>
         </LuxuryContentSection>
+        
         <LuxuryContentSection
+          sectionIndex={2}
           h2="Local agent, BHHS reach"
-          imageKey="modernInterior"
         >
           <p>
             Hire Dr. Jan when you want one agent for strategy and tours, plus

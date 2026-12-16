@@ -103,7 +103,7 @@ export default function CaliforniaRelocatorPage() {
           brand="Dr. Jan Duffy · Berkshire Hathaway HomeServices"
           h1="How do California buyers find the right Las Vegas home?"
           subhead="Equity mapping, Nevada logistics, and a Berkshire Hathaway HomeServices agent who answers the hard questions before you book flights for tours."
-          imageKey="modernInterior"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

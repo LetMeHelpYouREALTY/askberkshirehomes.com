@@ -58,7 +58,7 @@ export default function DivorceProbatePage() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Divorce or probate sale — who should guide the listing?"
           subhead="Discreet, process-driven representation from Dr. Jan Duffy at Berkshire Hathaway HomeServices Nevada Properties."
-          imageKey="mission"
+
           primaryCta={{
             label: "Book Private Appointment",
             calendly: "appointment",

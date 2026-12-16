@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { getSiteUrl } from "@/lib/site-url";
 import { siteConfig } from "@/lib/site-config";
-import {
-  openGraphFields,
-  twitterCardFields,
-} from "@/lib/share-metadata";
+import { openGraphFields, twitterCardFields } from "@/lib/share-metadata";
+import { pageThemeDescription } from "@/lib/site-theme";
 
 /** Self-referencing canonical + og:url for a path on askberkshirehomes.com */
 export function pageMetadata({
@@ -21,10 +19,11 @@ export function pageMetadata({
   const base = getSiteUrl();
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   const canonical = normalizedPath === "/" ? base : `${base}${normalizedPath}`;
+  const fullDescription = pageThemeDescription(description);
 
   return {
     title,
-    description,
+    description: fullDescription,
     ...(keywords ? { keywords } : {}),
     alternates: { canonical },
     robots: {
@@ -34,11 +33,11 @@ export function pageMetadata({
     },
     openGraph: openGraphFields({
       title,
-      description,
+      description: fullDescription,
       url: canonical,
       siteName: `${siteConfig.name} · Dr. Jan Duffy`,
     }),
-    twitter: twitterCardFields(title, description),
+    twitter: twitterCardFields(title, fullDescription),
   };
 }
 

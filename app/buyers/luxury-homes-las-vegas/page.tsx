@@ -96,7 +96,7 @@ export default function LuxuryHomesLasVegasBuyersPage() {
           brand="Dr. Jan Duffy · Berkshire Hathaway HomeServices"
           h1="How do you find the right luxury home in Las Vegas?"
           subhead="Private tours, street-level comps, and Berkshire Hathaway HomeServices representation for $1M+ buyers — including California and Arizona relocators."
-          imageKey="desertEstate"
+
           primaryCta={{
             label: "Book Luxury Buyer Consultation",
             calendly: "buyerConsultation",

@@ -94,7 +94,7 @@ export default function Page() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Searching for Trilogy at Summerlin — is resort-style 55+ worth it?"
           subhead="Luxury active-adult amenities and contemporary plans — Dr. Jan Duffy helps you weigh dues against lifestyle before touring."
-          imageKey="services"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

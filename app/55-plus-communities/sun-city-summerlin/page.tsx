@@ -97,7 +97,7 @@ export default function Page() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Looking for a 55+ home in Sun City Summerlin — where do you start?"
           subhead="Nevada’s largest active-adult community decoded by Dr. Jan Duffy — golf, rec centers, HOA fees, and live MLS before you tour."
-          imageKey="services"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

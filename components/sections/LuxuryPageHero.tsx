@@ -1,18 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
+import { headers } from "next/headers";
 import { Phone } from "lucide-react";
 import { agentInfo } from "@/lib/site-config";
 import { PAGE_IMAGES, type PageImageKey } from "@/lib/page-images";
+import { getPageImage } from "@/lib/route-page-images";
 import { CALENDLY_EVENTS } from "@/lib/calendly";
 import CalendlyButton from "@/components/calendly/CalendlyButton";
 
-type LuxuryPageHeroProps = {
+export type LuxuryPageHeroProps = {
   brand?: string;
   h1: string;
   subhead: string;
+  /** Legacy override — prefer per-route hero under /Image/pages/ */
   imageKey?: PageImageKey;
   imageSrc?: string;
   imageAlt?: string;
+  /** Optional pathname when not available via middleware (e.g. tests) */
+  pagePath?: string;
   primaryCta?: {
     label: string;
     href?: string;
@@ -21,23 +26,53 @@ type LuxuryPageHeroProps = {
   secondaryCta?: { label: string; href: string };
 };
 
-/** Full-bleed hero with photography always visible under a readable gradient. */
-export default function LuxuryPageHero({
-  brand = "Dr. Jan Duffy · Berkshire Hathaway HomeServices",
-  h1,
-  subhead,
-  imageKey = "luxuryExterior",
+function resolveHeroImage({
+  pagePath,
   imageSrc,
   imageAlt,
-  primaryCta = {
-    label: "Book Buyer Consultation",
-    calendly: "buyerConsultation",
-  },
-  secondaryCta,
-}: LuxuryPageHeroProps) {
-  const image = imageSrc
-    ? { src: imageSrc, alt: imageAlt ?? h1 }
-    : PAGE_IMAGES[imageKey];
+  imageKey,
+  h1,
+}: Pick<
+  LuxuryPageHeroProps,
+  "pagePath" | "imageSrc" | "imageAlt" | "imageKey" | "h1"
+>) {
+  if (imageSrc) {
+    return { src: imageSrc, alt: imageAlt ?? h1 };
+  }
+  if (imageKey) {
+    const img = PAGE_IMAGES[imageKey];
+    return { src: img.src, alt: imageAlt ?? img.alt };
+  }
+  const path = pagePath ?? "/";
+  return getPageImage(path, "hero");
+}
+
+/** Full-bleed hero with per-route photography under /public/Image/pages/. */
+export default async function LuxuryPageHero(props: LuxuryPageHeroProps) {
+  const {
+    brand = "Dr. Jan Duffy · Berkshire Hathaway HomeServices",
+    h1,
+    subhead,
+    imageKey,
+    imageSrc,
+    imageAlt,
+    pagePath: pagePathProp,
+    primaryCta = {
+      label: "Book Buyer Consultation",
+      calendly: "buyerConsultation",
+    },
+    secondaryCta,
+  } = props;
+
+  const headerList = await headers();
+  const pagePath = pagePathProp ?? headerList.get("x-pathname") ?? "/";
+  const image = resolveHeroImage({
+    pagePath,
+    imageSrc,
+    imageAlt,
+    imageKey,
+    h1,
+  });
 
   return (
     <section

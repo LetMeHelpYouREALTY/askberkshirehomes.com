@@ -64,7 +64,7 @@ export default function GoogleBusinessPage() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Looking for Dr. Jan Duffy on Google — what should you verify?"
           subhead="Match NAP, hours, and reviews to Berkshire Hathaway HomeServices Nevada Properties before you book a home search consultation."
-          imageKey="agentPortrait"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

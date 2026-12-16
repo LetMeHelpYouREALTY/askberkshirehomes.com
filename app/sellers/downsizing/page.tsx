@@ -58,7 +58,7 @@ export default function DownsizingPage() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Ready to downsize in Las Vegas — what should you ask first?"
           subhead="Equity, timing, and the next address answered by Dr. Jan Duffy, Berkshire Hathaway HomeServices Nevada Properties."
-          imageKey="classicHome"
+
           primaryCta={{
             label: "Book In-Person Appointment",
             calendly: "appointment",

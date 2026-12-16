@@ -101,7 +101,7 @@ export default function FirstTimeBuyersPage() {
           brand="Dr. Jan Duffy · Berkshire Hathaway HomeServices"
           h1="How do first-time buyers find a home in Las Vegas?"
           subhead="Clear steps on down payment, MLS search, and offers — with Dr. Jan Duffy as your Berkshire Hathaway HomeServices guide from consultation to closing."
-          imageKey="classicHome"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

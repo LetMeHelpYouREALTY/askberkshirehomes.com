@@ -91,7 +91,7 @@ export default function Page() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Can you find full Sun City amenities at a lower price in Aliante?"
           subhead="Dr. Jan Duffy compares Sun City Aliante inventory, HOA fees, and golf access for buyers prioritizing value in North Las Vegas."
-          imageKey="services"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

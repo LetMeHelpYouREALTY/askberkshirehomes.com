@@ -15,6 +15,8 @@ import {
 } from "@/lib/glossary-terms";
 import { agentInfo, siteConfig } from "@/lib/site-config";
 import { getSiteUrl } from "@/lib/site-url";
+import { pageThemeDescription } from "@/lib/site-theme";
+import { openGraphFields, twitterCardFields } from "@/lib/share-metadata";
 
 type GlossaryTermPageProps = {
   params: Promise<{ slug: string }>;
@@ -35,17 +37,19 @@ export async function generateMetadata({
   const siteUrl = getSiteUrl();
   const canonical = `${siteUrl}/glossary/${slug}`;
   const title = `${term.term} — Nevada Real Estate Glossary`;
-  const description = term.shortDefinition;
+  const description = pageThemeDescription(term.shortDefinition);
 
   return {
     title,
     description,
     alternates: { canonical },
-    openGraph: {
+    openGraph: openGraphFields({
       title,
       description,
       url: canonical,
-    },
+      siteName: `${siteConfig.name} · Dr. Jan Duffy`,
+    }),
+    twitter: twitterCardFields(title, description),
   };
 }
 
@@ -117,7 +121,7 @@ export default async function GlossaryTermPage({
           brand="Dr. Jan Duffy · Berkshire Hathaway HomeServices"
           h1={term.term}
           subhead={term.shortDefinition}
-          imageKey="classicHome"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",
@@ -132,9 +136,10 @@ export default async function GlossaryTermPage({
           priceMax="2500000"
         />
 
+        
         <LuxuryContentSection
+          sectionIndex={0}
           h2={`What ${term.term} means for your Nevada purchase`}
-          imageKey="mission"
         >
           <div className="space-y-4">
             {term.body.map((paragraph) => (

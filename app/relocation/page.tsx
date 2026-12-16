@@ -122,7 +122,7 @@ export default function RelocationPage() {
           brand="Dr. Jan Duffy · Berkshire Hathaway HomeServices"
           h1="How do you relocate to Las Vegas without wasting trips?"
           subhead="Home-finding answers for movers from California, Arizona, and beyond — with one Berkshire Hathaway HomeServices agent who owns the Nevada purchase."
-          imageKey="modernInterior"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

@@ -82,7 +82,7 @@ export default function Page() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Looking for an Inspirada home — what do buyers ask first?"
           subhead="Resort-style Henderson living with clear HOA and floor-plan answers from Dr. Jan Duffy before you tour."
-          imageKey="modernInterior"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",
@@ -97,18 +97,20 @@ export default function Page() {
           priceMax="2000000"
         />
 
+        
         <LuxuryContentSection
+          sectionIndex={0}
           h2="Inspirada questions that matter"
-          imageKey="desertEstate"
         >
           <p>
             Pool access rules, solar leases, and lot premiums show up in almost
             every first call. Dr. Jan Duffy gets those answered up front.
           </p>
         </LuxuryContentSection>
+        
         <LuxuryContentSection
+          sectionIndex={1}
           h2="Newer construction nuance"
-          imageKey="agentPortrait"
           reverse
           className="bg-stone-50"
         >
@@ -118,9 +120,10 @@ export default function Page() {
             representation.
           </p>
         </LuxuryContentSection>
+        
         <LuxuryContentSection
+          sectionIndex={2}
           h2="From CA/AZ to Henderson"
-          imageKey="modernInterior"
         >
           <p>
             Relocators often want square footage and amenity access. She models

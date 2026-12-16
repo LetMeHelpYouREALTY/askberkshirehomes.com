@@ -83,7 +83,7 @@ export default function Page() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="How do luxury buyers find a home in The Ridges?"
           subhead="Discretion, comps, and gated-community rules — Dr. Jan Duffy guides Berkshire Hathaway HomeServices clients through Summerlin’s ultra-luxury Ridges villages."
-          imageKey="desertEstate"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",
@@ -98,9 +98,10 @@ export default function Page() {
           priceMax="15000000"
         />
 
+        
         <LuxuryContentSection
+          sectionIndex={0}
           h2="What The Ridges search really requires"
-          imageKey="desertEstate"
         >
           <p>
             Architectural guidelines, guard-gate logistics, and view premiums
@@ -108,9 +109,10 @@ export default function Page() {
             before you tour multimillion-dollar estates.
           </p>
         </LuxuryContentSection>
+        
         <LuxuryContentSection
+          sectionIndex={1}
           h2="Why BHHS for ultra-luxury"
-          imageKey="agentPortrait"
           reverse
           className="bg-stone-50"
         >
@@ -120,9 +122,10 @@ export default function Page() {
             coordinates off-market inquiries when appropriate.
           </p>
         </LuxuryContentSection>
+        
         <LuxuryContentSection
+          sectionIndex={2}
           h2="CA and AZ executives relocating"
-          imageKey="modernInterior"
         >
           <p>
             If you are comparing Nevada estates with California or Arizona

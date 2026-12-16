@@ -94,7 +94,7 @@ export default function Page() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="How do you find the right Sun City Anthem home?"
           subhead="Henderson’s large 55+ community — clubhouse scale, golf, and price bands explained by Dr. Jan Duffy before showings."
-          imageKey="services"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

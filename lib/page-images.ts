@@ -40,8 +40,8 @@ export const PAGE_IMAGES = {
     alt: "Las Vegas area golf-course community and desert landscaping",
   },
   communityLifestyle: {
-    src: "/Image/person_2-min.jpg",
-    alt: "Active-adult community amenities in Southern Nevada",
+    src: "/Image/pages/55-plus-communities/section-2.jpg",
+    alt: "Active-adult community clubhouse and desert landscaping in Southern Nevada",
   },
 } as const;
 

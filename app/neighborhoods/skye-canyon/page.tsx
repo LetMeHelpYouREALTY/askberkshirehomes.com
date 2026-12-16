@@ -83,7 +83,7 @@ export default function Page() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Is Skye Canyon the right place to find your next home?"
           subhead="Newer floor plans, mountain views, and HOA amenities decoded by Dr. Jan Duffy for northwest Las Vegas buyers."
-          imageKey="modernInterior"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",
@@ -98,9 +98,10 @@ export default function Page() {
           priceMax="2000000"
         />
 
+        
         <LuxuryContentSection
+          sectionIndex={0}
           h2="What Skye Canyon buyers ask"
-          imageKey="desertEstate"
         >
           <p>
             Lot premiums, builder vs resale, and commute to the 215 beltway
@@ -108,9 +109,10 @@ export default function Page() {
             model home on the map.
           </p>
         </LuxuryContentSection>
+        
         <LuxuryContentSection
+          sectionIndex={1}
           h2="Modern inventory, disciplined offers"
-          imageKey="agentPortrait"
           reverse
           className="bg-stone-50"
         >
@@ -120,9 +122,10 @@ export default function Page() {
             sharp.
           </p>
         </LuxuryContentSection>
+        
         <LuxuryContentSection
+          sectionIndex={2}
           h2="Relocating from CA or AZ"
-          imageKey="modernInterior"
         >
           <p>
             If you are trading coastal prices for Nevada square footage, she

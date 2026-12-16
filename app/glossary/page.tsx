@@ -33,7 +33,7 @@ export default function GlossaryIndexPage() {
           brand="Dr. Jan Duffy · Berkshire Hathaway HomeServices"
           h1="What do Nevada contract terms mean when you are finding a home?"
           subhead="Plain-language definitions for Las Vegas buyers — so SRPD, SID/LID, and HOA language does not slow your Berkshire Hathaway HomeServices search."
-          imageKey="story"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",
@@ -48,9 +48,10 @@ export default function GlossaryIndexPage() {
           priceMax="3000000"
         />
 
+        
         <LuxuryContentSection
+          sectionIndex={0}
           h2="Why a glossary belongs in your home search"
-          imageKey="mission"
         >
           <p>
             Nevada purchase agreements reference assessments, disclosures, and

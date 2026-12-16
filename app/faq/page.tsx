@@ -149,7 +149,7 @@ export default function FAQPage() {
           brand="Dr. Jan Duffy · Berkshire Hathaway HomeServices"
           h1="What do buyers ask before they hire a home-finding agent?"
           subhead="Direct FAQ answers for Las Vegas, Nevada, California, and Arizona home searches with Dr. Jan Duffy — no fluff, Fair Housing compliant."
-          imageKey="modernInterior"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

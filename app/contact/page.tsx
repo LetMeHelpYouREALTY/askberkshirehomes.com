@@ -80,7 +80,7 @@ export default function ContactPage() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Ready to ask the next home-finding question?"
           subhead="Book a buyer consultation, schedule a home showing, or meet in person at Berkshire Hathaway HomeServices Nevada Properties. Call (702) 842-1192."
-          imageKey="mission"
+
           primaryCta={{
             label: "Book In-Person Appointment",
             calendly: "appointment",

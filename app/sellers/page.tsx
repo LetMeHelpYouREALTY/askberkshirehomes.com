@@ -91,7 +91,7 @@ export default function SellersPage() {
           brand="Dr. Jan Duffy · Berkshire Hathaway HomeServices"
           h1="What should you ask before you list your Las Vegas home?"
           subhead="Pricing, prep, and Berkshire Hathaway HomeServices marketing with Dr. Jan Duffy — so your listing answers buyer questions before they walk through the door."
-          imageKey="classicHome"
+
           primaryCta={{
             label: "Book Listing Consultation",
             calendly: "appointment",

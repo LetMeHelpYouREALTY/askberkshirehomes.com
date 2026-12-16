@@ -105,7 +105,7 @@ export default function AboutPage() {
           brand="Dr. Jan Duffy · Berkshire Hathaway HomeServices"
           h1="Who guides your home search when the questions get specific?"
           subhead="Dr. Jan Duffy answers luxury home-finding questions for Las Vegas, Nevada, California, and Arizona buyers — with Berkshire Hathaway HomeServices reach and one agent who stays on your file."
-          imageKey="agentPortrait"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

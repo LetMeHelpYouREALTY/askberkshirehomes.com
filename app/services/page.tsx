@@ -110,7 +110,7 @@ export default function ServicesPage() {
           brand="Dr. Jan Duffy · Berkshire Hathaway HomeServices"
           h1="Which home-finding service matches the question you have today?"
           subhead="Buying, selling, valuation, luxury search, and CA/AZ relocation — one Berkshire Hathaway HomeServices agent who answers before the tour calendar fills up."
-          imageKey="services"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

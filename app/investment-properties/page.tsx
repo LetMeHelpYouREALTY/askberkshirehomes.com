@@ -69,7 +69,7 @@ export default function Page() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="How do you find a Las Vegas investment property that fits the numbers?"
           subhead="Rent comps, HOA rental rules, and Nevada tax context — Dr. Jan Duffy helps investors shortlist before emotion takes over."
-          imageKey="classicHome"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

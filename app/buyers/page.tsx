@@ -119,7 +119,7 @@ export default function BuyersPage() {
           brand="Dr. Jan Duffy · Berkshire Hathaway HomeServices"
           h1="How do you find the right home in Las Vegas?"
           subhead="Straight answers for buyers searching Las Vegas, Nevada, California, and Arizona — with one Berkshire Hathaway HomeServices agent who stays on the deal."
-          imageKey="modernInterior"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

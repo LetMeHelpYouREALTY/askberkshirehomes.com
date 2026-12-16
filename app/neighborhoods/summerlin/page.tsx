@@ -83,7 +83,7 @@ export default function Page() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="Looking for a home in Summerlin — where do you start?"
           subhead="Dr. Jan Duffy answers Summerlin village fit, HOA rules, and price bands before you tour — Berkshire Hathaway HomeServices representation for Las Vegas buyers and CA/AZ relocators."
-          imageKey="luxuryExterior"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",
@@ -98,9 +98,10 @@ export default function Page() {
           priceMax="5000000"
         />
 
+        
         <LuxuryContentSection
+          sectionIndex={0}
           h2="What buyers ask about Summerlin villages"
-          imageKey="desertEstate"
         >
           <p>
             Summerlin spans distinct villages near Red Rock Canyon and Downtown
@@ -109,9 +110,10 @@ export default function Page() {
             mismatched tours.
           </p>
         </LuxuryContentSection>
+        
         <LuxuryContentSection
+          sectionIndex={1}
           h2="Why hire Dr. Jan for a Summerlin search"
-          imageKey="agentPortrait"
           reverse
           className="bg-stone-50"
         >
@@ -122,9 +124,10 @@ export default function Page() {
             when your search crosses state lines.
           </p>
         </LuxuryContentSection>
+        
         <LuxuryContentSection
+          sectionIndex={2}
           h2="How Summerlin inventory actually moves"
-          imageKey="modernInterior"
         >
           <p>
             Well-priced homes often move in about three weeks. Live MLS filters

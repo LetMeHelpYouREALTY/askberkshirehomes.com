@@ -69,7 +69,7 @@ export default function Page() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="How do you use a Las Vegas market report to find a home?"
           subhead="Price bands, days on market, and neighborhood comps — Dr. Jan Duffy turns the report into a shortlist and showing plan."
-          imageKey="luxuryExterior"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",

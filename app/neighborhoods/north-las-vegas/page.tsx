@@ -83,7 +83,7 @@ export default function Page() {
           brand="Ask Berkshire Homes · Dr. Jan Duffy"
           h1="How do you find a home in North Las Vegas without overpaying?"
           subhead="New builds vs resale, HOA fees, and investor math — Dr. Jan Duffy gives straight answers for North Las Vegas buyers."
-          imageKey="services"
+
           primaryCta={{
             label: "Book Buyer Consultation",
             calendly: "buyerConsultation",
@@ -98,9 +98,10 @@ export default function Page() {
           priceMax="1200000"
         />
 
+        
         <LuxuryContentSection
+          sectionIndex={0}
           h2="New construction vs resale"
-          imageKey="desertEstate"
         >
           <p>
             Builder incentives change monthly. Dr. Jan Duffy compares turnkey
@@ -109,9 +110,10 @@ export default function Page() {
             side.
           </p>
         </LuxuryContentSection>
+        
         <LuxuryContentSection
+          sectionIndex={1}
           h2="Entry price with a plan"
-          imageKey="agentPortrait"
           reverse
           className="bg-stone-50"
         >
@@ -121,9 +123,10 @@ export default function Page() {
             HomeServices discipline.
           </p>
         </LuxuryContentSection>
+        
         <LuxuryContentSection
+          sectionIndex={2}
           h2="Investors welcome clarity"
-          imageKey="modernInterior"
         >
           <p>
             Rent comps and HOA rental caps get answered before you chase the
