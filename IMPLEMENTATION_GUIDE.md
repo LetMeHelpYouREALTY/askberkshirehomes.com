@@ -62,11 +62,13 @@ VERCEL_PROJECT_ID=your_project_id_here
 **How to get these values:**
 
 1. **VERCEL_TOKEN**:
+
    - Go to https://vercel.com/account/tokens
    - Create a new token named "GitHub Actions"
    - Copy the token
 
 2. **VERCEL_ORG_ID** and **VERCEL_PROJECT_ID**:
+
    - Run in your terminal:
 
    ```bash
@@ -146,18 +148,21 @@ npm run dev
 After deployment, verify:
 
 - [ ] **Accessibility**
+
   - [ ] Keyboard navigation works in Services dropdown
   - [ ] Focus states are visible
   - [ ] Reduced motion preference is respected
   - [ ] ARIA labels present on icon buttons
 
 - [ ] **Performance**
+
   - [ ] Lighthouse Performance score > 90
   - [ ] Lighthouse Accessibility score > 95
   - [ ] Bundle size < 200KB (first load JS)
   - [ ] Images load in AVIF/WebP formats
 
 - [ ] **GitHub Actions**
+
   - [ ] PR previews deploy automatically
   - [ ] Lighthouse reports post to PRs
   - [ ] Build times < 2 minutes (with caching)

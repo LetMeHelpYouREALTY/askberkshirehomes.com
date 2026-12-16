@@ -563,6 +563,7 @@ Create `.lighthouserc.json`:
 ### Vercel Setup:
 
 1. **Environment Variables** (required):
+
    - `OPENROUTER_API_KEY`
    - `NEXT_PUBLIC_REALSCOUT_AGENT_ID`
    - `VERCEL_TOKEN` (for GitHub Actions)
@@ -570,6 +571,7 @@ Create `.lighthouserc.json`:
    - `VERCEL_PROJECT_ID` (for GitHub Actions)
 
 2. **Build Settings**:
+
    - Framework: Next.js
    - Build Command: `npm run build`
    - Output Directory: `.next`
@@ -577,6 +579,7 @@ Create `.lighthouserc.json`:
    - Node Version: 20.x
 
 3. **Domain Configuration**:
+
    - Primary: www.heyberkshire.com
    - Redirect: heyberkshire.com → www.heyberkshire.com
 

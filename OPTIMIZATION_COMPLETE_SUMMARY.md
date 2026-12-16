@@ -71,14 +71,17 @@ Your site now has **three major optimization layers**:
 **All optimized for caching (90% savings):**
 
 1. **Real Estate Agent** (~350 tokens)
+
    - General inquiries, market questions
    - Cost: $0.000105/request (cached)
 
 2. **Property Search** (~330 tokens)
+
    - MLS queries, neighborhood matching
    - Cost: $0.000099/request (cached)
 
 3. **Home Valuation** (~320 tokens)
+
    - Seller inquiries, market analysis
    - Cost: $0.000096/request (cached)
 
@@ -307,6 +310,7 @@ console.log(`Cost: $${response.cost.total.toFixed(6)}`);
 ### Immediate (Required)
 
 1. **Review and Merge PR #9**
+
    - Go to: https://github.com/DrJanDuffy/heyberkshire.com/pull/9
    - Review all changes
    - Merge into `main` branch
@@ -337,12 +341,14 @@ console.log(`Cost: $${response.cost.total.toFixed(6)}`);
 ### Short Term (This Week)
 
 1. **Test Claude AI Integration**
+
    - Follow: `CLAUDE_QUICK_START.md`
    - Test API endpoint: `/api/claude/chat`
    - Try different templates
    - Monitor costs in dashboard
 
 2. **Update Cloudflare Settings**
+
    - Fill in `account_id` in `wrangler.toml`
    - Deploy workers: `npm run cloudflare:deploy`
    - Verify edge caching is working
@@ -356,6 +362,7 @@ console.log(`Cost: $${response.cost.total.toFixed(6)}`);
 ### Medium Term (This Month)
 
 1. **Integrate AI Assistant**
+
    - Add chat widget to website
    - Configure for specific use cases:
      - Property search assistance
@@ -364,6 +371,7 @@ console.log(`Cost: $${response.cost.total.toFixed(6)}`);
    - A/B test different templates
 
 2. **Optimize Costs**
+
    - Set cost alerts in `.env.local`
    - Review most expensive queries
    - Adjust caching TTLs

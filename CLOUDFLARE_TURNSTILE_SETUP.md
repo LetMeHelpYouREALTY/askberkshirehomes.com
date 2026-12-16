@@ -13,11 +13,13 @@ Cloudflare Turnstile is now integrated into your lead capture forms to prevent s
 ## What's Already Integrated
 
 1. **Frontend** (`components/forms/LeadCaptureForm.tsx`)
+
    - Turnstile widget displays before submit button
    - Auto-validates before form submission
    - Graceful error handling
 
 2. **Backend** (`app/api/leads/capture/route.ts`)
+
    - Server-side token verification
    - 403 response if verification fails
    - Falls back gracefully if not configured
@@ -381,10 +383,12 @@ Turnstile does NOT:
 Turnstile works alongside:
 
 1. **Rate Limiting** (Upstash)
+
    - Turnstile blocks bots
    - Rate limiting prevents abuse
 
 2. **Sentry** (Error Monitoring)
+
    - Track CAPTCHA failures
    - Monitor suspicious activity
 

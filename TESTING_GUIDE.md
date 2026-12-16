@@ -9,6 +9,7 @@ Your application now has comprehensive test coverage using Vitest, a blazing-fas
 ✅ **5 Critical Test Suites:**
 
 1. **LeadCaptureForm** (`components/forms/LeadCaptureForm.test.tsx`)
+
    - Form rendering and validation
    - Successful submission flow
    - Error handling
@@ -16,17 +17,20 @@ Your application now has comprehensive test coverage using Vitest, a blazing-fas
    - Source tracking
 
 2. **useReducedMotion Hook** (`hooks/useReducedMotion.test.ts`)
+
    - Accessibility compliance (WCAG 2.1)
    - Media query detection
    - Event listener cleanup
 
 3. **Lead Capture API** (`app/api/leads/capture/route.test.ts`)
+
    - Input validation
    - FUB integration
    - Error responses
    - Data sanitization
 
 4. **FUB Client** (`lib/fub/client.test.ts`)
+
    - API calls
    - Rate limiting
    - Response caching
