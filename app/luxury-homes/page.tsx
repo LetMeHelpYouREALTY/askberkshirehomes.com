@@ -21,12 +21,14 @@ import { generateFAQSchema } from "@/lib/schema";
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: "Luxury Homes for Sale Las Vegas | Dr. Jan Duffy · Berkshire Hathaway HomeServices",
+  title:
+    "Luxury Homes for Sale Las Vegas | Dr. Jan Duffy · Berkshire Hathaway HomeServices",
   description:
     "Find luxury homes in Las Vegas, Nevada, California, and Arizona with Dr. Jan Duffy, Berkshire Hathaway HomeServices. Live MLS search and private tours. Call (702) 842-1192.",
   alternates: { canonical: `${siteUrl}/luxury-homes` },
   openGraph: {
-    title: "Luxury Home Finding | Dr. Jan Duffy · Berkshire Hathaway HomeServices",
+    title:
+      "Luxury Home Finding | Dr. Jan Duffy · Berkshire Hathaway HomeServices",
     description:
       "Question-led luxury search across Las Vegas estates and BHHS-connected markets in California and Arizona.",
     url: `${siteUrl}/luxury-homes`,
@@ -40,7 +42,8 @@ const faqs = [
       "Book a buyer consultation, filter live RealScout office listings in your price band, then schedule private showings. She handles comps, disclosures, and negotiation as your Berkshire Hathaway HomeServices agent.",
   },
   {
-    question: "Why hire Berkshire Hathaway HomeServices for luxury real estate?",
+    question:
+      "Why hire Berkshire Hathaway HomeServices for luxury real estate?",
     answer:
       "You get MLS discipline plus a national brand sellers and counsel recognize — with Dr. Jan Duffy keeping Las Vegas execution personal when your search also touches California or Arizona.",
   },
@@ -90,8 +93,14 @@ export default function LuxuryHomesPage() {
           h1="Find luxury homes with Dr. Jan Duffy"
           subhead="Estates and elevated residences across Las Vegas — with Berkshire Hathaway HomeServices reach when your search includes Nevada, California, or Arizona."
           imageKey="desertEstate"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
-          secondaryCta={{ label: "Buyer luxury path", href: "/buyers/luxury-homes-las-vegas" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
+          secondaryCta={{
+            label: "Buyer luxury path",
+            href: "/buyers/luxury-homes-las-vegas",
+          }}
         />
 
         <RealScoutOfficeWidget
@@ -118,10 +127,14 @@ export default function LuxuryHomesPage() {
                 What makes Dr. Jan Duffy the luxury home-finding agent?
               </h2>
               <p className="text-slate-600 mb-8 leading-relaxed">
-                Luxury is a process: criteria, comps, privacy, and a clean contract. Dr. Jan Duffy
-                runs that process as a Berkshire Hathaway HomeServices Nevada Properties REALTOR® —
-                not a rotating desk. Call{" "}
-                <a href={agentInfo.phoneTel} className="font-medium text-slate-900 underline-offset-2 hover:underline">
+                Luxury is a process: criteria, comps, privacy, and a clean
+                contract. Dr. Jan Duffy runs that process as a Berkshire
+                Hathaway HomeServices Nevada Properties REALTOR® — not a
+                rotating desk. Call{" "}
+                <a
+                  href={agentInfo.phoneTel}
+                  className="font-medium text-slate-900 underline-offset-2 hover:underline"
+                >
                   {agentInfo.phone}
                 </a>
                 .
@@ -129,8 +142,12 @@ export default function LuxuryHomesPage() {
               <ul className="space-y-6">
                 {uniquenessPoints.map((point) => (
                   <li key={point.title}>
-                    <h3 className="text-lg font-semibold text-slate-900 mb-1">{point.title}</h3>
-                    <p className="text-slate-600 text-sm leading-relaxed">{point.body}</p>
+                    <h3 className="text-lg font-semibold text-slate-900 mb-1">
+                      {point.title}
+                    </h3>
+                    <p className="text-slate-600 text-sm leading-relaxed">
+                      {point.body}
+                    </p>
                   </li>
                 ))}
               </ul>
@@ -144,14 +161,22 @@ export default function LuxuryHomesPage() {
               Which markets does luxury search cover?
             </h2>
             <p className="text-slate-600 mb-10 max-w-2xl leading-relaxed">
-              Las Vegas is the execution center. Berkshire Hathaway HomeServices extends the
-              conversation when buyers still compare California or Arizona.
+              Las Vegas is the execution center. Berkshire Hathaway HomeServices
+              extends the conversation when buyers still compare California or
+              Arizona.
             </p>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {serviceMarkets.map((market) => (
-                <article key={market.slug} className="bg-white border border-stone-200 p-6">
-                  <h3 className="font-display text-xl text-slate-900 mb-2">{market.name}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{market.focus}</p>
+                <article
+                  key={market.slug}
+                  className="bg-white border border-stone-200 p-6"
+                >
+                  <h3 className="font-display text-xl text-slate-900 mb-2">
+                    {market.name}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {market.focus}
+                  </p>
                 </article>
               ))}
             </div>
@@ -166,27 +191,37 @@ export default function LuxuryHomesPage() {
               </h2>
               <ol className="space-y-4 text-slate-700">
                 <li>
-                  <h3 className="font-semibold text-slate-900">1. Buyer consultation</h3>
+                  <h3 className="font-semibold text-slate-900">
+                    1. Buyer consultation
+                  </h3>
                   <p className="text-sm mt-1">
-                    Lock budget, privacy needs, and villages — including CA or AZ move logistics.
+                    Lock budget, privacy needs, and villages — including CA or
+                    AZ move logistics.
                   </p>
                 </li>
                 <li>
-                  <h3 className="font-semibold text-slate-900">2. MLS shortlist via RealScout</h3>
+                  <h3 className="font-semibold text-slate-900">
+                    2. MLS shortlist via RealScout
+                  </h3>
                   <p className="text-sm mt-1">
-                    Use the office listings above, then pressure-test with street-level comps.
+                    Use the office listings above, then pressure-test with
+                    street-level comps.
                   </p>
                 </li>
                 <li>
-                  <h3 className="font-semibold text-slate-900">3. Private showing or office appointment</h3>
+                  <h3 className="font-semibold text-slate-900">
+                    3. Private showing or office appointment
+                  </h3>
                   <p className="text-sm mt-1">
-                    Tour estates or sit down to structure the offer before you write a number.
+                    Tour estates or sit down to structure the offer before you
+                    write a number.
                   </p>
                 </li>
               </ol>
               <p className="mt-6 text-sm text-slate-500">
                 {agentStats.yearsInLasVegas} years in Las Vegas · Licensed since{" "}
-                {agentStats.servingSince} · {agentStats.volumeClosed} career volume
+                {agentStats.servingSince} · {agentStats.volumeClosed} career
+                volume
               </p>
             </div>
             <div className="relative aspect-[16/11] overflow-hidden bg-stone-200">

@@ -16,7 +16,8 @@ import { generateFAQSchema } from "@/lib/schema";
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: "Luxury Homes Las Vegas | Dr. Jan Duffy · Berkshire Hathaway HomeServices",
+  title:
+    "Luxury Homes Las Vegas | Dr. Jan Duffy · Berkshire Hathaway HomeServices",
   description:
     "How do you find a $1M+ home in Las Vegas? Private tours, comps, and BHHS representation with Dr. Jan Duffy in Summerlin, Henderson, and beyond. Call (702) 842-1192.",
   alternates: { canonical: `${siteUrl}/buyers/luxury-homes-las-vegas` },
@@ -40,7 +41,8 @@ const faqs = [
       "Primary focus includes The Ridges and Summerlin estates, MacDonald Highlands and Ascaya in Henderson, Southern Highlands, and select Strip-corridor residences — plus BHHS coordination when California or Arizona buyers compare markets.",
   },
   {
-    question: "Why hire a Berkshire Hathaway HomeServices agent for a luxury purchase?",
+    question:
+      "Why hire a Berkshire Hathaway HomeServices agent for a luxury purchase?",
     answer:
       "Luxury files need discretion, accurate comps, and a brand that sellers’ counsel recognize. Dr. Jan Duffy keeps strategy and showings with one agent instead of a call-center handoff.",
   },
@@ -95,7 +97,10 @@ export default function LuxuryHomesLasVegasBuyersPage() {
           h1="How do you find the right luxury home in Las Vegas?"
           subhead="Private tours, street-level comps, and Berkshire Hathaway HomeServices representation for $1M+ buyers — including California and Arizona relocators."
           imageKey="desertEstate"
-          primaryCta={{ label: "Book Luxury Buyer Consultation", calendly: "buyerConsultation" }}
+          primaryCta={{
+            label: "Book Luxury Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
           secondaryCta={{ label: "Luxury homes hub", href: "/luxury-homes" }}
         />
 
@@ -114,10 +119,14 @@ export default function LuxuryHomesLasVegasBuyersPage() {
                 Why luxury buyers hire Dr. Jan Duffy
               </h2>
               <p className="text-slate-600 mb-8 leading-relaxed">
-                At seven figures, a wrong HOA read or a soft comparable costs real money. Dr. Jan
-                Duffy keeps offer strategy, privacy, and showings under one Berkshire Hathaway
-                HomeServices relationship. Call{" "}
-                <a href={agentInfo.phoneTel} className="font-medium text-slate-900 underline-offset-2 hover:underline">
+                At seven figures, a wrong HOA read or a soft comparable costs
+                real money. Dr. Jan Duffy keeps offer strategy, privacy, and
+                showings under one Berkshire Hathaway HomeServices relationship.
+                Call{" "}
+                <a
+                  href={agentInfo.phoneTel}
+                  className="font-medium text-slate-900 underline-offset-2 hover:underline"
+                >
                   {agentInfo.phone}
                 </a>
                 .
@@ -125,8 +134,12 @@ export default function LuxuryHomesLasVegasBuyersPage() {
               <ul className="space-y-6">
                 {uniquenessPoints.map((point) => (
                   <li key={point.title}>
-                    <h3 className="text-lg font-semibold text-slate-900 mb-1">{point.title}</h3>
-                    <p className="text-slate-600 text-sm leading-relaxed">{point.body}</p>
+                    <h3 className="text-lg font-semibold text-slate-900 mb-1">
+                      {point.title}
+                    </h3>
+                    <p className="text-slate-600 text-sm leading-relaxed">
+                      {point.body}
+                    </p>
                   </li>
                 ))}
               </ul>
@@ -149,20 +162,27 @@ export default function LuxuryHomesLasVegasBuyersPage() {
               Where should I look for $1M+ homes?
             </h2>
             <p className="text-slate-600 mb-10 max-w-2xl leading-relaxed">
-              Start with fit questions — view, lot, HOA, and exit — then tour with a shortlist, not
-              a marathon.
+              Start with fit questions — view, lot, HOA, and exit — then tour
+              with a shortlist, not a marathon.
             </p>
             <div className="grid md:grid-cols-3 gap-8">
               {areas.map((area) => (
                 <article key={area.name}>
-                  <h3 className="font-display text-xl text-slate-900 mb-2">{area.name}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{area.body}</p>
+                  <h3 className="font-display text-xl text-slate-900 mb-2">
+                    {area.name}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {area.body}
+                  </p>
                 </article>
               ))}
             </div>
             <p className="mt-10 text-sm text-slate-500">
               Prefer the broader luxury overview?{" "}
-              <Link href="/luxury-homes" className="font-semibold text-slate-900 underline-offset-2 hover:underline">
+              <Link
+                href="/luxury-homes"
+                className="font-semibold text-slate-900 underline-offset-2 hover:underline"
+              >
                 Visit the luxury homes page
               </Link>
               .
@@ -184,8 +204,9 @@ export default function LuxuryHomesLasVegasBuyersPage() {
               Discretion. Comps. Berkshire Hathaway HomeServices.
             </h2>
             <p className="text-stone-200 leading-relaxed">
-              {agentStats.volumeClosed} career volume · Licensed since {agentStats.servingSince} ·
-              Showings by appointment only when you prefer privacy.
+              {agentStats.volumeClosed} career volume · Licensed since{" "}
+              {agentStats.servingSince} · Showings by appointment only when you
+              prefer privacy.
             </p>
           </div>
         </section>

@@ -29,7 +29,10 @@ export default function RealScoutOfficeWidget({
     >
       <div className="container mx-auto max-w-6xl px-4">
         <div className="mb-8 max-w-3xl">
-          <h2 id="realscout-office-heading" className="font-display text-2xl md:text-3xl text-slate-900">
+          <h2
+            id="realscout-office-heading"
+            className="font-display text-2xl md:text-3xl text-slate-900"
+          >
             {title}
           </h2>
           <p className="mt-3 text-slate-600 leading-relaxed">{subtitle}</p>

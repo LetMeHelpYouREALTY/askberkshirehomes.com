@@ -1,6 +1,10 @@
 "use client";
 
-import { CALENDLY_EVENTS, CALENDLY_TRIO, type CalendlyEventKey } from "@/lib/calendly";
+import {
+  CALENDLY_EVENTS,
+  CALENDLY_TRIO,
+  type CalendlyEventKey,
+} from "@/lib/calendly";
 import CalendlyWidget from "./CalendlyWidget";
 import CalendlyButton from "./CalendlyButton";
 
@@ -33,7 +37,10 @@ export default function CalendlyTrio({
         aria-labelledby="calendly-trio-heading"
       >
         <div className="container mx-auto max-w-6xl px-4">
-          <h2 id="calendly-trio-heading" className="font-display text-3xl md:text-4xl mb-3">
+          <h2
+            id="calendly-trio-heading"
+            className="font-display text-3xl md:text-4xl mb-3"
+          >
             {heading}
           </h2>
           <p className="text-stone-300 mb-10 max-w-2xl">{subheading}</p>
@@ -60,7 +67,10 @@ export default function CalendlyTrio({
     >
       <div className="container mx-auto max-w-6xl px-4">
         <div className="mb-10 max-w-3xl">
-          <h2 id="calendly-trio-heading" className="font-display text-3xl md:text-4xl mb-3">
+          <h2
+            id="calendly-trio-heading"
+            className="font-display text-3xl md:text-4xl mb-3"
+          >
             {heading}
           </h2>
           <p className="text-stone-300 leading-relaxed">{subheading}</p>
@@ -76,7 +86,9 @@ export default function CalendlyTrio({
                 {event.duration}
               </p>
               <h3 className="font-display text-xl mb-2">{event.title}</h3>
-              <p className="text-sm text-stone-300 mb-6 leading-relaxed">{event.description}</p>
+              <p className="text-sm text-stone-300 mb-6 leading-relaxed">
+                {event.description}
+              </p>
               <CalendlyButton
                 url={event.url}
                 text={`Schedule ${event.title}`}
@@ -90,7 +102,9 @@ export default function CalendlyTrio({
           <h3 className="font-display text-xl mb-2">
             Preferred: {primaryEvent.title}
           </h3>
-          <p className="text-sm text-stone-400 mb-4">{primaryEvent.description}</p>
+          <p className="text-sm text-stone-400 mb-4">
+            {primaryEvent.description}
+          </p>
           <CalendlyWidget url={primaryEvent.url} height="700px" />
         </div>
       </div>

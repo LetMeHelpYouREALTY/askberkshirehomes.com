@@ -32,3 +32,12 @@ vi.mock("next/image", () => ({
 
 // Mock environment variables
 process.env.NEXT_PUBLIC_SENTRY_DSN = "https://test@test.ingest.sentry.io/test";
+delete process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+delete process.env.TURNSTILE_SECRET_KEY;
+
+vi.mock("@marsidev/react-turnstile", () => ({
+  Turnstile: ({ onSuccess }: { onSuccess: (token: string) => void }) => {
+    onSuccess("test-turnstile-token");
+    return null;
+  },
+}));

@@ -21,7 +21,8 @@ import { generateFAQSchema } from "@/lib/schema";
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: "Relocating to Las Vegas | Dr. Jan Duffy · Berkshire Hathaway HomeServices",
+  title:
+    "Relocating to Las Vegas | Dr. Jan Duffy · Berkshire Hathaway HomeServices",
   description:
     "How do you relocate to Las Vegas from California, Arizona, or elsewhere? Home-finding Q&A with Dr. Jan Duffy, Berkshire Hathaway HomeServices. Call (702) 842-1192.",
   alternates: { canonical: `${siteUrl}/relocation` },
@@ -40,12 +41,14 @@ const faqs = [
       "Book a buyer consultation (often remote), share commute, budget, and timeline, then shortlist live MLS homes. Schedule a concentrated showing trip or office appointment, and she coordinates offer through closing under Berkshire Hathaway HomeServices.",
   },
   {
-    question: "Can Dr. Jan Duffy help if I am moving from California or Arizona?",
+    question:
+      "Can Dr. Jan Duffy help if I am moving from California or Arizona?",
     answer:
       "Yes. She regularly guides California and Arizona buyers into Southern Nevada and uses BHHS referrals when you still need listing support in your current state.",
   },
   {
-    question: "Why hire a Berkshire Hathaway HomeServices agent for relocation?",
+    question:
+      "Why hire a Berkshire Hathaway HomeServices agent for relocation?",
     answer:
       "Relocation needs two sides of the story: selling where you are and buying where you are going. BHHS networking plus Dr. Jan’s Las Vegas execution keeps both calendars from colliding.",
   },
@@ -120,8 +123,14 @@ export default function RelocationPage() {
           h1="How do you relocate to Las Vegas without wasting trips?"
           subhead="Home-finding answers for movers from California, Arizona, and beyond — with one Berkshire Hathaway HomeServices agent who owns the Nevada purchase."
           imageKey="modernInterior"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
-          secondaryCta={{ label: "California relocator path", href: "/buyers/california-relocator" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
+          secondaryCta={{
+            label: "California relocator path",
+            href: "/buyers/california-relocator",
+          }}
         />
 
         <RealScoutOfficeWidget
@@ -138,10 +147,13 @@ export default function RelocationPage() {
                 Why relocating buyers hire Dr. Jan Duffy
               </h2>
               <p className="text-slate-600 mb-8 leading-relaxed">
-                Moves fail on calendars, not curb appeal. Dr. Jan Duffy sequences consultation,
-                shortlist, showings, and closing so California and Arizona clients land once —
-                correctly. Call{" "}
-                <a href={agentInfo.phoneTel} className="font-medium text-slate-900 underline-offset-2 hover:underline">
+                Moves fail on calendars, not curb appeal. Dr. Jan Duffy
+                sequences consultation, shortlist, showings, and closing so
+                California and Arizona clients land once — correctly. Call{" "}
+                <a
+                  href={agentInfo.phoneTel}
+                  className="font-medium text-slate-900 underline-offset-2 hover:underline"
+                >
                   {agentInfo.phone}
                 </a>
                 .
@@ -149,8 +161,12 @@ export default function RelocationPage() {
               <ul className="space-y-6">
                 {uniquenessPoints.map((point) => (
                   <li key={point.title}>
-                    <h3 className="text-lg font-semibold text-slate-900 mb-1">{point.title}</h3>
-                    <p className="text-slate-600 text-sm leading-relaxed">{point.body}</p>
+                    <h3 className="text-lg font-semibold text-slate-900 mb-1">
+                      {point.title}
+                    </h3>
+                    <p className="text-slate-600 text-sm leading-relaxed">
+                      {point.body}
+                    </p>
                   </li>
                 ))}
               </ul>
@@ -173,14 +189,19 @@ export default function RelocationPage() {
               How do I run a relocation home search?
             </h2>
             <p className="text-slate-600 mb-10 max-w-2xl leading-relaxed">
-              Three logistics questions every out-of-state buyer should settle with a Berkshire
-              Hathaway HomeServices agent before booking flights.
+              Three logistics questions every out-of-state buyer should settle
+              with a Berkshire Hathaway HomeServices agent before booking
+              flights.
             </p>
             <div className="grid md:grid-cols-3 gap-8">
               {moveSteps.map((step) => (
                 <article key={step.title}>
-                  <h3 className="font-display text-xl text-slate-900 mb-2">{step.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{step.body}</p>
+                  <h3 className="font-display text-xl text-slate-900 mb-2">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {step.body}
+                  </p>
                 </article>
               ))}
             </div>
@@ -193,22 +214,33 @@ export default function RelocationPage() {
               Where do relocators typically look first?
             </h2>
             <p className="text-slate-600 mb-10 max-w-2xl leading-relaxed">
-              Match commute, HOA rules, and square footage — then tour. No lifestyle slogans
-              required.
+              Match commute, HOA rules, and square footage — then tour. No
+              lifestyle slogans required.
             </p>
             <div className="grid md:grid-cols-3 gap-8 mb-12">
               {areas.map((area) => (
                 <article key={area.name}>
-                  <h3 className="font-display text-xl text-slate-900 mb-2">{area.name}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{area.body}</p>
+                  <h3 className="font-display text-xl text-slate-900 mb-2">
+                    {area.name}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {area.body}
+                  </p>
                 </article>
               ))}
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {serviceMarkets.map((market) => (
-                <article key={market.slug} className="border border-stone-200 p-5">
-                  <h3 className="font-semibold text-slate-900 mb-1">{market.name}</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">{market.focus}</p>
+                <article
+                  key={market.slug}
+                  className="border border-stone-200 p-5"
+                >
+                  <h3 className="font-semibold text-slate-900 mb-1">
+                    {market.name}
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    {market.focus}
+                  </p>
                 </article>
               ))}
             </div>
@@ -230,7 +262,8 @@ export default function RelocationPage() {
             </h2>
             <p className="text-stone-200 mb-6 leading-relaxed">
               {agentStats.yearsInLasVegas} years in Las Vegas · Licensed since{" "}
-              {agentStats.servingSince} · {agentStats.volumeClosed} career volume
+              {agentStats.servingSince} · {agentStats.volumeClosed} career
+              volume
             </p>
             <Link
               href="/buyers/california-relocator"

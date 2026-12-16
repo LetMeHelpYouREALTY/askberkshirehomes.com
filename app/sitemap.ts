@@ -18,11 +18,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
-  const glossaryTermPages: MetadataRoute.Sitemap = GLOSSARY_TERMS.map((term) => ({
-    url: `${baseUrl}/glossary/${term.slug}`,
-    changeFrequency: "monthly" as const,
-    priority: priorityForPath(`/glossary/${term.slug}`),
-  }));
+  const glossaryTermPages: MetadataRoute.Sitemap = GLOSSARY_TERMS.map(
+    (term) => ({
+      url: `${baseUrl}/glossary/${term.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: priorityForPath(`/glossary/${term.slug}`),
+    }),
+  );
 
   return [...staticPages, ...glossaryTermPages];
 }

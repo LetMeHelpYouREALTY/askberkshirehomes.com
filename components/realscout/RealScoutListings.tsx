@@ -22,11 +22,17 @@ export default function RealScoutListings({
       <div className="container mx-auto px-4 max-w-6xl">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-4">
           <div>
-            <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-3">{title}</h2>
+            <h2 className="font-display text-3xl md:text-4xl text-slate-900 mb-3">
+              {title}
+            </h2>
             <p className="text-slate-600 text-lg">{subtitle}</p>
           </div>
           <Button asChild variant="outline">
-            <a href={REALSCOUT_SEARCH_URL} target="_blank" rel="noopener noreferrer">
+            <a
+              href={REALSCOUT_SEARCH_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               View all properties
             </a>
           </Button>

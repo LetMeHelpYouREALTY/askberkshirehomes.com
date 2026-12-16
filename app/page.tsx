@@ -81,7 +81,10 @@ export default function Home() {
           h1={siteConfig.h1}
           subhead="Hyper-focused answers for buyers searching Las Vegas, Nevada, California, and Arizona — with Berkshire Hathaway HomeServices representation that stays personal."
           imageKey="luxuryExterior"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
           secondaryCta={{ label: "Browse luxury homes", href: "/luxury-homes" }}
         />
 
@@ -99,16 +102,21 @@ export default function Home() {
                 Why home buyers hire Dr. Jan Duffy
               </h2>
               <p className="text-slate-600 mb-8 leading-relaxed">
-                Finding a home is a series of sharp questions: price, timing, HOA rules, commute, and
-                which Berkshire Hathaway HomeServices agent will actually walk the deal with you.
-                Dr. Jan Duffy is that agent for Las Vegas — and the bridge for California and Arizona
-                relocations.
+                Finding a home is a series of sharp questions: price, timing,
+                HOA rules, commute, and which Berkshire Hathaway HomeServices
+                agent will actually walk the deal with you. Dr. Jan Duffy is
+                that agent for Las Vegas — and the bridge for California and
+                Arizona relocations.
               </p>
               <ul className="space-y-6">
                 {uniquenessPoints.map((point) => (
                   <li key={point.title}>
-                    <h3 className="text-lg font-semibold text-slate-900 mb-1">{point.title}</h3>
-                    <p className="text-slate-600 text-sm leading-relaxed">{point.body}</p>
+                    <h3 className="text-lg font-semibold text-slate-900 mb-1">
+                      {point.title}
+                    </h3>
+                    <p className="text-slate-600 text-sm leading-relaxed">
+                      {point.body}
+                    </p>
                   </li>
                 ))}
               </ul>
@@ -131,14 +139,22 @@ export default function Home() {
               Markets we answer questions for
             </h2>
             <p className="text-slate-600 mb-10 max-w-2xl">
-              One agent, four geographies of intent — local Las Vegas execution plus Berkshire
-              Hathaway HomeServices reach when your search crosses state lines.
+              One agent, four geographies of intent — local Las Vegas execution
+              plus Berkshire Hathaway HomeServices reach when your search
+              crosses state lines.
             </p>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {serviceMarkets.map((market) => (
-                <article key={market.slug} className="bg-white border border-stone-200 p-6">
-                  <h3 className="font-display text-xl text-slate-900 mb-2">{market.name}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{market.focus}</p>
+                <article
+                  key={market.slug}
+                  className="bg-white border border-stone-200 p-6"
+                >
+                  <h3 className="font-display text-xl text-slate-900 mb-2">
+                    {market.name}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {market.focus}
+                  </p>
                 </article>
               ))}
             </div>
@@ -159,9 +175,13 @@ export default function Home() {
               Berkshire Hathaway HomeServices. Local judgment from Dr. Jan.
             </h2>
             <p className="text-stone-200 mb-8 leading-relaxed">
-              Licensed since {agentStats.servingSince} · {agentStats.yearsInLasVegas} years in Las
-              Vegas · {agentStats.volumeClosed} career sales volume. Call{" "}
-              <a href={agentInfo.phoneTel} className="text-amber-100 underline-offset-2 hover:underline">
+              Licensed since {agentStats.servingSince} ·{" "}
+              {agentStats.yearsInLasVegas} years in Las Vegas ·{" "}
+              {agentStats.volumeClosed} career sales volume. Call{" "}
+              <a
+                href={agentInfo.phoneTel}
+                className="text-amber-100 underline-offset-2 hover:underline"
+              >
                 {agentInfo.phone}
               </a>{" "}
               or book below.
@@ -202,21 +222,30 @@ export default function Home() {
               </h2>
               <ol className="space-y-4 text-slate-700">
                 <li>
-                  <h3 className="font-semibold text-slate-900">1. Buyer consultation</h3>
+                  <h3 className="font-semibold text-slate-900">
+                    1. Buyer consultation
+                  </h3>
                   <p className="text-sm mt-1">
-                    Align budget, neighborhoods, and timeline — including CA or AZ move logistics.
+                    Align budget, neighborhoods, and timeline — including CA or
+                    AZ move logistics.
                   </p>
                 </li>
                 <li>
-                  <h3 className="font-semibold text-slate-900">2. MLS shortlist via RealScout</h3>
+                  <h3 className="font-semibold text-slate-900">
+                    2. MLS shortlist via RealScout
+                  </h3>
                   <p className="text-sm mt-1">
-                    Use the office listings above, then refine with Dr. Jan’s market read.
+                    Use the office listings above, then refine with Dr. Jan’s
+                    market read.
                   </p>
                 </li>
                 <li>
-                  <h3 className="font-semibold text-slate-900">3. Showing or office appointment</h3>
+                  <h3 className="font-semibold text-slate-900">
+                    3. Showing or office appointment
+                  </h3>
                   <p className="text-sm mt-1">
-                    Tour homes or sit down at {officeInfo.address.city} to lock offer strategy.
+                    Tour homes or sit down at {officeInfo.address.city} to lock
+                    offer strategy.
                   </p>
                 </li>
               </ol>

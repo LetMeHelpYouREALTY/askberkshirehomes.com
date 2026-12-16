@@ -26,12 +26,14 @@ export const metadata: Metadata = pageMetadata({
 
 const faqs = [
   {
-    question: "I am leaving Nevada — can Dr. Jan Duffy still sell my Las Vegas home?",
+    question:
+      "I am leaving Nevada — can Dr. Jan Duffy still sell my Las Vegas home?",
     answer:
       "Yes. Remote listing updates, electronic documents, and scheduled showings keep the sale moving while you settle in California, Arizona, or elsewhere.",
   },
   {
-    question: "How does Berkshire Hathaway HomeServices help cross-state moves?",
+    question:
+      "How does Berkshire Hathaway HomeServices help cross-state moves?",
     answer:
       "BHHS referrals connect you to agents in your destination market while Dr. Jan Duffy runs the Nevada listing — one network, clear handoffs.",
   },
@@ -47,7 +49,9 @@ export default function SellerRelocationPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(generateFAQSchema(faqs)) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(generateFAQSchema(faqs)),
+        }}
       />
       <Navbar />
       <main>
@@ -56,7 +60,10 @@ export default function SellerRelocationPage() {
           h1="Selling because you are relocating — what is the first question?"
           subhead="Timeline, pricing, and Berkshire Hathaway HomeServices referrals answered by Dr. Jan Duffy for California, Arizona, and beyond."
           imageKey="desertEstate"
-          primaryCta={{ label: "Book Listing Appointment", calendly: "appointment" }}
+          primaryCta={{
+            label: "Book Listing Appointment",
+            calendly: "appointment",
+          }}
           secondaryCta={{ label: "Buyer relocation", href: "/relocation" }}
         />
         <RealScoutOfficeWidget
@@ -71,18 +78,26 @@ export default function SellerRelocationPage() {
               Relocation sellers hire Dr. Jan Duffy for coordination
             </h2>
             <p className="text-slate-600 leading-relaxed">
-              Leaving the valley does not mean losing control of the listing. Dr. Jan Duffy runs
-              showings, negotiations, and closing while BHHS helps on the destination side. Call{" "}
+              Leaving the valley does not mean losing control of the listing.
+              Dr. Jan Duffy runs showings, negotiations, and closing while BHHS
+              helps on the destination side. Call{" "}
               <a href={agentInfo.phoneTel}>{agentInfo.phone}</a>.
             </p>
-            <h3 className="text-xl font-semibold text-slate-900">Related paths</h3>
+            <h3 className="text-xl font-semibold text-slate-900">
+              Related paths
+            </h3>
             <p className="text-slate-600">
-              <Link href="/buyers/california-relocator">California relocators buying here</Link> ·{" "}
-              <Link href="/sellers">seller services</Link>
+              <Link href="/buyers/california-relocator">
+                California relocators buying here
+              </Link>{" "}
+              · <Link href="/sellers">seller services</Link>
             </p>
           </div>
         </section>
-        <HomeFindingQuestions heading="Relocation sale questions" items={faqs} />
+        <HomeFindingQuestions
+          heading="Relocation sale questions"
+          items={faqs}
+        />
         <CalendlyTrio primary="appointment" />
         <NapStrip />
       </main>

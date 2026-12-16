@@ -16,7 +16,8 @@ import { generateFAQSchema } from "@/lib/schema";
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: "First-Time Home Buyers Las Vegas | Dr. Jan Duffy · Berkshire Hathaway HomeServices",
+  title:
+    "First-Time Home Buyers Las Vegas | Dr. Jan Duffy · Berkshire Hathaway HomeServices",
   description:
     "How do first-time buyers find a home in Las Vegas? Down payment paths, MLS search, and offer strategy with Dr. Jan Duffy, Berkshire Hathaway HomeServices. Call (702) 842-1192.",
   alternates: { canonical: `${siteUrl}/buyers/first-time-buyers` },
@@ -50,7 +51,8 @@ const faqs = [
       "Yes. Dr. Jan Duffy compares builder incentives against resale comps so you see true monthly cost — rate buydowns, upgrades, and HOA dues included — before you lock a lot or write an offer.",
   },
   {
-    question: "Why hire a Berkshire Hathaway HomeServices agent for a first purchase?",
+    question:
+      "Why hire a Berkshire Hathaway HomeServices agent for a first purchase?",
     answer:
       "You get MLS access, contract review, and a national referral network if family still lives in California or Arizona. Local Las Vegas execution stays with Dr. Jan Duffy from consultation through keys.",
   },
@@ -100,7 +102,10 @@ export default function FirstTimeBuyersPage() {
           h1="How do first-time buyers find a home in Las Vegas?"
           subhead="Clear steps on down payment, MLS search, and offers — with Dr. Jan Duffy as your Berkshire Hathaway HomeServices guide from consultation to closing."
           imageKey="classicHome"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
           secondaryCta={{ label: "All buyer paths", href: "/buyers" }}
         />
 
@@ -127,17 +132,22 @@ export default function FirstTimeBuyersPage() {
                 What makes Dr. Jan Duffy the right first-purchase agent?
               </h2>
               <p className="text-slate-600 mb-6 leading-relaxed">
-                First buys fail when nobody explains the calendar: appraisal gaps, inspection windows,
-                and HOA docs. Dr. Jan Duffy — Berkshire Hathaway HomeServices Nevada Properties —
-                turns those into a checklist before you tour. Call{" "}
-                <a href={agentInfo.phoneTel} className="font-medium text-slate-900 underline-offset-2 hover:underline">
+                First buys fail when nobody explains the calendar: appraisal
+                gaps, inspection windows, and HOA docs. Dr. Jan Duffy —
+                Berkshire Hathaway HomeServices Nevada Properties — turns those
+                into a checklist before you tour. Call{" "}
+                <a
+                  href={agentInfo.phoneTel}
+                  className="font-medium text-slate-900 underline-offset-2 hover:underline"
+                >
                   {agentInfo.phone}
                 </a>
                 .
               </p>
               <p className="text-sm text-slate-500">
-                Licensed since {agentStats.servingSince} · {agentStats.yearsInLasVegas} years in Las
-                Vegas · {agentStats.volumeClosed} career volume
+                Licensed since {agentStats.servingSince} ·{" "}
+                {agentStats.yearsInLasVegas} years in Las Vegas ·{" "}
+                {agentStats.volumeClosed} career volume
               </p>
             </div>
           </div>
@@ -149,14 +159,18 @@ export default function FirstTimeBuyersPage() {
               How do I go from curiosity to keys?
             </h2>
             <p className="text-slate-600 mb-10 max-w-2xl leading-relaxed">
-              Three questions every first-time buyer should answer with a Berkshire Hathaway
-              HomeServices agent before writing an offer.
+              Three questions every first-time buyer should answer with a
+              Berkshire Hathaway HomeServices agent before writing an offer.
             </p>
             <div className="grid md:grid-cols-3 gap-8">
               {steps.map((step) => (
                 <article key={step.title}>
-                  <h3 className="font-display text-xl text-slate-900 mb-2">{step.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{step.body}</p>
+                  <h3 className="font-display text-xl text-slate-900 mb-2">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {step.body}
+                  </p>
                 </article>
               ))}
             </div>
@@ -170,10 +184,11 @@ export default function FirstTimeBuyersPage() {
                 Why Berkshire Hathaway HomeServices for a first home?
               </h2>
               <p className="text-slate-600 leading-relaxed mb-6">
-                Brand reach helps when your lender, title team, or out-of-state family needs
-                coordination. Local judgment from Dr. Jan keeps the file moving in Las Vegas and
-                Henderson — and supports California or Arizona relatives who still need listing help
-                through the BHHS network.
+                Brand reach helps when your lender, title team, or out-of-state
+                family needs coordination. Local judgment from Dr. Jan keeps the
+                file moving in Las Vegas and Henderson — and supports California
+                or Arizona relatives who still need listing help through the
+                BHHS network.
               </p>
               <Link
                 href="/why-berkshire-hathaway"

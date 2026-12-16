@@ -28,8 +28,8 @@ export default function GlossaryIndexPage() {
             Nevada Real Estate Glossary
           </h1>
           <p className="text-lg text-slate-600 mb-10">
-            Short definitions for common contract and closing terms in Southern Nevada. Select a
-            term for a full explanation.
+            Short definitions for common contract and closing terms in Southern
+            Nevada. Select a term for a full explanation.
           </p>
           <ul className="space-y-4">
             {GLOSSARY_TERMS.map((term) => (
@@ -38,14 +38,21 @@ export default function GlossaryIndexPage() {
                   href={`/glossary/${term.slug}`}
                   className="block border border-slate-200 rounded-lg p-5 hover:border-blue-400 transition-colors"
                 >
-                  <span className="text-lg font-semibold text-slate-900">{term.term}</span>
-                  <p className="text-slate-600 mt-1 text-sm">{term.shortDefinition}</p>
+                  <span className="text-lg font-semibold text-slate-900">
+                    {term.term}
+                  </span>
+                  <p className="text-slate-600 mt-1 text-sm">
+                    {term.shortDefinition}
+                  </p>
                 </Link>
               </li>
             ))}
           </ul>
           <p className="mt-10 text-center">
-            <Link href="/" className="text-blue-700 font-medium hover:underline">
+            <Link
+              href="/"
+              className="text-blue-700 font-medium hover:underline"
+            >
               ← Back to glossary home
             </Link>
           </p>

@@ -31,7 +31,8 @@ const faqs = [
       "Net proceeds after commissions and repairs, HOA rules on the next property, and whether you sell first or buy first. Dr. Jan Duffy maps both paths with Berkshire Hathaway HomeServices support.",
   },
   {
-    question: "Can Dr. Jan Duffy help me find a smaller Las Vegas home while selling?",
+    question:
+      "Can Dr. Jan Duffy help me find a smaller Las Vegas home while selling?",
     answer:
       "Yes. She coordinates listing timing with your next purchase — including 55+ communities — so contingencies and closing dates stay aligned.",
   },
@@ -47,7 +48,9 @@ export default function DownsizingPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(generateFAQSchema(faqs)) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(generateFAQSchema(faqs)),
+        }}
       />
       <Navbar />
       <main>
@@ -56,7 +59,10 @@ export default function DownsizingPage() {
           h1="Ready to downsize in Las Vegas — what should you ask first?"
           subhead="Equity, timing, and the next address answered by Dr. Jan Duffy, Berkshire Hathaway HomeServices Nevada Properties."
           imageKey="classicHome"
-          primaryCta={{ label: "Book In-Person Appointment", calendly: "appointment" }}
+          primaryCta={{
+            label: "Book In-Person Appointment",
+            calendly: "appointment",
+          }}
           secondaryCta={{ label: "Seller guide", href: "/sellers" }}
         />
         <RealScoutOfficeWidget
@@ -71,15 +77,19 @@ export default function DownsizingPage() {
               How Dr. Jan Duffy runs a downsizing sale
             </h2>
             <p className="text-slate-600 mb-6 leading-relaxed">
-              Start with a CMA on your current home, then shortlist lower-maintenance options —
-              condos, patio homes, or 55+ communities — before you list. Call{" "}
+              Start with a CMA on your current home, then shortlist
+              lower-maintenance options — condos, patio homes, or 55+
+              communities — before you list. Call{" "}
               <a href={agentInfo.phoneTel}>{agentInfo.phone}</a> or{" "}
               <Link href="/home-valuation">request a valuation</Link>.
             </p>
-            <h3 className="text-xl font-semibold text-slate-900 mb-2">Sell first or buy first?</h3>
+            <h3 className="text-xl font-semibold text-slate-900 mb-2">
+              Sell first or buy first?
+            </h3>
             <p className="text-slate-600 leading-relaxed">
-              The right order depends on equity, rate environment, and how competitive your next
-              neighborhood is. Dr. Jan Duffy lays out both timelines in plain numbers.
+              The right order depends on equity, rate environment, and how
+              competitive your next neighborhood is. Dr. Jan Duffy lays out both
+              timelines in plain numbers.
             </p>
           </div>
         </section>

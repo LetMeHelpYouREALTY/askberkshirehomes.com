@@ -40,7 +40,9 @@ export const PAGE_IMAGES = {
 export type PageImageKey = keyof typeof PAGE_IMAGES;
 
 /** Default hero image rotation by route theme */
-export function heroImageForPath(path: string): (typeof PAGE_IMAGES)[PageImageKey] {
+export function heroImageForPath(
+  path: string,
+): (typeof PAGE_IMAGES)[PageImageKey] {
   if (path.includes("about") || path.includes("why-berkshire")) {
     return PAGE_IMAGES.agentPortrait;
   }
@@ -50,7 +52,11 @@ export function heroImageForPath(path: string): (typeof PAGE_IMAGES)[PageImageKe
   if (path.includes("luxury") || path.includes("ridges")) {
     return PAGE_IMAGES.desertEstate;
   }
-  if (path.includes("relocation") || path.includes("california") || path.includes("buyer")) {
+  if (
+    path.includes("relocation") ||
+    path.includes("california") ||
+    path.includes("buyer")
+  ) {
     return PAGE_IMAGES.modernInterior;
   }
   if (path.includes("55-plus") || path.includes("neighborhood")) {

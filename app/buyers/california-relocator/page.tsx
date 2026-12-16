@@ -16,12 +16,14 @@ import { generateFAQSchema } from "@/lib/schema";
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: "California to Las Vegas Home Search | Dr. Jan Duffy · Berkshire Hathaway HomeServices",
+  title:
+    "California to Las Vegas Home Search | Dr. Jan Duffy · Berkshire Hathaway HomeServices",
   description:
     "How do California buyers find a home in Las Vegas? Equity mapping, Nevada tax basics, and BHHS coordination with Dr. Jan Duffy. Call (702) 842-1192.",
   alternates: { canonical: `${siteUrl}/buyers/california-relocator` },
   openGraph: {
-    title: "Relocating from California — Find a Las Vegas Home | Dr. Jan Duffy · BHHS",
+    title:
+      "Relocating from California — Find a Las Vegas Home | Dr. Jan Duffy · BHHS",
     description:
       "Home-finding Q&A for California relocators comparing Las Vegas, Nevada, and Arizona options with Berkshire Hathaway HomeServices.",
     url: `${siteUrl}/buyers/california-relocator`,
@@ -35,7 +37,8 @@ const faqs = [
       "Dr. Jan Duffy starts with your likely net proceeds, then shows what that budget buys in Summerlin, Henderson, and other Southern Nevada areas — including HOA dues and insurance — so you compare apples to apples before you list in California.",
   },
   {
-    question: "Why hire a Berkshire Hathaway HomeServices agent for a California move?",
+    question:
+      "Why hire a Berkshire Hathaway HomeServices agent for a California move?",
     answer:
       "BHHS gives you Nevada buyer representation and a referral path for selling in California. Dr. Jan Duffy runs the Las Vegas search while coordinating with a California listing agent in the same brand network when you need both sides covered.",
   },
@@ -50,7 +53,8 @@ const faqs = [
       "Yes. After a remote buyer consultation, use RealScout office listings to shortlist, then book a concentrated showing day or an in-person office appointment when you fly in.",
   },
   {
-    question: "Does Dr. Jan Duffy also help if Arizona is still on the shortlist?",
+    question:
+      "Does Dr. Jan Duffy also help if Arizona is still on the shortlist?",
     answer:
       "She focuses execution in Las Vegas and Southern Nevada and uses Berkshire Hathaway HomeServices referrals when you need a second-market comparison in Arizona.",
   },
@@ -100,7 +104,10 @@ export default function CaliforniaRelocatorPage() {
           h1="How do California buyers find the right Las Vegas home?"
           subhead="Equity mapping, Nevada logistics, and a Berkshire Hathaway HomeServices agent who answers the hard questions before you book flights for tours."
           imageKey="modernInterior"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
           secondaryCta={{ label: "Full relocation guide", href: "/relocation" }}
         />
 
@@ -118,10 +125,14 @@ export default function CaliforniaRelocatorPage() {
                 Why California relocators hire Dr. Jan Duffy
               </h2>
               <p className="text-slate-600 mb-8 leading-relaxed">
-                Cross-state moves fail when nobody owns the timeline. Dr. Jan Duffy keeps the Nevada
-                purchase personal — consultation, shortlist, showings, offer — while Berkshire
-                Hathaway HomeServices covers referral needs in California. Call{" "}
-                <a href={agentInfo.phoneTel} className="font-medium text-slate-900 underline-offset-2 hover:underline">
+                Cross-state moves fail when nobody owns the timeline. Dr. Jan
+                Duffy keeps the Nevada purchase personal — consultation,
+                shortlist, showings, offer — while Berkshire Hathaway
+                HomeServices covers referral needs in California. Call{" "}
+                <a
+                  href={agentInfo.phoneTel}
+                  className="font-medium text-slate-900 underline-offset-2 hover:underline"
+                >
                   {agentInfo.phone}
                 </a>
                 .
@@ -129,8 +140,12 @@ export default function CaliforniaRelocatorPage() {
               <ul className="space-y-6">
                 {uniquenessPoints.slice(0, 3).map((point) => (
                   <li key={point.title}>
-                    <h3 className="text-lg font-semibold text-slate-900 mb-1">{point.title}</h3>
-                    <p className="text-slate-600 text-sm leading-relaxed">{point.body}</p>
+                    <h3 className="text-lg font-semibold text-slate-900 mb-1">
+                      {point.title}
+                    </h3>
+                    <p className="text-slate-600 text-sm leading-relaxed">
+                      {point.body}
+                    </p>
                   </li>
                 ))}
               </ul>
@@ -153,13 +168,18 @@ export default function CaliforniaRelocatorPage() {
               What should I ask before I fly in for showings?
             </h2>
             <p className="text-slate-600 mb-10 max-w-2xl leading-relaxed">
-              Three money-and-logistics questions that save a wasted trip from California.
+              Three money-and-logistics questions that save a wasted trip from
+              California.
             </p>
             <div className="grid md:grid-cols-3 gap-8">
               {equityPoints.map((item) => (
                 <article key={item.title}>
-                  <h3 className="font-display text-xl text-slate-900 mb-2">{item.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{item.body}</p>
+                  <h3 className="font-display text-xl text-slate-900 mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {item.body}
+                  </p>
                 </article>
               ))}
             </div>
@@ -181,8 +201,12 @@ export default function CaliforniaRelocatorPage() {
             </h2>
             <p className="text-stone-200 mb-8 leading-relaxed">
               {agentStats.yearsInLasVegas} years in Las Vegas · Licensed since{" "}
-              {agentStats.servingSince} · {agentStats.volumeClosed} career volume.{" "}
-              <Link href="/relocation" className="text-amber-100 underline-offset-2 hover:underline">
+              {agentStats.servingSince} · {agentStats.volumeClosed} career
+              volume.{" "}
+              <Link
+                href="/relocation"
+                className="text-amber-100 underline-offset-2 hover:underline"
+              >
                 See the full relocation path
               </Link>
               .

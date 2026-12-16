@@ -27,14 +27,17 @@ export const metadata: Metadata = pageMetadata({
   ],
 });
 
-const faqs = (gbpFAQs || []).slice(0, 6).map((f: { question: string; answer: string }) => ({
-  question: f.question,
-  answer: f.answer,
-}));
+const faqs = (gbpFAQs || [])
+  .slice(0, 6)
+  .map((f: { question: string; answer: string }) => ({
+    question: f.question,
+    answer: f.answer,
+  }));
 
 const fallbackFaqs = [
   {
-    question: "Where is Dr. Jan Duffy’s Berkshire Hathaway HomeServices office?",
+    question:
+      "Where is Dr. Jan Duffy’s Berkshire Hathaway HomeServices office?",
     answer: `${officeInfo.address.full}. Call ${agentInfo.phone} to schedule a consultation.`,
   },
   {
@@ -62,7 +65,10 @@ export default function GoogleBusinessPage() {
           h1="Looking for Dr. Jan Duffy on Google — what should you verify?"
           subhead="Match NAP, hours, and reviews to Berkshire Hathaway HomeServices Nevada Properties before you book a home search consultation."
           imageKey="agentPortrait"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
           secondaryCta={{ label: "Contact page", href: "/contact" }}
         />
         <RealScoutOfficeWidget
@@ -81,14 +87,18 @@ export default function GoogleBusinessPage() {
               <br />
               <a href={agentInfo.phoneTel}>{agentInfo.phone}</a>
             </p>
-            <h3 className="text-xl font-semibold text-slate-900">Why this page exists</h3>
+            <h3 className="text-xl font-semibold text-slate-900">
+              Why this page exists
+            </h3>
             <p className="text-slate-600 leading-relaxed">
-              Local SEO and GEO depend on consistent name, address, and phone. Use this page with
-              your Google listing to confirm you are contacting the Berkshire Hathaway HomeServices
-              agent who will run your Las Vegas, Nevada, California, or Arizona home search.
+              Local SEO and GEO depend on consistent name, address, and phone.
+              Use this page with your Google listing to confirm you are
+              contacting the Berkshire Hathaway HomeServices agent who will run
+              your Las Vegas, Nevada, California, or Arizona home search.
             </p>
             <p className="text-sm text-slate-500">
-              <Link href="/about">About Dr. Jan</Link> · <Link href="/faq">FAQ</Link>
+              <Link href="/about">About Dr. Jan</Link> ·{" "}
+              <Link href="/faq">FAQ</Link>
             </p>
           </div>
         </section>

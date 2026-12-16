@@ -125,17 +125,20 @@ export const uniquenessPoints = [
 
 export const coreHomeFindingFaqs = [
   {
-    question: "Why hire a Berkshire Hathaway HomeServices agent to find a home?",
+    question:
+      "Why hire a Berkshire Hathaway HomeServices agent to find a home?",
     answer:
       "A Berkshire Hathaway HomeServices agent combines local MLS access with a national referral network. With Dr. Jan Duffy, you get Las Vegas negotiation experience plus coordination when your search touches California or Arizona.",
   },
   {
-    question: "What makes Dr. Jan Duffy different from other Las Vegas realtors?",
+    question:
+      "What makes Dr. Jan Duffy different from other Las Vegas realtors?",
     answer:
       "Dr. Jan Duffy answers strategy questions before the showing calendar fills up. Licensed since 2008 with 35 years in Las Vegas and $127M+ in Dr. Duffy Group career sales, she keeps buyer representation personal — not handed off after the first call.",
   },
   {
-    question: "Can Dr. Jan Duffy help if I am relocating from California or Arizona?",
+    question:
+      "Can Dr. Jan Duffy help if I am relocating from California or Arizona?",
     answer:
       "Yes. She regularly guides California and Arizona buyers through Nevada taxes, HOA documents, and neighborhood fit, and uses Berkshire Hathaway HomeServices referrals when you still need listing support in your current state.",
   },

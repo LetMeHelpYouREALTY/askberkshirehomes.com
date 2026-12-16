@@ -68,9 +68,13 @@ export function priorityForPath(path: string): number {
 }
 
 export function changeFrequencyForPath(
-  path: string
+  path: string,
 ): "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never" {
-  if (path === "/" || path === "/listings" || path.startsWith("/neighborhoods")) {
+  if (
+    path === "/" ||
+    path === "/listings" ||
+    path.startsWith("/neighborhoods")
+  ) {
     return "weekly";
   }
   if (path === "/market-update" || path === "/market-report") {

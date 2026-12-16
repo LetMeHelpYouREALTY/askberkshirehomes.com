@@ -13,7 +13,11 @@ type LuxuryPageHeroProps = {
   imageKey?: PageImageKey;
   imageSrc?: string;
   imageAlt?: string;
-  primaryCta?: { label: string; href?: string; calendly?: keyof typeof CALENDLY_EVENTS };
+  primaryCta?: {
+    label: string;
+    href?: string;
+    calendly?: keyof typeof CALENDLY_EVENTS;
+  };
   secondaryCta?: { label: string; href: string };
 };
 
@@ -27,7 +31,10 @@ export default function LuxuryPageHero({
   imageKey = "luxuryExterior",
   imageSrc,
   imageAlt,
-  primaryCta = { label: "Book Buyer Consultation", calendly: "buyerConsultation" },
+  primaryCta = {
+    label: "Book Buyer Consultation",
+    calendly: "buyerConsultation",
+  },
   secondaryCta,
 }: LuxuryPageHeroProps) {
   const image = imageSrc

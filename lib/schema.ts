@@ -543,7 +543,9 @@ export function generateWebPageSchema(page: {
   datePublished?: string;
   dateModified?: string;
 }) {
-  const absoluteUrl = page.url.startsWith("http") ? page.url : `${BASE_URL}${page.url}`;
+  const absoluteUrl = page.url.startsWith("http")
+    ? page.url
+    : `${BASE_URL}${page.url}`;
   return {
     "@context": "https://schema.org",
     "@type": "WebPage",

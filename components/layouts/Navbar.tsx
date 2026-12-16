@@ -65,8 +65,14 @@ export default function Navbar() {
               className="inline-flex items-center justify-center bg-slate-900 text-amber-50 px-4 py-2 text-sm font-semibold hover:bg-slate-800 transition-colors no-underline"
             />
 
-            <Button asChild className="bg-amber-100 text-slate-900 hover:bg-amber-50">
-              <Link href={agentInfo.phoneTel} className="flex items-center gap-2 no-underline">
+            <Button
+              asChild
+              className="bg-amber-100 text-slate-900 hover:bg-amber-50"
+            >
+              <Link
+                href={agentInfo.phoneTel}
+                className="flex items-center gap-2 no-underline"
+              >
                 <Phone className="h-4 w-4" />
                 <span className="hidden xl:inline">{agentInfo.phone}</span>
                 <span className="xl:hidden">Call</span>
@@ -75,7 +81,11 @@ export default function Navbar() {
           </div>
 
           <div className="lg:hidden flex items-center gap-3">
-            <Button asChild size="sm" className="bg-slate-900 hover:bg-slate-800 text-white">
+            <Button
+              asChild
+              size="sm"
+              className="bg-slate-900 hover:bg-slate-800 text-white"
+            >
               <Link href={agentInfo.phoneTel} className="no-underline">
                 <Phone className="h-4 w-4" />
               </Link>
@@ -86,7 +96,11 @@ export default function Navbar() {
               aria-label="Toggle menu"
               aria-expanded={isMobileMenuOpen}
             >
-              {isMobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
+              {isMobileMenuOpen ? (
+                <X size={24} aria-hidden="true" />
+              ) : (
+                <Menu size={24} aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
@@ -111,7 +125,10 @@ export default function Navbar() {
                   text="Book Buyer Consultation"
                   className="inline-flex w-full items-center justify-center bg-slate-900 text-amber-50 px-4 py-3 text-sm font-semibold no-underline"
                 />
-                <Button asChild className="bg-amber-100 text-slate-900 hover:bg-amber-50 w-full">
+                <Button
+                  asChild
+                  className="bg-amber-100 text-slate-900 hover:bg-amber-50 w-full"
+                >
                   <Link
                     href={agentInfo.phoneTel}
                     className="flex items-center justify-center gap-2 no-underline"

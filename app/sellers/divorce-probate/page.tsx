@@ -26,7 +26,8 @@ export const metadata: Metadata = pageMetadata({
 
 const faqs = [
   {
-    question: "Can Dr. Jan Duffy coordinate with attorneys on a divorce or probate sale?",
+    question:
+      "Can Dr. Jan Duffy coordinate with attorneys on a divorce or probate sale?",
     answer:
       "Yes. She works with your counsel on timelines, court or stipulation requirements, and clean contract language while keeping communications professional and discreet.",
   },
@@ -47,7 +48,9 @@ export default function DivorceProbatePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(generateFAQSchema(faqs)) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(generateFAQSchema(faqs)),
+        }}
       />
       <Navbar />
       <main>
@@ -56,7 +59,10 @@ export default function DivorceProbatePage() {
           h1="Divorce or probate sale — who should guide the listing?"
           subhead="Discreet, process-driven representation from Dr. Jan Duffy at Berkshire Hathaway HomeServices Nevada Properties."
           imageKey="mission"
-          primaryCta={{ label: "Book Private Appointment", calendly: "appointment" }}
+          primaryCta={{
+            label: "Book Private Appointment",
+            calendly: "appointment",
+          }}
           secondaryCta={{ label: "Contact", href: "/contact" }}
         />
         <RealScoutOfficeWidget
@@ -71,9 +77,10 @@ export default function DivorceProbatePage() {
               Why hire Dr. Jan Duffy for sensitive sales
             </h2>
             <p className="text-slate-600 leading-relaxed">
-              These transactions need clear documentation, calm communication, and realistic
-              pricing. Dr. Jan Duffy keeps the real estate track moving while your legal team
-              handles the rest. Call <a href={agentInfo.phoneTel}>{agentInfo.phone}</a>.
+              These transactions need clear documentation, calm communication,
+              and realistic pricing. Dr. Jan Duffy keeps the real estate track
+              moving while your legal team handles the rest. Call{" "}
+              <a href={agentInfo.phoneTel}>{agentInfo.phone}</a>.
             </p>
             <h3 className="text-xl font-semibold text-slate-900">Next steps</h3>
             <p className="text-slate-600">

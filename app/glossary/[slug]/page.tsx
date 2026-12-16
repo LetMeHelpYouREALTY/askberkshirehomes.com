@@ -19,7 +19,9 @@ export async function generateStaticParams() {
   return GLOSSARY_TERMS.map((term) => ({ slug: term.slug }));
 }
 
-export async function generateMetadata({ params }: GlossaryTermPageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: GlossaryTermPageProps): Promise<Metadata> {
   const { slug } = await params;
   const term = getGlossaryTerm(slug);
   if (!term) {
@@ -56,7 +58,9 @@ function RelatedTerms({ term }: { term: GlossaryTerm }) {
 
   return (
     <div className="mt-10 pt-8 border-t border-slate-200">
-      <h2 className="text-lg font-semibold text-slate-900 mb-4">Related terms</h2>
+      <h2 className="text-lg font-semibold text-slate-900 mb-4">
+        Related terms
+      </h2>
       <ul className="flex flex-wrap gap-3">
         {related.map((r) => (
           <li key={r.slug}>
@@ -73,7 +77,9 @@ function RelatedTerms({ term }: { term: GlossaryTerm }) {
   );
 }
 
-export default async function GlossaryTermPage({ params }: GlossaryTermPageProps) {
+export default async function GlossaryTermPage({
+  params,
+}: GlossaryTermPageProps) {
   const { slug } = await params;
   const term = getGlossaryTerm(slug);
   if (!term) {
@@ -103,10 +109,15 @@ export default async function GlossaryTermPage({ params }: GlossaryTermPageProps
       <Navbar />
       <main className="py-12 md:py-16 pt-28">
         <article className="container mx-auto px-4 max-w-3xl">
-          <Link href="/" className="text-blue-700 text-sm font-medium hover:underline mb-6 inline-block">
+          <Link
+            href="/"
+            className="text-blue-700 text-sm font-medium hover:underline mb-6 inline-block"
+          >
             ← All glossary terms
           </Link>
-          <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">{term.term}</h1>
+          <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+            {term.term}
+          </h1>
           <p className="text-xl text-slate-600 mb-8">{term.shortDefinition}</p>
           <div className="prose prose-slate max-w-none space-y-4 text-slate-700">
             {term.body.map((paragraph) => (
@@ -115,10 +126,15 @@ export default async function GlossaryTermPage({ params }: GlossaryTermPageProps
           </div>
           <RelatedTerms term={term} />
           <div className="mt-12 p-6 bg-slate-50 rounded-lg border border-slate-200">
-            <p className="font-semibold text-slate-900 mb-2">Need this explained for your deal?</p>
+            <p className="font-semibold text-slate-900 mb-2">
+              Need this explained for your deal?
+            </p>
             <p className="text-slate-600 text-sm mb-4">
               Call {agentInfo.name} at{" "}
-              <a href={agentInfo.phoneTel} className="text-blue-700 font-medium">
+              <a
+                href={agentInfo.phoneTel}
+                className="text-blue-700 font-medium"
+              >
                 {agentInfo.phone}
               </a>{" "}
               or visit{" "}

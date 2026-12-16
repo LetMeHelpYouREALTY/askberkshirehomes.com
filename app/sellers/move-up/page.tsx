@@ -26,7 +26,8 @@ export const metadata: Metadata = pageMetadata({
 
 const faqs = [
   {
-    question: "Can one Berkshire Hathaway HomeServices agent handle both sides of a move-up?",
+    question:
+      "Can one Berkshire Hathaway HomeServices agent handle both sides of a move-up?",
     answer:
       "Yes. Dr. Jan Duffy prices your current home, stages the listing launch, and runs the search for your next property so contingencies and closing dates stay synchronized.",
   },
@@ -47,7 +48,9 @@ export default function MoveUpPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(generateFAQSchema(faqs)) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(generateFAQSchema(faqs)),
+        }}
       />
       <Navbar />
       <main>
@@ -56,7 +59,10 @@ export default function MoveUpPage() {
           h1="Moving up in Las Vegas — how do you sell and buy without gaps?"
           subhead="One Berkshire Hathaway HomeServices agent for both sides: Dr. Jan Duffy on equity, contingencies, and the next address."
           imageKey="modernInterior"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
           secondaryCta={{ label: "Seller path", href: "/sellers" }}
         />
         <RealScoutOfficeWidget
@@ -71,14 +77,18 @@ export default function MoveUpPage() {
               Why hire Dr. Jan Duffy for a move-up
             </h2>
             <p className="text-slate-600 leading-relaxed">
-              Move-ups fail when listing and purchase calendars drift. Dr. Jan Duffy keeps both
-              deals on one timeline and uses Berkshire Hathaway HomeServices marketing for the sale.
-              Call <a href={agentInfo.phoneTel}>{agentInfo.phone}</a>.
+              Move-ups fail when listing and purchase calendars drift. Dr. Jan
+              Duffy keeps both deals on one timeline and uses Berkshire Hathaway
+              HomeServices marketing for the sale. Call{" "}
+              <a href={agentInfo.phoneTel}>{agentInfo.phone}</a>.
             </p>
-            <h3 className="text-xl font-semibold text-slate-900">What to decide before showings</h3>
+            <h3 className="text-xl font-semibold text-slate-900">
+              What to decide before showings
+            </h3>
             <p className="text-slate-600 leading-relaxed">
-              Must-have square footage, HOA tolerance, and max payment after your sale closes. Then
-              use the office listings above and book a showing when a home fits.
+              Must-have square footage, HOA tolerance, and max payment after
+              your sale closes. Then use the office listings above and book a
+              showing when a home fits.
             </p>
             <p className="text-sm text-slate-500">
               Related: <Link href="/buyers">buyer path</Link> ·{" "}
@@ -86,7 +96,10 @@ export default function MoveUpPage() {
             </p>
           </div>
         </section>
-        <HomeFindingQuestions heading="Move-up questions answered" items={faqs} />
+        <HomeFindingQuestions
+          heading="Move-up questions answered"
+          items={faqs}
+        />
         <CalendlyTrio primary="buyerConsultation" />
         <NapStrip />
       </main>
