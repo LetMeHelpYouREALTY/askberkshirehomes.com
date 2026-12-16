@@ -18,8 +18,15 @@ import { agentInfo } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Find a Home in Sun City Aliante | 55+ | Dr. Jan Duffy",
-  description: "How do you find a 55+ home in Sun City Aliante? Dr. Jan Duffy answers HOA, amenities, and pricing with Berkshire Hathaway HomeServices guidance. $280,000 - $550,000. Call (702) 842-1192.",
-  keywords: ["Sun City Aliante homes for sale","Sun City Aliante 55+","Las Vegas active adult communities","Dr. Jan Duffy","Berkshire Hathaway HomeServices"],
+  description:
+    "How do you find a 55+ home in Sun City Aliante? Dr. Jan Duffy answers HOA, amenities, and pricing with Berkshire Hathaway HomeServices guidance. $280,000 - $550,000. Call (702) 842-1192.",
+  keywords: [
+    "Sun City Aliante homes for sale",
+    "Sun City Aliante 55+",
+    "Las Vegas active adult communities",
+    "Dr. Jan Duffy",
+    "Berkshire Hathaway HomeServices",
+  ],
 };
 
 const breadcrumbs = [
@@ -30,38 +37,48 @@ const breadcrumbs = [
 
 const faqs = [
   {
-    "question": "What is the typical price range in Sun City Aliante?",
-    "answer": "Homes commonly trade around $280,000 - $550,000, depending on square footage, updates, and view or golf premiums. Dr. Jan Duffy confirms street-level comps before you offer."
+    question: "What is the typical price range in Sun City Aliante?",
+    answer:
+      "Homes commonly trade around $280,000 - $550,000, depending on square footage, updates, and view or golf premiums. Dr. Jan Duffy confirms street-level comps before you offer.",
   },
   {
-    "question": "What amenities does Sun City Aliante include?",
-    "answer": "Sun City Aliante offers 2,800+ homes with golf, pools, fitness, and typically lower entry prices than Summerlin or Anthem Sun City products. Exact access rules and fees are in the HOA documents — she reviews those with you during the search."
+    question: "What amenities does Sun City Aliante include?",
+    answer:
+      "Sun City Aliante offers 2,800+ homes with golf, pools, fitness, and typically lower entry prices than Summerlin or Anthem Sun City products. Exact access rules and fees are in the HOA documents — she reviews those with you during the search.",
   },
   {
-    "question": "Why hire Dr. Jan Duffy for a Sun City Aliante search?",
-    "answer": "Age verification, HOA rental rules, and amenity tradeoffs are specific. As a Berkshire Hathaway HomeServices agent, she keeps strategy, tours, and offers personal — including CA/AZ relocation timing."
+    question: "Why hire Dr. Jan Duffy for a Sun City Aliante search?",
+    answer:
+      "Age verification, HOA rental rules, and amenity tradeoffs are specific. As a Berkshire Hathaway HomeServices agent, she keeps strategy, tours, and offers personal — including CA/AZ relocation timing.",
   },
   {
-    "question": "How do I start touring Sun City Aliante?",
-    "answer": "Book a buyer consultation, filter the 55+ price band in the MLS widget, then schedule a home showing for addresses that match your must-haves."
-  }
+    question: "How do I start touring Sun City Aliante?",
+    answer:
+      "Book a buyer consultation, filter the 55+ price band in the MLS widget, then schedule a home showing for addresses that match your must-haves.",
+  },
 ];
 
 const pageSchemas = combineSchemas(
   generateBreadcrumbSchema(breadcrumbs),
   generateSeniorCommunitySchema({
     name: "Sun City Aliante",
-    description: "Sun City Aliante offers 2,800+ homes with golf, pools, fitness, and typically lower entry prices than Summerlin or Anthem Sun City products.",
+    description:
+      "Sun City Aliante offers 2,800+ homes with golf, pools, fitness, and typically lower entry prices than Summerlin or Anthem Sun City products.",
     priceRange: "$280,000 - $550,000",
     numberOfHomes: 2800,
-    amenities: [{"name":"Golf","description":"18-hole golf course"},{"name":"Fitness center","description":"Community fitness facilities"},{"name":"Pools","description":"Community pools"},{"name":"Tennis","description":"Tennis courts"}],
+    amenities: [
+      { name: "Golf", description: "18-hole golf course" },
+      { name: "Fitness center", description: "Community fitness facilities" },
+      { name: "Pools", description: "Community pools" },
+      { name: "Tennis", description: "Tennis courts" },
+    ],
     latitude: 36.312,
     longitude: -115.21,
     addressLocality: "North Las Vegas",
     hoaFees: "$140–$175/mo",
     ageRestriction: "55+",
   }),
-  generateFAQSchema(faqs)
+  generateFAQSchema(faqs),
 );
 
 export default function Page() {
@@ -75,8 +92,14 @@ export default function Page() {
           h1="Can you find full Sun City amenities at a lower price in Aliante?"
           subhead="Dr. Jan Duffy compares Sun City Aliante inventory, HOA fees, and golf access for buyers prioritizing value in North Las Vegas."
           imageKey="services"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
-          secondaryCta={{ label: "All 55+ communities", href: "/55-plus-communities" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
+          secondaryCta={{
+            label: "All 55+ communities",
+            href: "/55-plus-communities",
+          }}
         />
 
         <RealScoutOfficeWidget
@@ -93,7 +116,12 @@ export default function Page() {
                 What buyers ask about Sun City Aliante
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Sun City Aliante offers 2,800+ homes with golf, pools, fitness, and typically lower entry prices than Summerlin or Anthem Sun City products. Typical pricing sits around $280,000–$550,000; HOA fees are about $140–$175/mo. Dr. Jan Duffy confirms age-occupancy rules and amenity access before you write an offer.
+                Sun City Aliante offers 2,800+ homes with golf, pools, fitness,
+                and typically lower entry prices than Summerlin or Anthem Sun
+                City products. Typical pricing sits around $280,000–$550,000;
+                HOA fees are about $140–$175/mo. Dr. Jan Duffy confirms
+                age-occupancy rules and amenity access before you write an
+                offer.
               </p>
             </div>
             <div>
@@ -101,11 +129,15 @@ export default function Page() {
                 Why hire Dr. Jan Duffy for 55+ searches
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Active-adult purchases mix lifestyle amenities with legal occupancy rules. Berkshire
-                Hathaway HomeServices representation keeps documents and negotiations professional;
-                Dr. Jan keeps the guidance personal — including California and Arizona relocators
+                Active-adult purchases mix lifestyle amenities with legal
+                occupancy rules. Berkshire Hathaway HomeServices representation
+                keeps documents and negotiations professional; Dr. Jan keeps the
+                guidance personal — including California and Arizona relocators
                 comparing Nevada dues and taxes. Call{" "}
-                <a href={agentInfo.phoneTel} className="font-medium text-slate-900 underline-offset-2 hover:underline">
+                <a
+                  href={agentInfo.phoneTel}
+                  className="font-medium text-slate-900 underline-offset-2 hover:underline"
+                >
                   {agentInfo.phone}
                 </a>
                 .

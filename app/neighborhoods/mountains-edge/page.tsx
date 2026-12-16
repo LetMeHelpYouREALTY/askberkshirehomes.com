@@ -17,17 +17,27 @@ import { agentInfo } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Find a Home in Mountains Edge | Dr. Jan Duffy",
-  description: "How do you find a home in Mountains Edge? Dr. Jan Duffy answers price, HOA, and tour questions with Berkshire Hathaway HomeServices representation. Median near $475,000. Call (702) 842-1192.",
-  keywords: ["Mountains Edge homes for sale","Mountains Edge real estate","Dr. Jan Duffy Mountains Edge","Berkshire Hathaway HomeServices Las Vegas","luxury home search Las Vegas"],
+  description:
+    "How do you find a home in Mountains Edge? Dr. Jan Duffy answers price, HOA, and tour questions with Berkshire Hathaway HomeServices representation. Median near $475,000. Call (702) 842-1192.",
+  keywords: [
+    "Mountains Edge homes for sale",
+    "Mountains Edge real estate",
+    "Dr. Jan Duffy Mountains Edge",
+    "Berkshire Hathaway HomeServices Las Vegas",
+    "luxury home search Las Vegas",
+  ],
 };
 
-const breadcrumbs = [{"name":"Home","url":"/"},{"name":"Neighborhoods","url":"/neighborhoods"},{"name":"Mountains Edge","url":"/neighborhoods/mountains-edge"}];
+const breadcrumbs = [
+  { name: "Home", url: "/" },
+  { name: "Neighborhoods", url: "/neighborhoods" },
+  { name: "Mountains Edge", url: "/neighborhoods/mountains-edge" },
+];
 
 const faqs = [
   {
     question: "What is the median price in Mountains Edge?",
-    answer:
-      "About $475,000. View lots and upgraded homes trade higher.",
+    answer: "About $475,000. View lots and upgraded homes trade higher.",
   },
   {
     question: "What amenities are common?",
@@ -51,13 +61,14 @@ const pageSchemas = combineSchemas(
   generateNeighborhoodSchema({
     name: "Mountains Edge",
     slug: "mountains-edge",
-    description: "Mountains Edge in southwest Las Vegas — mountain views, parks, master-planned amenities, median near $475,000.",
+    description:
+      "Mountains Edge in southwest Las Vegas — mountain views, parks, master-planned amenities, median near $475,000.",
     medianPrice: "$475,000",
     latitude: 36.006,
     longitude: -115.266,
     containedIn: "Las Vegas",
   }),
-  generateFAQSchema(faqs)
+  generateFAQSchema(faqs),
 );
 
 export default function Page() {
@@ -71,7 +82,10 @@ export default function Page() {
           h1="How do you find a Mountains Edge home with the right views and price?"
           subhead="Southwest Las Vegas mountain-view lots and HOA facts — Dr. Jan Duffy helps you shortlist before touring."
           imageKey="services"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
           secondaryCta={{ label: "All neighborhoods", href: "/neighborhoods" }}
         />
 
@@ -89,7 +103,8 @@ export default function Page() {
                 Views vs interior lots
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                View premiums are real. Dr. Jan Duffy shows street-level comps so you know what the mountain vista actually costs.
+                View premiums are real. Dr. Jan Duffy shows street-level comps
+                so you know what the mountain vista actually costs.
               </p>
             </div>
             <div>
@@ -97,7 +112,8 @@ export default function Page() {
                 Southwest Las Vegas logistics
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Drive times to the Strip, I-15, and employment centers shape the search. She builds the tour route around your work week.
+                Drive times to the Strip, I-15, and employment centers shape the
+                search. She builds the tour route around your work week.
               </p>
             </div>
             <div>
@@ -105,12 +121,16 @@ export default function Page() {
                 BHHS buyer representation
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                One agent, clear answers, RealScout inventory — including support if you are selling in California or Arizona.
+                One agent, clear answers, RealScout inventory — including
+                support if you are selling in California or Arizona.
               </p>
             </div>
             <p className="text-sm text-slate-500">
               Questions? Call{" "}
-              <a href={agentInfo.phoneTel} className="font-medium text-slate-900 underline-offset-2 hover:underline">
+              <a
+                href={agentInfo.phoneTel}
+                className="font-medium text-slate-900 underline-offset-2 hover:underline"
+              >
                 {agentInfo.phone}
               </a>
               .

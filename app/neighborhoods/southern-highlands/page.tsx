@@ -17,11 +17,22 @@ import { agentInfo } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Find a Home in Southern Highlands | Dr. Jan Duffy",
-  description: "How do you find a home in Southern Highlands? Dr. Jan Duffy answers price, HOA, and tour questions with Berkshire Hathaway HomeServices representation. Median near $750,000. Call (702) 842-1192.",
-  keywords: ["Southern Highlands homes for sale","Southern Highlands real estate","Dr. Jan Duffy Southern Highlands","Berkshire Hathaway HomeServices Las Vegas","luxury home search Las Vegas"],
+  description:
+    "How do you find a home in Southern Highlands? Dr. Jan Duffy answers price, HOA, and tour questions with Berkshire Hathaway HomeServices representation. Median near $750,000. Call (702) 842-1192.",
+  keywords: [
+    "Southern Highlands homes for sale",
+    "Southern Highlands real estate",
+    "Dr. Jan Duffy Southern Highlands",
+    "Berkshire Hathaway HomeServices Las Vegas",
+    "luxury home search Las Vegas",
+  ],
 };
 
-const breadcrumbs = [{"name":"Home","url":"/"},{"name":"Neighborhoods","url":"/neighborhoods"},{"name":"Southern Highlands","url":"/neighborhoods/southern-highlands"}];
+const breadcrumbs = [
+  { name: "Home", url: "/" },
+  { name: "Neighborhoods", url: "/neighborhoods" },
+  { name: "Southern Highlands", url: "/neighborhoods/southern-highlands" },
+];
 
 const faqs = [
   {
@@ -51,13 +62,14 @@ const pageSchemas = combineSchemas(
   generateNeighborhoodSchema({
     name: "Southern Highlands",
     slug: "southern-highlands",
-    description: "Southern Highlands — master-planned golf community in southwest Las Vegas with mountain views and a median near $750,000.",
+    description:
+      "Southern Highlands — master-planned golf community in southwest Las Vegas with mountain views and a median near $750,000.",
     medianPrice: "$750,000",
     latitude: 35.995,
     longitude: -115.206,
     containedIn: "Las Vegas",
   }),
-  generateFAQSchema(faqs)
+  generateFAQSchema(faqs),
 );
 
 export default function Page() {
@@ -71,7 +83,10 @@ export default function Page() {
           h1="Want a Southern Highlands home — which questions come first?"
           subhead="Golf, gate, and mountain-view premiums explained by Dr. Jan Duffy before you tour southwest Las Vegas luxury inventory."
           imageKey="desertEstate"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
           secondaryCta={{ label: "All neighborhoods", href: "/neighborhoods" }}
         />
 
@@ -89,7 +104,9 @@ export default function Page() {
                 Southern Highlands buyer checklist
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Ask about golf memberships, gate structure, HOA caps, and drive time to I-15. Dr. Jan Duffy turns that checklist into a filtered MLS shortlist.
+                Ask about golf memberships, gate structure, HOA caps, and drive
+                time to I-15. Dr. Jan Duffy turns that checklist into a filtered
+                MLS shortlist.
               </p>
             </div>
             <div>
@@ -97,7 +114,8 @@ export default function Page() {
                 Luxury without guessing comps
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                View lots and golf-course frontage price differently than interior streets. BHHS comps keep offers grounded.
+                View lots and golf-course frontage price differently than
+                interior streets. BHHS comps keep offers grounded.
               </p>
             </div>
             <div>
@@ -105,12 +123,16 @@ export default function Page() {
                 Personal representation
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Strategy stays with Dr. Jan — ideal when you are relocating from California or Arizona and need one accountable agent.
+                Strategy stays with Dr. Jan — ideal when you are relocating from
+                California or Arizona and need one accountable agent.
               </p>
             </div>
             <p className="text-sm text-slate-500">
               Questions? Call{" "}
-              <a href={agentInfo.phoneTel} className="font-medium text-slate-900 underline-offset-2 hover:underline">
+              <a
+                href={agentInfo.phoneTel}
+                className="font-medium text-slate-900 underline-offset-2 hover:underline"
+              >
                 {agentInfo.phone}
               </a>
               .

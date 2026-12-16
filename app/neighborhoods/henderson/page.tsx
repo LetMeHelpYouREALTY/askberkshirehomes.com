@@ -17,11 +17,22 @@ import { agentInfo } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Find a Home in Henderson | Dr. Jan Duffy",
-  description: "How do you find a home in Henderson? Dr. Jan Duffy answers price, HOA, and tour questions with Berkshire Hathaway HomeServices representation. Median near $485,000. Call (702) 842-1192.",
-  keywords: ["Henderson homes for sale","Henderson real estate","Dr. Jan Duffy Henderson","Berkshire Hathaway HomeServices Las Vegas","luxury home search Las Vegas"],
+  description:
+    "How do you find a home in Henderson? Dr. Jan Duffy answers price, HOA, and tour questions with Berkshire Hathaway HomeServices representation. Median near $485,000. Call (702) 842-1192.",
+  keywords: [
+    "Henderson homes for sale",
+    "Henderson real estate",
+    "Dr. Jan Duffy Henderson",
+    "Berkshire Hathaway HomeServices Las Vegas",
+    "luxury home search Las Vegas",
+  ],
 };
 
-const breadcrumbs = [{"name":"Home","url":"/"},{"name":"Neighborhoods","url":"/neighborhoods"},{"name":"Henderson","url":"/neighborhoods/henderson"}];
+const breadcrumbs = [
+  { name: "Home", url: "/" },
+  { name: "Neighborhoods", url: "/neighborhoods" },
+  { name: "Henderson", url: "/neighborhoods/henderson" },
+];
 
 const faqs = [
   {
@@ -35,7 +46,8 @@ const faqs = [
       "Most out-of-state buyers compare Green Valley, Anthem/Inspirada, and Lake Las Vegas for amenities and drive times. Dr. Jan Duffy schedules area tours after a consultation so you feel the differences in one day.",
   },
   {
-    question: "Can Dr. Jan Duffy help if I am moving from California or Arizona?",
+    question:
+      "Can Dr. Jan Duffy help if I am moving from California or Arizona?",
     answer:
       "Yes. She regularly guides CA and AZ buyers through Nevada closing norms and uses Berkshire Hathaway HomeServices referrals when you still need support in your current state.",
   },
@@ -51,13 +63,14 @@ const pageSchemas = combineSchemas(
   generateNeighborhoodSchema({
     name: "Henderson",
     slug: "henderson",
-    description: "Henderson, Nevada’s second-largest city, with master-planned communities, Lake Las Vegas, Green Valley retail, and a typical median near $485,000.",
+    description:
+      "Henderson, Nevada’s second-largest city, with master-planned communities, Lake Las Vegas, Green Valley retail, and a typical median near $485,000.",
     medianPrice: "$485,000",
     latitude: 36.0395,
     longitude: -114.9817,
     containedIn: "Henderson",
   }),
-  generateFAQSchema(faqs)
+  generateFAQSchema(faqs),
 );
 
 export default function Page() {
@@ -71,7 +84,10 @@ export default function Page() {
           h1="How do you find the right home in Henderson?"
           subhead="Compare Green Valley, Anthem, Inspirada, and Lake Las Vegas with Dr. Jan Duffy — clear answers on price, HOAs, and commute before you book showings."
           imageKey="services"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
           secondaryCta={{ label: "All neighborhoods", href: "/neighborhoods" }}
         />
 
@@ -89,7 +105,10 @@ export default function Page() {
                 Henderson vs Las Vegas — what buyers need to know
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Henderson often means different city services, HOA structures, and commute patterns to the airport or Strip. Dr. Jan Duffy translates those differences into a practical shortlist, not a marketing brochure.
+                Henderson often means different city services, HOA structures,
+                and commute patterns to the airport or Strip. Dr. Jan Duffy
+                translates those differences into a practical shortlist, not a
+                marketing brochure.
               </p>
             </div>
             <div>
@@ -97,7 +116,10 @@ export default function Page() {
                 Master-planned options without the guesswork
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                From Green Valley Ranch to Anthem and Inspirada, floor plans and amenity packages vary widely. BHHS representation means you see true comps and builder vs resale tradeoffs before you write an offer.
+                From Green Valley Ranch to Anthem and Inspirada, floor plans and
+                amenity packages vary widely. BHHS representation means you see
+                true comps and builder vs resale tradeoffs before you write an
+                offer.
               </p>
             </div>
             <div>
@@ -105,12 +127,17 @@ export default function Page() {
                 Why Dr. Jan for Henderson searches
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                She keeps strategy, showings, and offer review with one agent. California and Arizona buyers get Nevada tax and HOA document walkthroughs as part of the same search.
+                She keeps strategy, showings, and offer review with one agent.
+                California and Arizona buyers get Nevada tax and HOA document
+                walkthroughs as part of the same search.
               </p>
             </div>
             <p className="text-sm text-slate-500">
               Questions? Call{" "}
-              <a href={agentInfo.phoneTel} className="font-medium text-slate-900 underline-offset-2 hover:underline">
+              <a
+                href={agentInfo.phoneTel}
+                className="font-medium text-slate-900 underline-offset-2 hover:underline"
+              >
                 {agentInfo.phone}
               </a>
               .

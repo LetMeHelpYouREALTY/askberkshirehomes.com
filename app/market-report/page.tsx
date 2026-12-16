@@ -16,8 +16,14 @@ import { agentInfo } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Las Vegas Market Report for Home Buyers | Dr. Jan Duffy",
-  description: "How do you use a Las Vegas market report to find a home? Dr. Jan Duffy explains price bands, days on market, and next steps with BHHS representation. Call (702) 842-1192.",
-  keywords: ["Las Vegas market report","Las Vegas home prices","buyer market report","Dr. Jan Duffy"],
+  description:
+    "How do you use a Las Vegas market report to find a home? Dr. Jan Duffy explains price bands, days on market, and next steps with BHHS representation. Call (702) 842-1192.",
+  keywords: [
+    "Las Vegas market report",
+    "Las Vegas home prices",
+    "buyer market report",
+    "Dr. Jan Duffy",
+  ],
 };
 
 const breadcrumbs = [
@@ -27,26 +33,30 @@ const breadcrumbs = [
 
 const faqs = [
   {
-    "question": "How often is the Las Vegas market report updated?",
-    "answer": "Dr. Jan Duffy refreshes buyer-facing guidance as MLS conditions shift. For the latest read on your price band, book a consultation rather than relying on a static PDF alone."
+    question: "How often is the Las Vegas market report updated?",
+    answer:
+      "Dr. Jan Duffy refreshes buyer-facing guidance as MLS conditions shift. For the latest read on your price band, book a consultation rather than relying on a static PDF alone.",
   },
   {
-    "question": "Which numbers matter most for buyers?",
-    "answer": "Your payment comfort, days on market in your target villages, and list-to-sale ratios on comparable streets. Valley-wide averages are a starting point — not the offer strategy."
+    question: "Which numbers matter most for buyers?",
+    answer:
+      "Your payment comfort, days on market in your target villages, and list-to-sale ratios on comparable streets. Valley-wide averages are a starting point — not the offer strategy.",
   },
   {
-    "question": "Can the report help California or Arizona relocators?",
-    "answer": "Yes. Comparing Nevada payment and HOA costs to your current market is part of the first conversation with Dr. Jan Duffy."
+    question: "Can the report help California or Arizona relocators?",
+    answer:
+      "Yes. Comparing Nevada payment and HOA costs to your current market is part of the first conversation with Dr. Jan Duffy.",
   },
   {
-    "question": "What is the next step after reading the report?",
-    "answer": "Filter listings above, schedule a buyer consultation, then book showings for homes that fit the plan."
-  }
+    question: "What is the next step after reading the report?",
+    answer:
+      "Filter listings above, schedule a buyer consultation, then book showings for homes that fit the plan.",
+  },
 ];
 
 const pageSchemas = combineSchemas(
   generateBreadcrumbSchema(breadcrumbs),
-  generateFAQSchema(faqs)
+  generateFAQSchema(faqs),
 );
 
 export default function Page() {
@@ -60,7 +70,10 @@ export default function Page() {
           h1="How do you use a Las Vegas market report to find a home?"
           subhead="Price bands, days on market, and neighborhood comps — Dr. Jan Duffy turns the report into a shortlist and showing plan."
           imageKey="luxuryExterior"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
           secondaryCta={{ label: "Market insights", href: "/market-insights" }}
         />
 
@@ -78,9 +91,10 @@ export default function Page() {
                 What this report is for
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                A market report only helps if it changes which homes you tour. Dr. Jan Duffy walks
-                median prices, absorption, and luxury vs mid-market splits — then builds a RealScout
-                shortlist that matches your payment range.
+                A market report only helps if it changes which homes you tour.
+                Dr. Jan Duffy walks median prices, absorption, and luxury vs
+                mid-market splits — then builds a RealScout shortlist that
+                matches your payment range.
               </p>
             </div>
             <div>
@@ -88,11 +102,15 @@ export default function Page() {
                 BHHS data discipline, personal advice
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Berkshire Hathaway HomeServices agents see the same MLS — the difference is who
-                interprets it with you. Dr. Jan Duffy stays on the call, the tour, and the offer.
-                Relocating from California or Arizona? She syncs sale timing with Nevada purchase
-                strategy. Call{" "}
-                <a href={agentInfo.phoneTel} className="font-medium text-slate-900 underline-offset-2 hover:underline">
+                Berkshire Hathaway HomeServices agents see the same MLS — the
+                difference is who interprets it with you. Dr. Jan Duffy stays on
+                the call, the tour, and the offer. Relocating from California or
+                Arizona? She syncs sale timing with Nevada purchase strategy.
+                Call{" "}
+                <a
+                  href={agentInfo.phoneTel}
+                  className="font-medium text-slate-900 underline-offset-2 hover:underline"
+                >
                   {agentInfo.phone}
                 </a>
                 .

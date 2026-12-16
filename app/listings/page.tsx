@@ -17,8 +17,14 @@ import { agentInfo } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Las Vegas Homes for Sale | MLS Search with Dr. Jan Duffy",
-  description: "How do you search Las Vegas MLS homes without getting lost? Dr. Jan Duffy pairs live office listings with buyer strategy. Berkshire Hathaway HomeServices. Call (702) 842-1192.",
-  keywords: ["Las Vegas homes for sale","MLS listings Las Vegas","Henderson homes","Dr. Jan Duffy listings"],
+  description:
+    "How do you search Las Vegas MLS homes without getting lost? Dr. Jan Duffy pairs live office listings with buyer strategy. Berkshire Hathaway HomeServices. Call (702) 842-1192.",
+  keywords: [
+    "Las Vegas homes for sale",
+    "MLS listings Las Vegas",
+    "Henderson homes",
+    "Dr. Jan Duffy listings",
+  ],
 };
 
 const breadcrumbs = [
@@ -28,26 +34,30 @@ const breadcrumbs = [
 
 const faqs = [
   {
-    "question": "Are these listings the full Las Vegas MLS?",
-    "answer": "The RealScout office widget shows for-sale inventory available through Dr. Jan Duffy’s Berkshire Hathaway HomeServices office search. For off-market or coming-soon possibilities, ask in consultation."
+    question: "Are these listings the full Las Vegas MLS?",
+    answer:
+      "The RealScout office widget shows for-sale inventory available through Dr. Jan Duffy’s Berkshire Hathaway HomeServices office search. For off-market or coming-soon possibilities, ask in consultation.",
   },
   {
-    "question": "What price range should I filter first?",
-    "answer": "Start where your payment is comfortable after HOA and taxes. Dr. Jan Duffy helps set a realistic band before you fall in love with out-of-reach homes."
+    question: "What price range should I filter first?",
+    answer:
+      "Start where your payment is comfortable after HOA and taxes. Dr. Jan Duffy helps set a realistic band before you fall in love with out-of-reach homes.",
   },
   {
-    "question": "Can I search if I am still in California or Arizona?",
-    "answer": "Yes. Many clients shortlist remotely, then fly in for a concentrated showing day she organizes in advance."
+    question: "Can I search if I am still in California or Arizona?",
+    answer:
+      "Yes. Many clients shortlist remotely, then fly in for a concentrated showing day she organizes in advance.",
   },
   {
-    "question": "How do I schedule a tour?",
-    "answer": "Save addresses from the widget, then book a home showing or start with a buyer consultation if your criteria are still forming."
-  }
+    question: "How do I schedule a tour?",
+    answer:
+      "Save addresses from the widget, then book a home showing or start with a buyer consultation if your criteria are still forming.",
+  },
 ];
 
 const pageSchemas = combineSchemas(
   generateBreadcrumbSchema(breadcrumbs),
-  generateFAQSchema(faqs)
+  generateFAQSchema(faqs),
 );
 
 export default function Page() {
@@ -61,8 +71,14 @@ export default function Page() {
           h1="How do you search Las Vegas homes for sale without wasting weekends?"
           subhead="Live MLS inventory first — then Dr. Jan Duffy turns filters into a showing plan with Berkshire Hathaway HomeServices representation."
           imageKey="luxuryExterior"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
-          secondaryCta={{ label: "Neighborhood guides", href: "/neighborhoods" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
+          secondaryCta={{
+            label: "Neighborhood guides",
+            href: "/neighborhoods",
+          }}
         />
 
         <RealScoutOfficeWidget
@@ -79,9 +95,10 @@ export default function Page() {
                 Search, then strategy
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                The widget above is the start — not the whole process. Dr. Jan Duffy helps you set
-                must-haves, avoid HOA surprises, and sequence tours so you compare the right three
-                homes, not thirty tabs.
+                The widget above is the start — not the whole process. Dr. Jan
+                Duffy helps you set must-haves, avoid HOA surprises, and
+                sequence tours so you compare the right three homes, not thirty
+                tabs.
               </p>
             </div>
             <div>
@@ -89,23 +106,36 @@ export default function Page() {
                 Why hire Dr. Jan for MLS search
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Anyone can scroll listings. A Berkshire Hathaway HomeServices agent who knows your
-                criteria protects you on pricing, inspections, and timing — including CA/AZ
-                relocation logistics. Call{" "}
-                <a href={agentInfo.phoneTel} className="font-medium text-slate-900 underline-offset-2 hover:underline">
+                Anyone can scroll listings. A Berkshire Hathaway HomeServices
+                agent who knows your criteria protects you on pricing,
+                inspections, and timing — including CA/AZ relocation logistics.
+                Call{" "}
+                <a
+                  href={agentInfo.phoneTel}
+                  className="font-medium text-slate-900 underline-offset-2 hover:underline"
+                >
                   {agentInfo.phone}
                 </a>
                 .
               </p>
             </div>
             <div className="flex flex-wrap gap-4 text-sm">
-              <Link href="/luxury-homes" className="font-semibold text-slate-900 underline underline-offset-4">
+              <Link
+                href="/luxury-homes"
+                className="font-semibold text-slate-900 underline underline-offset-4"
+              >
                 Luxury homes
               </Link>
-              <Link href="/new-construction" className="font-semibold text-slate-900 underline underline-offset-4">
+              <Link
+                href="/new-construction"
+                className="font-semibold text-slate-900 underline underline-offset-4"
+              >
                 New construction
               </Link>
-              <Link href="/55-plus-communities" className="font-semibold text-slate-900 underline underline-offset-4">
+              <Link
+                href="/55-plus-communities"
+                className="font-semibold text-slate-900 underline underline-offset-4"
+              >
                 55+ communities
               </Link>
             </div>

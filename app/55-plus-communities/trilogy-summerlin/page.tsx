@@ -18,50 +18,70 @@ import { agentInfo } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Find a Home in Trilogy at Summerlin | 55+ | Dr. Jan Duffy",
-  description: "How do you find a 55+ home in Trilogy at Summerlin? Dr. Jan Duffy answers HOA, amenities, and pricing with Berkshire Hathaway HomeServices guidance. $500,000 - $1,100,000. Call (702) 842-1192.",
-  keywords: ["Trilogy at Summerlin homes for sale","Trilogy at Summerlin 55+","Las Vegas active adult communities","Dr. Jan Duffy","Berkshire Hathaway HomeServices"],
+  description:
+    "How do you find a 55+ home in Trilogy at Summerlin? Dr. Jan Duffy answers HOA, amenities, and pricing with Berkshire Hathaway HomeServices guidance. $500,000 - $1,100,000. Call (702) 842-1192.",
+  keywords: [
+    "Trilogy at Summerlin homes for sale",
+    "Trilogy at Summerlin 55+",
+    "Las Vegas active adult communities",
+    "Dr. Jan Duffy",
+    "Berkshire Hathaway HomeServices",
+  ],
 };
 
 const breadcrumbs = [
   { name: "Home", url: "/" },
   { name: "55+ Communities", url: "/55-plus-communities" },
-  { name: "Trilogy at Summerlin", url: "/55-plus-communities/trilogy-summerlin" },
+  {
+    name: "Trilogy at Summerlin",
+    url: "/55-plus-communities/trilogy-summerlin",
+  },
 ];
 
 const faqs = [
   {
-    "question": "What is the typical price range in Trilogy at Summerlin?",
-    "answer": "Homes commonly trade around $500,000 - $1,100,000, depending on square footage, updates, and view or golf premiums. Dr. Jan Duffy confirms street-level comps before you offer."
+    question: "What is the typical price range in Trilogy at Summerlin?",
+    answer:
+      "Homes commonly trade around $500,000 - $1,100,000, depending on square footage, updates, and view or golf premiums. Dr. Jan Duffy confirms street-level comps before you offer.",
   },
   {
-    "question": "What amenities does Trilogy at Summerlin include?",
-    "answer": "Trilogy at Summerlin targets buyers who want resort-style dining, spa, fitness, and pool amenities in a smaller luxury 55+ footprint. Exact access rules and fees are in the HOA documents — she reviews those with you during the search."
+    question: "What amenities does Trilogy at Summerlin include?",
+    answer:
+      "Trilogy at Summerlin targets buyers who want resort-style dining, spa, fitness, and pool amenities in a smaller luxury 55+ footprint. Exact access rules and fees are in the HOA documents — she reviews those with you during the search.",
   },
   {
-    "question": "Why hire Dr. Jan Duffy for a Trilogy at Summerlin search?",
-    "answer": "Age verification, HOA rental rules, and amenity tradeoffs are specific. As a Berkshire Hathaway HomeServices agent, she keeps strategy, tours, and offers personal — including CA/AZ relocation timing."
+    question: "Why hire Dr. Jan Duffy for a Trilogy at Summerlin search?",
+    answer:
+      "Age verification, HOA rental rules, and amenity tradeoffs are specific. As a Berkshire Hathaway HomeServices agent, she keeps strategy, tours, and offers personal — including CA/AZ relocation timing.",
   },
   {
-    "question": "How do I start touring Trilogy at Summerlin?",
-    "answer": "Book a buyer consultation, filter the 55+ price band in the MLS widget, then schedule a home showing for addresses that match your must-haves."
-  }
+    question: "How do I start touring Trilogy at Summerlin?",
+    answer:
+      "Book a buyer consultation, filter the 55+ price band in the MLS widget, then schedule a home showing for addresses that match your must-haves.",
+  },
 ];
 
 const pageSchemas = combineSchemas(
   generateBreadcrumbSchema(breadcrumbs),
   generateSeniorCommunitySchema({
     name: "Trilogy at Summerlin",
-    description: "Trilogy at Summerlin targets buyers who want resort-style dining, spa, fitness, and pool amenities in a smaller luxury 55+ footprint.",
+    description:
+      "Trilogy at Summerlin targets buyers who want resort-style dining, spa, fitness, and pool amenities in a smaller luxury 55+ footprint.",
     priceRange: "$500,000 - $1,100,000",
     numberOfHomes: 800,
-    amenities: [{"name":"Dining","description":"On-site dining experiences"},{"name":"Spa","description":"Spa facilities"},{"name":"Fitness","description":"Upscale fitness center"},{"name":"Resort pool","description":"Resort-style pool"}],
+    amenities: [
+      { name: "Dining", description: "On-site dining experiences" },
+      { name: "Spa", description: "Spa facilities" },
+      { name: "Fitness", description: "Upscale fitness center" },
+      { name: "Resort pool", description: "Resort-style pool" },
+    ],
     latitude: 36.17,
     longitude: -115.34,
     addressLocality: "Las Vegas",
     hoaFees: "Resort-level dues",
     ageRestriction: "55+",
   }),
-  generateFAQSchema(faqs)
+  generateFAQSchema(faqs),
 );
 
 export default function Page() {
@@ -75,8 +95,14 @@ export default function Page() {
           h1="Searching for Trilogy at Summerlin — is resort-style 55+ worth it?"
           subhead="Luxury active-adult amenities and contemporary plans — Dr. Jan Duffy helps you weigh dues against lifestyle before touring."
           imageKey="services"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
-          secondaryCta={{ label: "All 55+ communities", href: "/55-plus-communities" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
+          secondaryCta={{
+            label: "All 55+ communities",
+            href: "/55-plus-communities",
+          }}
         />
 
         <RealScoutOfficeWidget
@@ -93,7 +119,12 @@ export default function Page() {
                 What buyers ask about Trilogy at Summerlin
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Trilogy at Summerlin targets buyers who want resort-style dining, spa, fitness, and pool amenities in a smaller luxury 55+ footprint. Typical pricing sits around $500,000–$1,100,000; expect resort-level HOA dues that match the amenity package. Dr. Jan Duffy confirms age-occupancy rules and amenity access before you write an offer.
+                Trilogy at Summerlin targets buyers who want resort-style
+                dining, spa, fitness, and pool amenities in a smaller luxury 55+
+                footprint. Typical pricing sits around $500,000–$1,100,000;
+                expect resort-level HOA dues that match the amenity package. Dr.
+                Jan Duffy confirms age-occupancy rules and amenity access before
+                you write an offer.
               </p>
             </div>
             <div>
@@ -101,11 +132,15 @@ export default function Page() {
                 Why hire Dr. Jan Duffy for 55+ searches
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Active-adult purchases mix lifestyle amenities with legal occupancy rules. Berkshire
-                Hathaway HomeServices representation keeps documents and negotiations professional;
-                Dr. Jan keeps the guidance personal — including California and Arizona relocators
+                Active-adult purchases mix lifestyle amenities with legal
+                occupancy rules. Berkshire Hathaway HomeServices representation
+                keeps documents and negotiations professional; Dr. Jan keeps the
+                guidance personal — including California and Arizona relocators
                 comparing Nevada dues and taxes. Call{" "}
-                <a href={agentInfo.phoneTel} className="font-medium text-slate-900 underline-offset-2 hover:underline">
+                <a
+                  href={agentInfo.phoneTel}
+                  className="font-medium text-slate-900 underline-offset-2 hover:underline"
+                >
                   {agentInfo.phone}
                 </a>
                 .

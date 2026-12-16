@@ -21,7 +21,8 @@ import { generateFAQSchema } from "@/lib/schema";
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: "Find a Home in Las Vegas with Dr. Jan Duffy | Berkshire Hathaway HomeServices",
+  title:
+    "Find a Home in Las Vegas with Dr. Jan Duffy | Berkshire Hathaway HomeServices",
   description:
     "How do you find the right home in Las Vegas, Nevada, California, or Arizona? Work with Dr. Jan Duffy, Berkshire Hathaway HomeServices. Buyer consultation: (702) 842-1192.",
   alternates: { canonical: `${siteUrl}/buyers` },
@@ -119,7 +120,10 @@ export default function BuyersPage() {
           h1="How do you find the right home in Las Vegas?"
           subhead="Straight answers for buyers searching Las Vegas, Nevada, California, and Arizona — with one Berkshire Hathaway HomeServices agent who stays on the deal."
           imageKey="modernInterior"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
           secondaryCta={{ label: "Browse luxury homes", href: "/luxury-homes" }}
         />
 
@@ -137,16 +141,22 @@ export default function BuyersPage() {
                 Why hire Dr. Jan Duffy as your buyer’s agent?
               </h2>
               <p className="text-slate-600 mb-8 leading-relaxed">
-                Finding a home is a series of sharp questions: budget, HOA rules, commute, and which
-                Berkshire Hathaway HomeServices agent will actually walk the contract with you.
-                Licensed since {agentStats.servingSince} with {agentStats.yearsInLasVegas} years in
-                Las Vegas and {agentStats.volumeClosed} in career sales volume.
+                Finding a home is a series of sharp questions: budget, HOA
+                rules, commute, and which Berkshire Hathaway HomeServices agent
+                will actually walk the contract with you. Licensed since{" "}
+                {agentStats.servingSince} with {agentStats.yearsInLasVegas}{" "}
+                years in Las Vegas and {agentStats.volumeClosed} in career sales
+                volume.
               </p>
               <ul className="space-y-6">
                 {uniquenessPoints.map((point) => (
                   <li key={point.title}>
-                    <h3 className="text-lg font-semibold text-slate-900 mb-1">{point.title}</h3>
-                    <p className="text-slate-600 text-sm leading-relaxed">{point.body}</p>
+                    <h3 className="text-lg font-semibold text-slate-900 mb-1">
+                      {point.title}
+                    </h3>
+                    <p className="text-slate-600 text-sm leading-relaxed">
+                      {point.body}
+                    </p>
                   </li>
                 ))}
               </ul>
@@ -169,14 +179,18 @@ export default function BuyersPage() {
               What does the home-buying process look like?
             </h2>
             <p className="text-slate-600 mb-10 max-w-2xl leading-relaxed">
-              Three moves — consultation, shortlist, showing — keep weekends from disappearing into
-              the wrong open houses.
+              Three moves — consultation, shortlist, showing — keep weekends
+              from disappearing into the wrong open houses.
             </p>
             <div className="grid md:grid-cols-3 gap-8">
               {processSteps.map((step) => (
                 <article key={step.title}>
-                  <h3 className="font-display text-xl text-slate-900 mb-2">{step.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{step.body}</p>
+                  <h3 className="font-display text-xl text-slate-900 mb-2">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {step.body}
+                  </p>
                 </article>
               ))}
             </div>
@@ -189,8 +203,8 @@ export default function BuyersPage() {
               Which buyer path matches your question?
             </h2>
             <p className="text-slate-600 mb-10 max-w-2xl leading-relaxed">
-              Same agent, different starting questions — first purchase, California equity, luxury
-              inventory, or a full move.
+              Same agent, different starting questions — first purchase,
+              California equity, luxury inventory, or a full move.
             </p>
             <div className="grid md:grid-cols-2 gap-6">
               {buyerPaths.map((path) => (
@@ -199,8 +213,12 @@ export default function BuyersPage() {
                   href={path.href}
                   className="block border border-stone-200 p-6 no-underline hover:border-slate-400 transition-colors"
                 >
-                  <h3 className="font-display text-xl text-slate-900 mb-2">{path.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{path.body}</p>
+                  <h3 className="font-display text-xl text-slate-900 mb-2">
+                    {path.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {path.body}
+                  </p>
                 </Link>
               ))}
             </div>
@@ -228,7 +246,8 @@ export default function BuyersPage() {
               >
                 {agentInfo.phone}
               </a>{" "}
-              or book a buyer consultation below — then search live listings and schedule a showing.
+              or book a buyer consultation below — then search live listings and
+              schedule a showing.
             </p>
           </div>
         </section>

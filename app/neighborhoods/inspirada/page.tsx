@@ -17,17 +17,27 @@ import { agentInfo } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Find a Home in Inspirada | Dr. Jan Duffy",
-  description: "How do you find a home in Inspirada? Dr. Jan Duffy answers price, HOA, and tour questions with Berkshire Hathaway HomeServices representation. Median near $525,000. Call (702) 842-1192.",
-  keywords: ["Inspirada homes for sale","Inspirada real estate","Dr. Jan Duffy Inspirada","Berkshire Hathaway HomeServices Las Vegas","luxury home search Las Vegas"],
+  description:
+    "How do you find a home in Inspirada? Dr. Jan Duffy answers price, HOA, and tour questions with Berkshire Hathaway HomeServices representation. Median near $525,000. Call (702) 842-1192.",
+  keywords: [
+    "Inspirada homes for sale",
+    "Inspirada real estate",
+    "Dr. Jan Duffy Inspirada",
+    "Berkshire Hathaway HomeServices Las Vegas",
+    "luxury home search Las Vegas",
+  ],
 };
 
-const breadcrumbs = [{"name":"Home","url":"/"},{"name":"Neighborhoods","url":"/neighborhoods"},{"name":"Inspirada","url":"/neighborhoods/inspirada"}];
+const breadcrumbs = [
+  { name: "Home", url: "/" },
+  { name: "Neighborhoods", url: "/neighborhoods" },
+  { name: "Inspirada", url: "/neighborhoods/inspirada" },
+];
 
 const faqs = [
   {
     question: "What is the median price in Inspirada?",
-    answer:
-      "About $525,000. Larger floor plans and premium lots price higher.",
+    answer: "About $525,000. Larger floor plans and premium lots price higher.",
   },
   {
     question: "What amenities do Inspirada buyers care about?",
@@ -51,13 +61,14 @@ const pageSchemas = combineSchemas(
   generateNeighborhoodSchema({
     name: "Inspirada",
     slug: "inspirada",
-    description: "Inspirada in Henderson — resort-style pools, walking trails, newer construction, median near $525,000.",
+    description:
+      "Inspirada in Henderson — resort-style pools, walking trails, newer construction, median near $525,000.",
     medianPrice: "$525,000",
     latitude: 35.963,
     longitude: -115.116,
     containedIn: "Henderson",
   }),
-  generateFAQSchema(faqs)
+  generateFAQSchema(faqs),
 );
 
 export default function Page() {
@@ -71,7 +82,10 @@ export default function Page() {
           h1="Looking for an Inspirada home — what do buyers ask first?"
           subhead="Resort-style Henderson living with clear HOA and floor-plan answers from Dr. Jan Duffy before you tour."
           imageKey="modernInterior"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
           secondaryCta={{ label: "All neighborhoods", href: "/neighborhoods" }}
         />
 
@@ -89,7 +103,9 @@ export default function Page() {
                 Inspirada questions that matter
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Pool access rules, solar leases, and lot premiums show up in almost every first call. Dr. Jan Duffy gets those answered up front.
+                Pool access rules, solar leases, and lot premiums show up in
+                almost every first call. Dr. Jan Duffy gets those answered up
+                front.
               </p>
             </div>
             <div>
@@ -97,7 +113,9 @@ export default function Page() {
                 Newer construction nuance
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Builder inventory and resales compete. She compares incentives versus move-in-ready resale under Berkshire Hathaway HomeServices representation.
+                Builder inventory and resales compete. She compares incentives
+                versus move-in-ready resale under Berkshire Hathaway
+                HomeServices representation.
               </p>
             </div>
             <div>
@@ -105,12 +123,16 @@ export default function Page() {
                 From CA/AZ to Henderson
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Relocators often want square footage and amenity access. She models payment and timeline in consultation one.
+                Relocators often want square footage and amenity access. She
+                models payment and timeline in consultation one.
               </p>
             </div>
             <p className="text-sm text-slate-500">
               Questions? Call{" "}
-              <a href={agentInfo.phoneTel} className="font-medium text-slate-900 underline-offset-2 hover:underline">
+              <a
+                href={agentInfo.phoneTel}
+                className="font-medium text-slate-900 underline-offset-2 hover:underline"
+              >
                 {agentInfo.phone}
               </a>
               .

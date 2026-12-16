@@ -16,8 +16,14 @@ import { agentInfo } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "New Construction Homes Las Vegas | Buyer Rep Dr. Jan Duffy",
-  description: "Should you buy new construction in Las Vegas? Dr. Jan Duffy explains builder contracts, incentives, and free buyer representation. Call (702) 842-1192.",
-  keywords: ["new construction Las Vegas","new homes Henderson","builder buyer agent","Dr. Jan Duffy"],
+  description:
+    "Should you buy new construction in Las Vegas? Dr. Jan Duffy explains builder contracts, incentives, and free buyer representation. Call (702) 842-1192.",
+  keywords: [
+    "new construction Las Vegas",
+    "new homes Henderson",
+    "builder buyer agent",
+    "Dr. Jan Duffy",
+  ],
 };
 
 const breadcrumbs = [
@@ -27,26 +33,30 @@ const breadcrumbs = [
 
 const faqs = [
   {
-    "question": "Do I need an agent for new construction?",
-    "answer": "Yes. The builder’s team does not negotiate for you. Dr. Jan Duffy reviews contracts and incentives while representing your interests as a Berkshire Hathaway HomeServices agent."
+    question: "Do I need an agent for new construction?",
+    answer:
+      "Yes. The builder’s team does not negotiate for you. Dr. Jan Duffy reviews contracts and incentives while representing your interests as a Berkshire Hathaway HomeServices agent.",
   },
   {
-    "question": "Is buyer representation free on new builds?",
-    "answer": "Typically the builder pays the cooperating broker commission, so you get advocacy without a separate buyer-side fee. Confirm details for your community in consultation."
+    question: "Is buyer representation free on new builds?",
+    answer:
+      "Typically the builder pays the cooperating broker commission, so you get advocacy without a separate buyer-side fee. Confirm details for your community in consultation.",
   },
   {
-    "question": "New construction or resale?",
-    "answer": "It depends on incentives, closing timeline, and whether you need to move in a specific month. Dr. Jan Duffy runs both paths against your criteria."
+    question: "New construction or resale?",
+    answer:
+      "It depends on incentives, closing timeline, and whether you need to move in a specific month. Dr. Jan Duffy runs both paths against your criteria.",
   },
   {
-    "question": "Can CA or AZ buyers purchase new construction in Nevada?",
-    "answer": "Yes. She coordinates remote approvals, visits, and timing if you are still selling out of state."
-  }
+    question: "Can CA or AZ buyers purchase new construction in Nevada?",
+    answer:
+      "Yes. She coordinates remote approvals, visits, and timing if you are still selling out of state.",
+  },
 ];
 
 const pageSchemas = combineSchemas(
   generateBreadcrumbSchema(breadcrumbs),
-  generateFAQSchema(faqs)
+  generateFAQSchema(faqs),
 );
 
 export default function Page() {
@@ -60,7 +70,10 @@ export default function Page() {
           h1="Should you buy new construction — or is resale the smarter find?"
           subhead="Dr. Jan Duffy compares builder incentives, lot premiums, and timelines so you hire representation before you fall for a model home."
           imageKey="modernInterior"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
           secondaryCta={{ label: "See MLS homes", href: "/listings" }}
         />
 
@@ -78,10 +91,11 @@ export default function Page() {
                 Builder contracts need a buyer’s agent
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Sales counselors work for the builder. Dr. Jan Duffy works for you — reviewing
-                incentives, upgrade deadlines, and HOA documents under Berkshire Hathaway
-                HomeServices. Buyer representation on new construction is typically at no additional
-                cost to you because the builder pays the cooperating commission.
+                Sales counselors work for the builder. Dr. Jan Duffy works for
+                you — reviewing incentives, upgrade deadlines, and HOA documents
+                under Berkshire Hathaway HomeServices. Buyer representation on
+                new construction is typically at no additional cost to you
+                because the builder pays the cooperating commission.
               </p>
             </div>
             <div>
@@ -89,10 +103,14 @@ export default function Page() {
                 Where new construction clusters
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                North Las Vegas, northwest master plans like Skye Canyon, and parts of Henderson
-                still see active building. She compares those against turnkey resale so you do not
-                overpay for a floor plan you could find ready this month. Call{" "}
-                <a href={agentInfo.phoneTel} className="font-medium text-slate-900 underline-offset-2 hover:underline">
+                North Las Vegas, northwest master plans like Skye Canyon, and
+                parts of Henderson still see active building. She compares those
+                against turnkey resale so you do not overpay for a floor plan
+                you could find ready this month. Call{" "}
+                <a
+                  href={agentInfo.phoneTel}
+                  className="font-medium text-slate-900 underline-offset-2 hover:underline"
+                >
                   {agentInfo.phone}
                 </a>
                 .

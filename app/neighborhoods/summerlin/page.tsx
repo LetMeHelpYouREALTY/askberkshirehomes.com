@@ -17,11 +17,22 @@ import { agentInfo } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Find a Home in Summerlin | Dr. Jan Duffy",
-  description: "How do you find a home in Summerlin? Dr. Jan Duffy answers price, HOA, and tour questions with Berkshire Hathaway HomeServices representation. Median near $625,000. Call (702) 842-1192.",
-  keywords: ["Summerlin homes for sale","Summerlin real estate","Dr. Jan Duffy Summerlin","Berkshire Hathaway HomeServices Las Vegas","luxury home search Las Vegas"],
+  description:
+    "How do you find a home in Summerlin? Dr. Jan Duffy answers price, HOA, and tour questions with Berkshire Hathaway HomeServices representation. Median near $625,000. Call (702) 842-1192.",
+  keywords: [
+    "Summerlin homes for sale",
+    "Summerlin real estate",
+    "Dr. Jan Duffy Summerlin",
+    "Berkshire Hathaway HomeServices Las Vegas",
+    "luxury home search Las Vegas",
+  ],
 };
 
-const breadcrumbs = [{"name":"Home","url":"/"},{"name":"Neighborhoods","url":"/neighborhoods"},{"name":"Summerlin","url":"/neighborhoods/summerlin"}];
+const breadcrumbs = [
+  { name: "Home", url: "/" },
+  { name: "Neighborhoods", url: "/neighborhoods" },
+  { name: "Summerlin", url: "/neighborhoods/summerlin" },
+];
 
 const faqs = [
   {
@@ -51,13 +62,14 @@ const pageSchemas = combineSchemas(
   generateNeighborhoodSchema({
     name: "Summerlin",
     slug: "summerlin",
-    description: "Master-planned Summerlin with Red Rock Canyon views, 150+ parks, Downtown Summerlin retail, and homes typically from the mid-$400Ks into multimillion-dollar Ridges estates.",
+    description:
+      "Master-planned Summerlin with Red Rock Canyon views, 150+ parks, Downtown Summerlin retail, and homes typically from the mid-$400Ks into multimillion-dollar Ridges estates.",
     medianPrice: "$625,000",
     latitude: 36.1672,
     longitude: -115.331,
     containedIn: "Las Vegas",
   }),
-  generateFAQSchema(faqs)
+  generateFAQSchema(faqs),
 );
 
 export default function Page() {
@@ -71,7 +83,10 @@ export default function Page() {
           h1="Looking for a home in Summerlin — where do you start?"
           subhead="Dr. Jan Duffy answers Summerlin village fit, HOA rules, and price bands before you tour — Berkshire Hathaway HomeServices representation for Las Vegas buyers and CA/AZ relocators."
           imageKey="luxuryExterior"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
           secondaryCta={{ label: "All neighborhoods", href: "/neighborhoods" }}
         />
 
@@ -89,7 +104,10 @@ export default function Page() {
                 What buyers ask about Summerlin villages
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Summerlin spans distinct villages near Red Rock Canyon and Downtown Summerlin. Dr. Jan Duffy maps your commute, square footage needs, and HOA dues to the right village before the calendar fills with mismatched tours.
+                Summerlin spans distinct villages near Red Rock Canyon and
+                Downtown Summerlin. Dr. Jan Duffy maps your commute, square
+                footage needs, and HOA dues to the right village before the
+                calendar fills with mismatched tours.
               </p>
             </div>
             <div>
@@ -97,7 +115,10 @@ export default function Page() {
                 Why hire Dr. Jan for a Summerlin search
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                You get one Berkshire Hathaway HomeServices agent — not a call center — who reads comps by street, flags private-sale opportunities, and coordinates California or Arizona move timelines when your search crosses state lines.
+                You get one Berkshire Hathaway HomeServices agent — not a call
+                center — who reads comps by street, flags private-sale
+                opportunities, and coordinates California or Arizona move
+                timelines when your search crosses state lines.
               </p>
             </div>
             <div>
@@ -105,12 +126,18 @@ export default function Page() {
                 How Summerlin inventory actually moves
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Well-priced homes often move in about three weeks. Live MLS filters above start at $500K so you see competitive Summerlin inventory, then book a showing when a listing matches your shortlist.
+                Well-priced homes often move in about three weeks. Live MLS
+                filters above start at $500K so you see competitive Summerlin
+                inventory, then book a showing when a listing matches your
+                shortlist.
               </p>
             </div>
             <p className="text-sm text-slate-500">
               Questions? Call{" "}
-              <a href={agentInfo.phoneTel} className="font-medium text-slate-900 underline-offset-2 hover:underline">
+              <a
+                href={agentInfo.phoneTel}
+                className="font-medium text-slate-900 underline-offset-2 hover:underline"
+              >
                 {agentInfo.phone}
               </a>
               .

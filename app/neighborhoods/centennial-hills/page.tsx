@@ -17,11 +17,22 @@ import { agentInfo } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Find a Home in Centennial Hills | Dr. Jan Duffy",
-  description: "How do you find a home in Centennial Hills? Dr. Jan Duffy answers price, HOA, and tour questions with Berkshire Hathaway HomeServices representation. Median near $495,000. Call (702) 842-1192.",
-  keywords: ["Centennial Hills homes for sale","Centennial Hills real estate","Dr. Jan Duffy Centennial Hills","Berkshire Hathaway HomeServices Las Vegas","luxury home search Las Vegas"],
+  description:
+    "How do you find a home in Centennial Hills? Dr. Jan Duffy answers price, HOA, and tour questions with Berkshire Hathaway HomeServices representation. Median near $495,000. Call (702) 842-1192.",
+  keywords: [
+    "Centennial Hills homes for sale",
+    "Centennial Hills real estate",
+    "Dr. Jan Duffy Centennial Hills",
+    "Berkshire Hathaway HomeServices Las Vegas",
+    "luxury home search Las Vegas",
+  ],
 };
 
-const breadcrumbs = [{"name":"Home","url":"/"},{"name":"Neighborhoods","url":"/neighborhoods"},{"name":"Centennial Hills","url":"/neighborhoods/centennial-hills"}];
+const breadcrumbs = [
+  { name: "Home", url: "/" },
+  { name: "Neighborhoods", url: "/neighborhoods" },
+  { name: "Centennial Hills", url: "/neighborhoods/centennial-hills" },
+];
 
 const faqs = [
   {
@@ -51,13 +62,14 @@ const pageSchemas = combineSchemas(
   generateNeighborhoodSchema({
     name: "Centennial Hills",
     slug: "centennial-hills",
-    description: "Centennial Hills in northwest Las Vegas — parks, medical corridor access, mountain proximity, median near $495,000.",
+    description:
+      "Centennial Hills in northwest Las Vegas — parks, medical corridor access, mountain proximity, median near $495,000.",
     medianPrice: "$495,000",
     latitude: 36.2785,
     longitude: -115.294,
     containedIn: "Las Vegas",
   }),
-  generateFAQSchema(faqs)
+  generateFAQSchema(faqs),
 );
 
 export default function Page() {
@@ -71,7 +83,10 @@ export default function Page() {
           h1="How do you find a Centennial Hills home that fits your commute?"
           subhead="Northwest Las Vegas parks, medical corridor access, and price bands — Dr. Jan Duffy shortlists before you tour."
           imageKey="classicHome"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
           secondaryCta={{ label: "All neighborhoods", href: "/neighborhoods" }}
         />
 
@@ -89,7 +104,9 @@ export default function Page() {
                 Commute and daily logistics
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Centennial Hills buyers care about the 215, Centennial Hills Hospital area, and trail access. Those facts drive the shortlist more than brochure language.
+                Centennial Hills buyers care about the 215, Centennial Hills
+                Hospital area, and trail access. Those facts drive the shortlist
+                more than brochure language.
               </p>
             </div>
             <div>
@@ -97,7 +114,8 @@ export default function Page() {
                 Solid mid-market inventory
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Median near $495K with a mix of 2000s resale and newer builds. BHHS comps protect you on bidding strategy.
+                Median near $495K with a mix of 2000s resale and newer builds.
+                BHHS comps protect you on bidding strategy.
               </p>
             </div>
             <div>
@@ -105,12 +123,16 @@ export default function Page() {
                 One agent through closing
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Dr. Jan Duffy stays on your search from consultation through offer — including CA/AZ relocation coordination.
+                Dr. Jan Duffy stays on your search from consultation through
+                offer — including CA/AZ relocation coordination.
               </p>
             </div>
             <p className="text-sm text-slate-500">
               Questions? Call{" "}
-              <a href={agentInfo.phoneTel} className="font-medium text-slate-900 underline-offset-2 hover:underline">
+              <a
+                href={agentInfo.phoneTel}
+                className="font-medium text-slate-900 underline-offset-2 hover:underline"
+              >
                 {agentInfo.phone}
               </a>
               .

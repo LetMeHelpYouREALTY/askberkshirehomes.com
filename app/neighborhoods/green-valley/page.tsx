@@ -17,11 +17,22 @@ import { agentInfo } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Find a Home in Green Valley | Dr. Jan Duffy",
-  description: "How do you find a home in Green Valley? Dr. Jan Duffy answers price, HOA, and tour questions with Berkshire Hathaway HomeServices representation. Median near $520,000. Call (702) 842-1192.",
-  keywords: ["Green Valley homes for sale","Green Valley real estate","Dr. Jan Duffy Green Valley","Berkshire Hathaway HomeServices Las Vegas","luxury home search Las Vegas"],
+  description:
+    "How do you find a home in Green Valley? Dr. Jan Duffy answers price, HOA, and tour questions with Berkshire Hathaway HomeServices representation. Median near $520,000. Call (702) 842-1192.",
+  keywords: [
+    "Green Valley homes for sale",
+    "Green Valley real estate",
+    "Dr. Jan Duffy Green Valley",
+    "Berkshire Hathaway HomeServices Las Vegas",
+    "luxury home search Las Vegas",
+  ],
 };
 
-const breadcrumbs = [{"name":"Home","url":"/"},{"name":"Neighborhoods","url":"/neighborhoods"},{"name":"Green Valley","url":"/neighborhoods/green-valley"}];
+const breadcrumbs = [
+  { name: "Home", url: "/" },
+  { name: "Neighborhoods", url: "/neighborhoods" },
+  { name: "Green Valley", url: "/neighborhoods/green-valley" },
+];
 
 const faqs = [
   {
@@ -51,13 +62,14 @@ const pageSchemas = combineSchemas(
   generateNeighborhoodSchema({
     name: "Green Valley",
     slug: "green-valley",
-    description: "Green Valley in Henderson — mature landscaping, The District retail, golf courses, and a median near $520,000.",
+    description:
+      "Green Valley in Henderson — mature landscaping, The District retail, golf courses, and a median near $520,000.",
     medianPrice: "$520,000",
     latitude: 36.0219,
     longitude: -115.0497,
     containedIn: "Henderson",
   }),
-  generateFAQSchema(faqs)
+  generateFAQSchema(faqs),
 );
 
 export default function Page() {
@@ -71,7 +83,10 @@ export default function Page() {
           h1="Searching for a Green Valley home — what should you ask first?"
           subhead="Dr. Jan Duffy helps buyers weigh Green Valley Ranch, The District access, and HOA packages before touring Henderson inventory."
           imageKey="classicHome"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
           secondaryCta={{ label: "All neighborhoods", href: "/neighborhoods" }}
         />
 
@@ -89,7 +104,10 @@ export default function Page() {
                 Green Valley fit questions
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Buyers usually ask about lot size, remodel vintage, golf proximity, and drive time to Harry Reid International Airport. Those answers come before the showing calendar — that is the Dr. Jan Duffy process.
+                Buyers usually ask about lot size, remodel vintage, golf
+                proximity, and drive time to Harry Reid International Airport.
+                Those answers come before the showing calendar — that is the Dr.
+                Jan Duffy process.
               </p>
             </div>
             <div>
@@ -97,7 +115,9 @@ export default function Page() {
                 Resale vs newer product
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Green Valley includes 1980s–2000s resale stock next to refreshed homes. Berkshire Hathaway HomeServices comps keep you from overpaying for cosmetic updates that do not move appraisal.
+                Green Valley includes 1980s–2000s resale stock next to refreshed
+                homes. Berkshire Hathaway HomeServices comps keep you from
+                overpaying for cosmetic updates that do not move appraisal.
               </p>
             </div>
             <div>
@@ -105,12 +125,17 @@ export default function Page() {
                 Local agent, BHHS reach
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Hire Dr. Jan when you want one agent for strategy and tours, plus network support if your California or Arizona sale must sync with a Henderson purchase.
+                Hire Dr. Jan when you want one agent for strategy and tours,
+                plus network support if your California or Arizona sale must
+                sync with a Henderson purchase.
               </p>
             </div>
             <p className="text-sm text-slate-500">
               Questions? Call{" "}
-              <a href={agentInfo.phoneTel} className="font-medium text-slate-900 underline-offset-2 hover:underline">
+              <a
+                href={agentInfo.phoneTel}
+                className="font-medium text-slate-900 underline-offset-2 hover:underline"
+              >
                 {agentInfo.phone}
               </a>
               .

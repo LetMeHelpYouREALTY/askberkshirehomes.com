@@ -17,11 +17,22 @@ import { agentInfo } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Find a Home in Skye Canyon | Dr. Jan Duffy",
-  description: "How do you find a home in Skye Canyon? Dr. Jan Duffy answers price, HOA, and tour questions with Berkshire Hathaway HomeServices representation. Median near $550,000. Call (702) 842-1192.",
-  keywords: ["Skye Canyon homes for sale","Skye Canyon real estate","Dr. Jan Duffy Skye Canyon","Berkshire Hathaway HomeServices Las Vegas","luxury home search Las Vegas"],
+  description:
+    "How do you find a home in Skye Canyon? Dr. Jan Duffy answers price, HOA, and tour questions with Berkshire Hathaway HomeServices representation. Median near $550,000. Call (702) 842-1192.",
+  keywords: [
+    "Skye Canyon homes for sale",
+    "Skye Canyon real estate",
+    "Dr. Jan Duffy Skye Canyon",
+    "Berkshire Hathaway HomeServices Las Vegas",
+    "luxury home search Las Vegas",
+  ],
 };
 
-const breadcrumbs = [{"name":"Home","url":"/"},{"name":"Neighborhoods","url":"/neighborhoods"},{"name":"Skye Canyon","url":"/neighborhoods/skye-canyon"}];
+const breadcrumbs = [
+  { name: "Home", url: "/" },
+  { name: "Neighborhoods", url: "/neighborhoods" },
+  { name: "Skye Canyon", url: "/neighborhoods/skye-canyon" },
+];
 
 const faqs = [
   {
@@ -51,13 +62,14 @@ const pageSchemas = combineSchemas(
   generateNeighborhoodSchema({
     name: "Skye Canyon",
     slug: "skye-canyon",
-    description: "Skye Canyon — newer northwest Las Vegas master plan with mountain views, Skye Canyon Park, and a median near $550,000.",
+    description:
+      "Skye Canyon — newer northwest Las Vegas master plan with mountain views, Skye Canyon Park, and a median near $550,000.",
     medianPrice: "$550,000",
     latitude: 36.282,
     longitude: -115.325,
     containedIn: "Las Vegas",
   }),
-  generateFAQSchema(faqs)
+  generateFAQSchema(faqs),
 );
 
 export default function Page() {
@@ -71,7 +83,10 @@ export default function Page() {
           h1="Is Skye Canyon the right place to find your next home?"
           subhead="Newer floor plans, mountain views, and HOA amenities decoded by Dr. Jan Duffy for northwest Las Vegas buyers."
           imageKey="modernInterior"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
           secondaryCta={{ label: "All neighborhoods", href: "/neighborhoods" }}
         />
 
@@ -89,7 +104,9 @@ export default function Page() {
                 What Skye Canyon buyers ask
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Lot premiums, builder vs resale, and commute to the 215 beltway dominate early calls. Dr. Jan answers those before touring every model home on the map.
+                Lot premiums, builder vs resale, and commute to the 215 beltway
+                dominate early calls. Dr. Jan answers those before touring every
+                model home on the map.
               </p>
             </div>
             <div>
@@ -97,7 +114,9 @@ export default function Page() {
                 Modern inventory, disciplined offers
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Newer communities still need appraisal and inspection strategy. Berkshire Hathaway HomeServices representation keeps the process sharp.
+                Newer communities still need appraisal and inspection strategy.
+                Berkshire Hathaway HomeServices representation keeps the process
+                sharp.
               </p>
             </div>
             <div>
@@ -105,12 +124,16 @@ export default function Page() {
                 Relocating from CA or AZ
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                If you are trading coastal prices for Nevada square footage, she models payment and HOA impact in the first consultation.
+                If you are trading coastal prices for Nevada square footage, she
+                models payment and HOA impact in the first consultation.
               </p>
             </div>
             <p className="text-sm text-slate-500">
               Questions? Call{" "}
-              <a href={agentInfo.phoneTel} className="font-medium text-slate-900 underline-offset-2 hover:underline">
+              <a
+                href={agentInfo.phoneTel}
+                className="font-medium text-slate-900 underline-offset-2 hover:underline"
+              >
                 {agentInfo.phone}
               </a>
               .

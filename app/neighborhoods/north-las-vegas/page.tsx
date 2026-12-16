@@ -17,11 +17,22 @@ import { agentInfo } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Find a Home in North Las Vegas | Dr. Jan Duffy",
-  description: "How do you find a home in North Las Vegas? Dr. Jan Duffy answers price, HOA, and tour questions with Berkshire Hathaway HomeServices representation. Median near $385,000. Call (702) 842-1192.",
-  keywords: ["North Las Vegas homes for sale","North Las Vegas real estate","Dr. Jan Duffy North Las Vegas","Berkshire Hathaway HomeServices Las Vegas","luxury home search Las Vegas"],
+  description:
+    "How do you find a home in North Las Vegas? Dr. Jan Duffy answers price, HOA, and tour questions with Berkshire Hathaway HomeServices representation. Median near $385,000. Call (702) 842-1192.",
+  keywords: [
+    "North Las Vegas homes for sale",
+    "North Las Vegas real estate",
+    "Dr. Jan Duffy North Las Vegas",
+    "Berkshire Hathaway HomeServices Las Vegas",
+    "luxury home search Las Vegas",
+  ],
 };
 
-const breadcrumbs = [{"name":"Home","url":"/"},{"name":"Neighborhoods","url":"/neighborhoods"},{"name":"North Las Vegas","url":"/neighborhoods/north-las-vegas"}];
+const breadcrumbs = [
+  { name: "Home", url: "/" },
+  { name: "Neighborhoods", url: "/neighborhoods" },
+  { name: "North Las Vegas", url: "/neighborhoods/north-las-vegas" },
+];
 
 const faqs = [
   {
@@ -51,13 +62,14 @@ const pageSchemas = combineSchemas(
   generateNeighborhoodSchema({
     name: "North Las Vegas",
     slug: "north-las-vegas",
-    description: "North Las Vegas — growing inventory of new construction and resale homes with a median near $385,000.",
+    description:
+      "North Las Vegas — growing inventory of new construction and resale homes with a median near $385,000.",
     medianPrice: "$385,000",
     latitude: 36.1989,
     longitude: -115.1175,
     containedIn: "North Las Vegas",
   }),
-  generateFAQSchema(faqs)
+  generateFAQSchema(faqs),
 );
 
 export default function Page() {
@@ -71,7 +83,10 @@ export default function Page() {
           h1="How do you find a home in North Las Vegas without overpaying?"
           subhead="New builds vs resale, HOA fees, and investor math — Dr. Jan Duffy gives straight answers for North Las Vegas buyers."
           imageKey="services"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
           secondaryCta={{ label: "All neighborhoods", href: "/neighborhoods" }}
         />
 
@@ -89,7 +104,10 @@ export default function Page() {
                 New construction vs resale
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Builder incentives change monthly. Dr. Jan Duffy compares turnkey resale against incentives so you do not leave money on the table — buyer representation is typically free of charge from the builder side.
+                Builder incentives change monthly. Dr. Jan Duffy compares
+                turnkey resale against incentives so you do not leave money on
+                the table — buyer representation is typically free of charge
+                from the builder side.
               </p>
             </div>
             <div>
@@ -97,7 +115,9 @@ export default function Page() {
                 Entry price with a plan
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Median near $385K attracts first-time and move-up buyers. She still runs comps and inspection strategy with Berkshire Hathaway HomeServices discipline.
+                Median near $385K attracts first-time and move-up buyers. She
+                still runs comps and inspection strategy with Berkshire Hathaway
+                HomeServices discipline.
               </p>
             </div>
             <div>
@@ -105,12 +125,16 @@ export default function Page() {
                 Investors welcome clarity
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Rent comps and HOA rental caps get answered before you chase the wrong subdivision.
+                Rent comps and HOA rental caps get answered before you chase the
+                wrong subdivision.
               </p>
             </div>
             <p className="text-sm text-slate-500">
               Questions? Call{" "}
-              <a href={agentInfo.phoneTel} className="font-medium text-slate-900 underline-offset-2 hover:underline">
+              <a
+                href={agentInfo.phoneTel}
+                className="font-medium text-slate-900 underline-offset-2 hover:underline"
+              >
                 {agentInfo.phone}
               </a>
               .

@@ -17,11 +17,22 @@ import { agentInfo } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Find a Home in The Ridges | Dr. Jan Duffy",
-  description: "How do you find a home in The Ridges? Dr. Jan Duffy answers price, HOA, and tour questions with Berkshire Hathaway HomeServices representation. Median near $2,500,000. Call (702) 842-1192.",
-  keywords: ["The Ridges homes for sale","The Ridges real estate","Dr. Jan Duffy The Ridges","Berkshire Hathaway HomeServices Las Vegas","luxury home search Las Vegas"],
+  description:
+    "How do you find a home in The Ridges? Dr. Jan Duffy answers price, HOA, and tour questions with Berkshire Hathaway HomeServices representation. Median near $2,500,000. Call (702) 842-1192.",
+  keywords: [
+    "The Ridges homes for sale",
+    "The Ridges real estate",
+    "Dr. Jan Duffy The Ridges",
+    "Berkshire Hathaway HomeServices Las Vegas",
+    "luxury home search Las Vegas",
+  ],
 };
 
-const breadcrumbs = [{"name":"Home","url":"/"},{"name":"Neighborhoods","url":"/neighborhoods"},{"name":"The Ridges","url":"/neighborhoods/the-ridges"}];
+const breadcrumbs = [
+  { name: "Home", url: "/" },
+  { name: "Neighborhoods", url: "/neighborhoods" },
+  { name: "The Ridges", url: "/neighborhoods/the-ridges" },
+];
 
 const faqs = [
   {
@@ -51,13 +62,14 @@ const pageSchemas = combineSchemas(
   generateNeighborhoodSchema({
     name: "The Ridges",
     slug: "the-ridges",
-    description: "The Ridges in Summerlin — guard-gated custom estates, Bear’s Best golf, Red Rock and Strip views, median near $2.5M.",
+    description:
+      "The Ridges in Summerlin — guard-gated custom estates, Bear’s Best golf, Red Rock and Strip views, median near $2.5M.",
     medianPrice: "$2,500,000",
     latitude: 36.1455,
     longitude: -115.352,
     containedIn: "Las Vegas",
   }),
-  generateFAQSchema(faqs)
+  generateFAQSchema(faqs),
 );
 
 export default function Page() {
@@ -71,7 +83,10 @@ export default function Page() {
           h1="How do luxury buyers find a home in The Ridges?"
           subhead="Discretion, comps, and gated-community rules — Dr. Jan Duffy guides Berkshire Hathaway HomeServices clients through Summerlin’s ultra-luxury Ridges villages."
           imageKey="desertEstate"
-          primaryCta={{ label: "Book Buyer Consultation", calendly: "buyerConsultation" }}
+          primaryCta={{
+            label: "Book Buyer Consultation",
+            calendly: "buyerConsultation",
+          }}
           secondaryCta={{ label: "All neighborhoods", href: "/neighborhoods" }}
         />
 
@@ -89,7 +104,9 @@ export default function Page() {
                 What The Ridges search really requires
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Architectural guidelines, guard-gate logistics, and view premiums matter as much as bed count. Dr. Jan Duffy frames those constraints before you tour multimillion-dollar estates.
+                Architectural guidelines, guard-gate logistics, and view
+                premiums matter as much as bed count. Dr. Jan Duffy frames those
+                constraints before you tour multimillion-dollar estates.
               </p>
             </div>
             <div>
@@ -97,7 +114,9 @@ export default function Page() {
                 Why BHHS for ultra-luxury
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                Berkshire Hathaway HomeServices clients expect confidentiality and accurate comps. Dr. Jan keeps showings tightly managed and coordinates off-market inquiries when appropriate.
+                Berkshire Hathaway HomeServices clients expect confidentiality
+                and accurate comps. Dr. Jan keeps showings tightly managed and
+                coordinates off-market inquiries when appropriate.
               </p>
             </div>
             <div>
@@ -105,12 +124,17 @@ export default function Page() {
                 CA and AZ executives relocating
               </h2>
               <p className="text-slate-600 leading-relaxed max-w-3xl">
-                If you are comparing Nevada estates with California or Arizona holdings, she syncs timelines and referral partners so you are not juggling three agents.
+                If you are comparing Nevada estates with California or Arizona
+                holdings, she syncs timelines and referral partners so you are
+                not juggling three agents.
               </p>
             </div>
             <p className="text-sm text-slate-500">
               Questions? Call{" "}
-              <a href={agentInfo.phoneTel} className="font-medium text-slate-900 underline-offset-2 hover:underline">
+              <a
+                href={agentInfo.phoneTel}
+                className="font-medium text-slate-900 underline-offset-2 hover:underline"
+              >
                 {agentInfo.phone}
               </a>
               .
