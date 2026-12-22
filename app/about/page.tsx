@@ -51,10 +51,8 @@ const personSchema = {
     name: agentInfo.brokerage,
     address: {
       "@type": "PostalAddress",
-      streetAddress: officeInfo.address.street,
       addressLocality: officeInfo.address.city,
       addressRegion: officeInfo.address.state,
-      postalCode: officeInfo.address.zip,
     },
   },
   hasCredential: {
@@ -91,7 +89,7 @@ const aboutFaqs = [
   {
     question: "How do I start with Dr. Jan Duffy?",
     answer:
-      "Book a 30-minute buyer consultation, call (702) 842-1192, or schedule an in-person appointment at the Berkshire Hathaway HomeServices office on W Lake Mead Blvd.",
+      "Book a 30-minute buyer consultation, call (702) 842-1192, or schedule an in-person appointment with Dr. Jan Duffy, Berkshire Hathaway HomeServices Nevada Properties.",
   },
 ];
 
@@ -257,7 +255,7 @@ export default function AboutPage() {
                 Where do you meet and how do you stay in touch?
               </h2>
               <p className="text-slate-600 mb-4 leading-relaxed">
-                In-person consultations run at {officeInfo.address.full}. Phone
+                In-person consultations are set by appointment. Phone
                 and text reach Dr. Jan at {agentInfo.phone}. Email:{" "}
                 {agentInfo.email}.
               </p>

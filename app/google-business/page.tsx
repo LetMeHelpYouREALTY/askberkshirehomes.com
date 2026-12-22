@@ -37,8 +37,8 @@ const faqs = (gbpFAQs || [])
 const fallbackFaqs = [
   {
     question:
-      "Where is Dr. Jan Duffy’s Berkshire Hathaway HomeServices office?",
-    answer: `${officeInfo.address.full}. Call ${agentInfo.phone} to schedule a consultation.`,
+      "How do I meet with Dr. Jan Duffy of Berkshire Hathaway HomeServices?",
+    answer: `Call ${agentInfo.phone} to schedule a consultation. ${officeInfo.address.full}.`,
   },
   {
     question: "What markets does the Google Business Profile cover?",

@@ -38,10 +38,8 @@ const contactSchema = {
     email: agentInfo.email,
     address: {
       "@type": "PostalAddress",
-      streetAddress: officeInfo.address.street,
       addressLocality: officeInfo.address.city,
       addressRegion: officeInfo.address.state,
-      postalCode: officeInfo.address.zip,
       addressCountry: "US",
     },
   },
@@ -65,8 +63,8 @@ const contactFaqs = [
       "Calls, texts, and emails to (702) 842-1192 typically get a reply within two hours during office hours (9am–6pm). For same-day tours, texting is usually fastest.",
   },
   {
-    question: "Where is the Berkshire Hathaway HomeServices office?",
-    answer: `In-person appointments meet at ${officeInfo.address.full}. Use Calendly below for a 60-minute office session, or call ${agentInfo.phone} to confirm parking and arrival.`,
+    question: "Can I meet Dr. Jan Duffy in person?",
+    answer: `Yes. Use Calendly below to book a 60-minute in-person appointment, or call ${agentInfo.phone} to set a time and place.`,
   },
 ];
 
@@ -141,12 +139,11 @@ export default function ContactPage() {
                   <h3 className="text-lg font-semibold text-slate-900 mb-1">
                     Office
                   </h3>
-                  <address className="not-italic text-slate-600 text-sm leading-relaxed">
-                    {officeInfo.address.street}
+                  <p className="text-slate-600 text-sm leading-relaxed">
+                    Berkshire Hathaway HomeServices Nevada Properties
                     <br />
-                    {officeInfo.address.city}, {officeInfo.address.state}{" "}
-                    {officeInfo.address.zip}
-                  </address>
+                    License S.0197614.LLC
+                  </p>
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold text-slate-900 mb-1">
@@ -160,12 +157,12 @@ export default function ContactPage() {
               </div>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
-                  href="https://www.google.com/maps/dir//9406+W+Lake+Mead+Blvd+Suite+100,+Las+Vegas,+NV+89134"
+                  href="https://calendly.com/drjanduffy/15min?utm_source=askberkshirehomes-com&utm_medium=website&utm_campaign=book-a-call"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener"
                   className="inline-flex bg-slate-900 text-white px-5 py-3 text-sm font-semibold no-underline hover:bg-slate-800"
                 >
-                  Get directions
+                  Book a call
                 </a>
                 <Link
                   href="/about"
@@ -183,19 +180,6 @@ export default function ContactPage() {
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-              </div>
-              <div className="overflow-hidden border border-stone-200">
-                <iframe
-                  src="https://maps.google.com/maps?q=9406+W+Lake+Mead+Blvd+Suite+100,+Las+Vegas,+NV+89134&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                  width="100%"
-                  height="280"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="Berkshire Hathaway HomeServices Nevada Properties office map"
-                  className="w-full"
                 />
               </div>
             </div>
@@ -236,7 +220,7 @@ export default function ContactPage() {
                   In-person appointment
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  60-minute strategy session at the W Lake Mead Blvd office —
+                  60-minute strategy session with Dr. Jan in person —
                   ideal for relocation and multi-property plans.
                 </p>
               </article>

@@ -113,7 +113,7 @@ const faqCategories = [
     faqs: [
       {
         q: "How do I contact Dr. Jan Duffy?",
-        a: `Call or text ${agentInfo.phone}, email ${agentInfo.email}, or book Calendly for a buyer consultation, home showing, or in-person appointment. Office: ${officeInfo.address.full}.`,
+        a: `Call or text ${agentInfo.phone}, email ${agentInfo.email}, or book Calendly for a buyer consultation, home showing, or in-person appointment. ${officeInfo.address.full}.`,
       },
       {
         q: "What areas does Dr. Jan cover?",

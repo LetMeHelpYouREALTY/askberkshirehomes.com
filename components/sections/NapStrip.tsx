@@ -1,4 +1,4 @@
-import { agentInfo, officeInfo } from "@/lib/site-config";
+import { agentInfo } from "@/lib/site-config";
 import { SITE_THEME_LINE } from "@/lib/site-theme";
 import ContextualBacklinks from "./ContextualBacklinks";
 
@@ -23,7 +23,6 @@ export default function NapStrip() {
           <p className="font-semibold text-slate-900">
             {agentInfo.name}, {agentInfo.title} · {agentInfo.brokerage}
           </p>
-          <p className="mt-2">{officeInfo.address.full}</p>
           <p className="mt-2">
             <a
               href={agentInfo.phoneTel}
